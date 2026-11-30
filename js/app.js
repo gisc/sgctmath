@@ -254,7 +254,7 @@ function renderAbout() {
   document.title = 'For Parents & Teachers · SG Maths Thinkers';
   main.innerHTML = `<div class="card">
   <h1>For parents &amp; teachers</h1>
-  <p><b>SG Maths Thinkers</b> is free, interactive enrichment practice for <b>Primary 4</b>, <b>Primary 5</b> and <b>Primary 6</b> pupils. Each level's topic sequence follows a popular maths-thinking workbook, but every explanation, question and story here is <b>original</b> and set in everyday Singapore life. The Primary 5 and Primary 6 scene illustrations are AI-generated; all maths diagrams are drawn to match the numbers in each question.</p>
+  <p><b>SG Maths Thinkers</b> is free, interactive enrichment practice for pupils from <b>Primary 1</b> to <b>Primary 6</b>. Each level's topic sequence follows a popular maths-thinking workbook, but every explanation, question and story here is <b>original</b> and set in everyday Singapore life. The scene illustrations for Primary 1, 2, 3, 5 and 6 are AI-generated; all maths diagrams are drawn to match the numbers in each question.</p>
   <h3>How it works</h3>
   <ul>
     <li><b>Let's Explore</b>: a short worked example, revealed one step at a time, so children think before they see the next step.</li>
@@ -263,7 +263,7 @@ function renderAbout() {
     <li><b>Stars</b>: earned per topic (★★★ for 90% or more, with first-try answers counting most). Progress is stored only in this browser, so nothing is sent anywhere.</li>
   </ul>
   <h3>Syllabus fit</h3>
-  <p>Many topics go <b>beyond</b> the MOE syllabus for the level on purpose, for example decimals and areas in P3, recurring decimals in P4, the "whole part" and "decimal part" of a number in P5, or negative numbers and cylinders in P6, which are Secondary 1 and 2 ideas. They are enrichment ideas for curious pupils. Each topic has a short note showing how it links to school work.</p>
+  <p>Many topics go <b>beyond</b> the MOE syllabus for the level on purpose, for example comparing speeds and counting games in P1, perimeter and area on grids in P2, decimals and areas in P3, recurring decimals in P4, the "whole part" and "decimal part" of a number in P5, or negative numbers and cylinders in P6, which are Secondary 1 and 2 ideas. They are enrichment ideas for curious pupils. Each topic has a short note showing how it links to school work.</p>
   <h3>Typing answers</h3>
   <p>Answer boxes accept whole numbers, decimals (<code>0.625</code>), fractions (<code>7/4</code>) and mixed numbers (<code>1 3/4</code>) and negative numbers (<code>-5</code>). Fractions must be in their <b>simplest form</b>: an equal but unsimplified fraction such as <code>10/24</code> gets a gentle "simplify it" nudge. Units such as <code>cm</code> or <code>$</code> are ignored.</p>
   <p class="note">Spotted a mistake or have an idea? Let us know via the <a href="https://github.com/gisc/sgctmath/issues" rel="noopener">GitHub project page</a>.</p>
