@@ -4,6 +4,7 @@ import { PARTS as P6_PARTS, UNITS as P6_UNITS } from './content/p6/catalog.js';
 import { PARTS as P3_PARTS, UNITS as P3_UNITS } from './content/p3/catalog.js';
 import { PARTS as P1_PARTS, UNITS as P1_UNITS } from './content/p1/catalog.js';
 import { PARTS as P2_PARTS, UNITS as P2_UNITS } from './content/p2/catalog.js';
+import { PARTS as S1_PARTS, UNITS as S1_UNITS } from './content/s1/catalog.js';
 import { TOPICS } from './content/index.js';
 import { fmt } from './format.js';
 import { renderQuestion } from './engine.js';
@@ -21,6 +22,7 @@ const LEVELS = {
   p4: { key: 'p4', label: 'Primary 4', home: '#/', parts: PARTS, units: UNITS },
   p5: { key: 'p5', label: 'Primary 5', home: '#/p5', parts: P5_PARTS, units: P5_UNITS },
   p6: { key: 'p6', label: 'Primary 6', home: '#/p6', parts: P6_PARTS, units: P6_UNITS },
+  s1: { key: 's1', label: 'Secondary 1', home: '#/s1', parts: S1_PARTS, units: S1_UNITS, sec: true },
 };
 const allTopics = Object.values(LEVELS).flatMap(L => L.units.flatMap(u => u.topics.map(t => ({ ...t, unit: u, level: L.key }))));
 let current = LEVELS.p4;
@@ -47,6 +49,7 @@ function route() {
   else if (page === 'p3') { setLevel(LEVELS.p3); renderHome(); }
   else if (page === 'p5') { setLevel(LEVELS.p5); renderHome(); }
   else if (page === 'p6') { setLevel(LEVELS.p6); renderHome(); }
+  else if (page === 's1') { setLevel(LEVELS.s1); renderHome(); }
   else { setLevel(LEVELS.p4); renderHome(); }
   const here = page === 'progress' || page === 'about' ? '#/' + page : (page === 't' ? null : current.home);
   document.querySelectorAll('.topnav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === here));
@@ -55,9 +58,11 @@ function route() {
 }
 window.addEventListener('hashchange', route);
 
+const FEAT = { Life: '🌏', Story: '📜', Method: '🔧', Explore: '🔭', Challenge: '★' };
+const FEAT_LABEL = { Life: 'Maths in Life', Story: 'Maths Story', Method: 'Method', Explore: 'Investigation', Challenge: 'Challenge' };
 function topicLink(t) {
   const ready = !!TOPICS[t.id];
-  const num = `<span class="num ${t.feature ? 'feat' : ''}" style="${t.feature ? `background:${t.unit.color}22;color:${t.unit.color}` : ''}">${t.feature ? (t.n === 'Life' ? '🌏' : t.n === 'Story' ? '📜' : '★') : t.n}</span>`;
+  const num = `<span class="num ${t.feature ? 'feat' : ''}" style="${t.feature ? `background:${t.unit.color}22;color:${t.unit.color}` : ''}">${t.feature ? (FEAT[t.n] || '★') : t.n}</span>`;
   if (!ready) return `<li><span class="soon">${num}<span>${t.title}</span><em>Coming soon</em></span></li>`;
   const sc = topicScore(TOPICS[t.id]);
   return `<li><a href="#/t/${t.id}">${num}<span>${t.title}</span><span class="stars" aria-label="${sc.stars} of 3 stars">${starStr(sc.stars)}</span></a></li>`;
@@ -67,7 +72,16 @@ function renderHome() {
   const L = current;
   document.title = `SG Maths Thinkers · ${L.label}`;
   const first = allTopics.find(t => t.level === L.key && TOPICS[t.id]);
-  const hero = L.key === 'p1' ? `
+  const hero = L.key === 's1' ? `
+  <section class="hero hero-s1">
+    <div>
+      <h1>Secondary 1: <span>think it through.</span></h1>
+      <p>Wei Ming, Aisyah, Arjun and Chloe are in Sec 1 now, and Leo is still around to help. Each topic breaks a kind of problem into <b>question types</b>: study one fully worked example, then try the follow-ups. Finish with Topic Practice and an Exam Style round. Pages marked <b>Beyond Sec 1</b> go further than the school syllabus.</p>
+      ${first ? `<a class="btn coral" href="#/t/${first.id}">Start with Topic ${first.n} →</a>` : ''}
+      <a class="btn alt" href="#/about" style="margin-left:6px">For parents &amp; teachers</a>
+    </div>
+    <div class="hero-art hero-photo">${S1_HERO ? `<img src="img/s1/hero.webp" width="1200" height="675" alt="${S1_HERO}">` : ''}<div class="hero-leo float">${A.svg('-80 -70 160 200', A.leo({ pose: 'wave', mood: 'happy' }), 'Leo the lion cub')}</div></div>
+  </section>` : L.key === 'p1' ? `
   <section class="hero hero-p1">
     <div>
       <h1>Hello, I'm <span>Leo!</span></h1>
@@ -124,10 +138,10 @@ function renderHome() {
   </section>`;
   main.innerHTML = `${levelSwitch()}${hero}
   ${L.parts.map(p => `
-    <div class="part-head"><span class="tag" style="background:${p.color}">Part ${p.id}</span><div><h2>${p.title}</h2><p>${p.blurb}</p></div></div>
+    <div class="part-head"><span class="tag" style="background:${p.color}">${p.tag || 'Part ' + p.id}</span><div><h2>${p.title}</h2><p>${p.blurb}</p></div></div>
     <div class="units">${L.units.filter(u => u.part === p.id).map(u => `
       <section class="unit">
-        <div class="unit-top" style="background:${u.color}">${A.UNIT_ICONS[u.icon]()}<div><small>Unit ${u.id}</small><h3>${u.title}</h3></div></div>
+        <div class="unit-top" style="background:${u.color}">${A.UNIT_ICONS[u.icon]()}<div><small>${u.kicker || 'Unit ' + u.id}</small><h3>${u.title}</h3></div></div>
         <ol>${u.topics.map(t => topicLink({ ...t, unit: u })).join('')}</ol>
       </section>`).join('')}</div>`).join('')}`;
 }
@@ -147,7 +161,8 @@ function renderTopic(id) {
   const ready = allTopics.filter(x => x.level === meta.level && TOPICS[x.id]);
   const i = ready.findIndex(x => x.id === id);
   const prev = ready[i - 1], next = ready[i + 1];
-  const label = meta.feature ? (meta.n === 'Life' ? 'Maths in Life' : meta.n === 'Story' ? 'Maths Story' : 'Challenge') : `Topic ${meta.n}`;
+  const label = meta.feature ? (FEAT_LABEL[meta.n] || 'Challenge') : `Topic ${meta.n}`;
+  if (t.types) return renderTypesPage(t, meta, label, prev, next);
 
   main.innerHTML = `
   <div class="crumbs"><a href="${LEVELS[meta.level].home}">${LEVELS[meta.level].label}</a> › Unit ${u.id}: ${u.title}</div>
@@ -217,6 +232,82 @@ function renderTopic(id) {
   t.practice.forEach((q, k) => ql.append(renderQuestion(q, k + 1, t.id, update)));
   update();
 }
+
+// ---------- Secondary pages: question-type cards ----------
+function renderTypesPage(t, meta, label, prev, next) {
+  const u = meta.unit, L = LEVELS[meta.level];
+  const navName = x => x.feature ? x.title : 'Topic ' + x.n + (x === next ? ': ' + x.title : '');
+  const beyond = t.beyond ? `<span class="beyond" title="This goes further than the MOE Secondary 1 syllabus">${t.beyond}</span>` : '';
+  main.innerHTML = `
+  <div class="crumbs"><a href="${L.home}">${L.label}</a> › ${u.chapter ? u.chapter + ' › ' : ''}${u.title}</div>
+  <section class="topic-hero sec" style="background:linear-gradient(135deg, ${u.color}, ${shade(u.color)})">
+    <div>
+      <div class="kicker">${label} ${beyond}</div>
+      <h1>${t.title || meta.title}</h1>
+      <p>${fmt(t.intro)}</p>
+      <div class="chips">${(t.skills || []).map(x => `<span class="chip">${x}</span>`).join('')}</div>
+    </div>
+    <div class="art${t.img ? ' photo' : ''}">${t.img ? pic(t.img) : t.art ? t.art() : ''}</div>
+  </section>
+  ${t.lead ? `<section class="section"><div class="card lead">${fmt(t.lead.text)}${t.lead.art ? `<div class="art-inline">${t.lead.art()}</div>` : ''}</div></section>` : ''}
+  <div class="card score-card" id="score" style="margin:18px 0"></div>
+  ${t.types.map((ty, k) => `
+  <section class="section type-sec" id="type-${k + 1}">
+    <div class="section-title"><div class="ico" style="background:${u.color}22;color:${u.color}">${ty.icon || (k + 1)}</div><h2>${ty.label || 'Type ' + (k + 1)}: ${ty.title}</h2>${ty.idea ? `<span class="idea">${ty.idea}</span>` : ''}</div>
+    <div class="card worked">
+      <div class="worked-head">Worked example</div>
+      <div class="q-prompt">${fmt(ty.master.prompt)}</div>
+      ${ty.master.art ? `<div class="q-art">${ty.master.art()}</div>` : ''}
+      <div class="wsteps" data-k="${k}"></div>
+      <div class="step-controls"><button class="btn sun small" data-next="${k}">Next step ▶</button><button class="btn alt small" data-all="${k}">Show all</button><span class="step-count" data-count="${k}"></span></div>
+      ${ty.master.tip ? `<div class="tip" data-tip="${k}" hidden><div class="who">${A.leoFace('teach')}</div><div><b>Leo's tip.</b> ${fmt(ty.master.tip)}</div></div>` : ''}
+    </div>
+    ${ty.practice && ty.practice.length ? `<h3 class="follow">Your turn</h3><div class="qlist" data-q="${k}"></div>` : ''}
+  </section>`).join('')}
+  ${t.practice && t.practice.length ? `<section class="section" id="practice">
+    <div class="section-title"><div class="ico" style="background:var(--leaf-l)">✏️</div><h2>${t.practiceTitle || 'Topic Practice'}</h2></div>
+    <div class="qlist" id="qlist"></div>
+  </section>` : ''}
+  ${t.adult ? `<details class="adult card"><summary>Notes for parents &amp; teachers</summary><div>${fmt(t.adult)}</div></details>` : ''}
+  <div class="navrow">
+    ${prev ? `<a class="btn alt" href="#/t/${prev.id}">← ${prev.feature ? prev.title : 'Topic ' + prev.n}</a>` : '<span></span>'}
+    ${next ? `<a class="btn" href="#/t/${next.id}">${navName(next)} →</a>` : `<a class="btn" href="${L.home}">Back to all topics</a>`}
+  </div>`;
+
+  t.types.forEach((ty, k) => {
+    const box = main.querySelector(`.wsteps[data-k="${k}"]`), steps = ty.master.steps;
+    const nb = main.querySelector(`[data-next="${k}"]`), ab = main.querySelector(`[data-all="${k}"]`), cnt = main.querySelector(`[data-count="${k}"]`);
+    let shown = 0;
+    const add = () => {
+      if (shown >= steps.length) return;
+      const st = steps[shown++];
+      box.insertAdjacentHTML('beforeend', `<div class="ws"><div class="why">${fmt(st.why || '')}</div><div class="work">${fmt(st.text)}${st.art ? `<div class="art-inline">${st.art()}</div>` : ''}</div></div>`);
+      cnt.textContent = `Step ${shown} of ${steps.length}`;
+      if (shown >= steps.length) { nb.disabled = true; nb.textContent = 'All done ✓'; ab.style.display = 'none'; const tp = main.querySelector(`[data-tip="${k}"]`); if (tp) tp.hidden = false; }
+    };
+    add();
+    nb.onclick = add; ab.onclick = () => { while (shown < steps.length) add(); };
+  });
+  const update = () => {
+    const sc = topicScore(t);
+    main.querySelector('#score').innerHTML = `<div class="bigstars" aria-label="${sc.stars} of 3 stars">${starStr(sc.stars)}</div>
+      <div style="flex:1;min-width:200px"><b>${sc.done} of ${sc.total} questions done</b><div class="meter" style="margin-top:6px"><i style="width:${sc.total ? Math.round(100 * sc.done / sc.total) : 0}%"></i></div>
+      <small style="color:var(--ink-soft)">Stars count every "Your turn" question and the Topic Practice. First-try answers count most. ★★★ = 90% or more.</small></div>
+      <button class="btn alt small" id="resetT">Start again</button>`;
+    main.querySelector('#resetT').onclick = () => { if (confirm('Clear your answers for this page?')) { resetTopic(t.id); renderTopic(t.id); } };
+  };
+  t.types.forEach((ty, k) => { const ql = main.querySelector(`.qlist[data-q="${k}"]`); if (ql) ty.practice.forEach((q, j) => ql.append(renderQuestion(q, (k + 1) + '.' + (j + 1), t.id, update))); });
+  const ql = main.querySelector('#qlist');
+  if (ql) {
+    let examShown = false;
+    t.practice.forEach((q, j) => {
+      if (q.exam && !examShown) { examShown = true; ql.insertAdjacentHTML('beforeend', `<div class="exam-band"><span>Exam Style</span> Questions in the style of a school exam paper.</div>`); }
+      ql.append(renderQuestion(q, j + 1, t.id, update));
+    });
+  }
+  update();
+}
+const S1_HERO = '';
 
 // AI illustration: { src, alt, w, h }
 const HERO1_ALT = 'Leo the lion cub sits on a picnic mat in a park near HDB blocks with Wei Ming, Aisyah, Chloe and Arjun, among towers of coloured blocks, shapes and a toy balance.';

@@ -1,12 +1,14 @@
 // Verifies every practice question: answer keys parse, MCQ indexes valid, compare symbols valid,
 // and the stored answers pass the same checker the site uses.
 import { TOPICS } from './js/content/index.js';
-import { checkQuestion, checkBlank } from './js/engine.js';
+import { checkQuestion, checkBlank, answerText } from './js/engine.js';
 let n = 0, bad = 0;
 const fail = (t, q, m) => { bad++; console.log(`FAIL ${t}/${q.id}: ${m}`); };
 for (const [tid, t] of Object.entries(TOPICS)) {
   const ids = new Set();
-  for (const q of t.practice) {
+  const all = [...(t.types || []).flatMap(x => x.practice || []), ...(t.practice || [])];
+  if (t.types) for (const ty of t.types) { const m = ty.master; if (!m || !m.prompt || !m.steps?.length) console.log(`FAIL ${tid}: type "${ty.title}" has no worked master problem`), bad++; }
+  for (const q of all) {
     n++;
     if (ids.has(q.id)) fail(tid, q, 'duplicate id'); ids.add(q.id);
     if (!q.hint) fail(tid, q, 'no hint'); if (!q.solution) fail(tid, q, 'no solution');
@@ -21,12 +23,18 @@ for (const [tid, t] of Object.entries(TOPICS)) {
     } else if (q.type === 'blanks') {
       const slots = new Set([...q.template.matchAll(/\{(?:[mf]:)?([\d,]+)\}/g)].flatMap(m => m[1].split(',').map(Number)));
       if (slots.size !== q.blanks.length) fail(tid, q, `template has ${slots.size} slots, ${q.blanks.length} blanks`);
-      if (!checkQuestion(q, q.blanks.map(b => [].concat(b.answer)[0]))) fail(tid, q, 'own answer fails');
+      if (!checkQuestion(q, q.blanks.map(b => answerText(b)))) fail(tid, q, 'own answer fails');
+    } else if (q.type === 'proof') {
+      if (!q.checklist || q.checklist.length < 2) fail(tid, q, 'proof needs a checklist');
     } else fail(tid, q, 'unknown type ' + q.type);
   }
 }
 // parser sanity
 const pc = [[{ answer: 0.625 }, '.625', true], [{ answer: 0.625 }, '5/8', true], [{ answer: 2.75 }, '2 3/4', true], [{ answer: 30 }, '30 cm', true], [{ answer: 30 }, '$30', true], [{ answer: 30 }, '3O', false], [{ answer: 7 }, '', false], [{ answer: -5 }, '-5', true], [{ answer: -5 }, '−5', true], [{ answer: -5 }, '5', false], [{ answer: -1.75 }, '-1 3/4', true], [{ answer: -0.75 }, '-3/4', true]];
+pc.push([{ kind: 'set', answer: [3, 5] }, '5 or 3', true], [{ kind: 'set', answer: [3, 5] }, '3', false], [{ kind: 'set', answer: [-0.5, 4] }, 'x=-1/2, x=4', true],
+  [{ kind: 'pair', answer: [2, -1] }, '(2, −1)', true], [{ kind: 'pair', answer: [2, -1] }, '(-1, 2)', false],
+  [{ kind: 'ineq', answer: 'm<2' }, '2>m', true], [{ kind: 'ineq', answer: 'm<2' }, 'm<=2', false], [{ kind: 'ineq', answer: '-1<=x<3' }, '-1 ≤ x < 3', true],
+  [{ kind: 'expr', answer: '3x-4' }, '-(4-3x)', true], [{ kind: 'expr', answer: '3x-4', simplified: true }, '-(4-3x)', false], [{ kind: 'expr', answer: '3x-4' }, '3x+4', false]);
 for (const [b, v, exp] of pc) if (checkBlank(b, v) !== exp) { bad++; console.log('PARSER FAIL', b, v); }
 console.log(`${n} questions checked, ${bad} problems`);
 process.exit(bad ? 1 : 0);

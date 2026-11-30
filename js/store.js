@@ -13,9 +13,12 @@ export function getQ(topicId, qid) { return (load()[topicId] || {})[qid]; }
 export function setQ(topicId, qid, rec) {
   const d = load(); d[topicId] = d[topicId] || {}; d[topicId][qid] = rec; save(d);
 }
+// Every marked question on a page: the follow-ups under each type card, then the topic practice.
+// Proof questions are self-checked and carry no stars.
+export const scoredQs = topic => [...(topic.types || []).flatMap(x => x.practice || []), ...(topic.practice || [])].filter(q => q.type !== 'proof');
 export function topicScore(topic) {
   const recs = load()[topic.id] || {};
-  const qs = topic.practice || [];
+  const qs = scoredQs(topic);
   let pts = 0, done = 0;
   for (const q of qs) {
     const r = recs[q.id]; if (!r) continue;

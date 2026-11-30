@@ -1,4 +1,4 @@
-import { fmt, parseNum, sameNum, norm } from './format.js';
+import { fmt, parseNum, sameNum, norm, parseSet, sameSet, parsePair, parseIneq, sameIneq, showIneq, parseExpr, sameExpr } from './format.js';
 import { getQ, setQ } from './store.js';
 import { leoFace } from './art.js';
 
@@ -32,7 +32,27 @@ export function unreducedPair(q, resp) {
     return Number.isInteger(n) && Number.isInteger(d) && d > 0 && n * ad === d * an && (n !== an || d !== ad);
   });
 }
+// What a blank's answer looks like when we print it (and what the tests type in).
+export function answerText(b) {
+  if (b.kind === 'set') return [].concat(b.answer).map(String).join(' or ');
+  if (b.kind === 'pair') return `(${b.answer[0]}, ${b.answer[1]})`;
+  if (b.kind === 'ineq' || b.kind === 'expr') return [].concat(b.answer)[0];
+  return [].concat(b.answer)[0];
+}
+export function answerShow(b) {
+  const t = String(answerText(b));
+  if (b.show) return b.show;
+  if (b.kind === 'ineq') return showIneq(parseIneq(t));
+  return t.replace(/-/g, '−').replace(/\*/g, '×');
+}
 export function checkBlank(b, val) {
+  if (b.kind === 'set') return sameSet(parseSet(val), [].concat(b.answer).map(a => typeof a === 'number' ? a : parseNum(a)));
+  if (b.kind === 'pair') { const p = parsePair(val); return !!p && sameNum(p[0], parseNum(b.answer[0])) && sameNum(p[1], parseNum(b.answer[1])); }
+  if (b.kind === 'ineq') return [].concat(b.answer).some(a => sameIneq(parseIneq(val), parseIneq(a)));
+  if (b.kind === 'expr') {
+    if (b.simplified && /[()]/.test(String(val))) return false;
+    return [].concat(b.answer).some(a => sameExpr(String(val), String(a)));
+  }
   const answers = Array.isArray(b.answer) ? b.answer : [b.answer];
   if (b.kind === 'text') return answers.some(a => norm(a) === norm(val));
   if (notSimplest(val)) return false;
@@ -46,6 +66,7 @@ export function checkQuestion(q, resp) {
   }
   if (q.type === 'compare') return q.pairs.every((p, i) => resp[i] === p[2]);
   if (q.type === 'blanks') return q.blanks.every((b, i) => checkBlank(b, resp[i]));
+  if (q.type === 'proof') return true;
   return false;
 }
 
@@ -58,7 +79,8 @@ function renderTemplate(tpl, blanks) {
 }
 function inp(i, blanks, size) {
   const b = blanks[i] || {};
-  const mode = b.kind === 'text' || b.signed ? 'text' : 'decimal'; // signed: answers may be negative, and the decimal keypad has no minus key on iPhones
+  const mode = b.kind || b.signed ? 'text' : 'decimal'; // signed: answers may be negative, and the decimal keypad has no minus key on iPhones
+  if (b.kind && b.kind !== 'text' && !size) size = b.kind === 'expr' || b.kind === 'ineq' ? 'wide' : 'mid';
   return `<input class="blank ${size}" data-i="${i}" inputmode="${mode}" autocomplete="off" aria-label="${b.label || 'answer ' + (+i + 1)}">`;
 }
 
@@ -112,8 +134,13 @@ export function renderQuestion(q, n, topicId, onChange) {
       });
       body.append(row);
     });
+  } else if (q.type === 'proof') {
+    body.append(h('textarea', { class: 'proof-box', rows: '5', 'aria-label': 'Write your working or proof here', placeholder: 'Write your argument here first. Then reveal the model answer and tick off what you covered.' }));
   } else if (q.type === 'blanks') {
     body.append(h('div', { class: 'blanks' }, renderTemplate(q.template, q.blanks)));
+    const HELP = { set: 'For more than one answer, type them all, e.g. <code>3 or -5</code>.', pair: 'Type a pair like <code>(2, -1)</code>.', ineq: 'Type an inequality like <code>m &lt; 2</code> or <code>-1 &lt;= x &lt; 3</code> (use &lt;= for ≤).', expr: 'Type an expression like <code>3x - 4</code> or <code>a^2 + 2ab</code>.' };
+    const kinds = [...new Set(q.blanks.map(b => b.kind).filter(k => HELP[k]))];
+    if (kinds.length) body.append(h('p', { class: 'q-sub fmt-help' }, '<small>' + kinds.map(k => HELP[k]).join(' ') + '</small>'));
     body.querySelectorAll('.blank').forEach(i => {
       i.addEventListener('input', () => i.classList.remove('bad', 'ok'));
       i.addEventListener('keydown', e => { if (e.key === 'Enter') check(); });
@@ -121,7 +148,7 @@ export function renderQuestion(q, n, topicId, onChange) {
   }
 
   const actions = h('div', { class: 'q-actions' });
-  const checkBtn = h('button', { class: 'btn', type: 'button' }, 'Check my answer');
+  const checkBtn = h('button', { class: 'btn', type: 'button' }, q.type === 'proof' ? 'Reveal model answer' : 'Check my answer');
   const showBtn = h('button', { class: 'btn alt small', type: 'button' }, 'Show me how');
   const againBtn = h('button', { class: 'btn alt small', type: 'button', style: 'display:none' }, '↻ Try it again');
   actions.append(checkBtn, showBtn, againBtn);
@@ -145,6 +172,7 @@ export function renderQuestion(q, n, topicId, onChange) {
   }
   function check() {
     if (locked) return;
+    if (q.type === 'proof') { revealProof(); return; }
     const r = readResp();
     if (incomplete(r)) { say('try', 'Finish first!', q.type === 'mcq' ? 'Pick an answer, then press <b>Check</b>.' : 'Fill in every answer first.'); return; }
     if (checkQuestion(q, r)) { finish(tries === 0 && !nudged ? 'first' : 'later'); return; }
@@ -159,6 +187,14 @@ export function renderQuestion(q, n, topicId, onChange) {
     if (tries >= 2) { finish('shown', true); return; }
     say('try', pick(TRY), q.hint ? `<b>Hint:</b> ${fmt(q.hint)}` : 'Read the question again carefully.');
   }
+  function revealProof() {
+    locked = true;
+    setQ(topicId, q.id, { status: 'proof', tries: 0 });
+    checkBtn.style.display = 'none'; showBtn.style.display = 'none';
+    const list = (q.checklist || []).map((c, j) => `<label class="chk"><input type="checkbox"> ${fmt(c)}</label>`).join('');
+    say('sol', 'Model answer', solutionHTML(), list ? `<b>Check your own answer:</b></p><div class="checklist">${list}</div><p>` : '');
+    tag(); onChange && onChange();
+  }
   function markWrong(r) {
     if (q.type === 'mcq') body.querySelectorAll('.opt').forEach((x, j) => x.classList.toggle('wrong', r.includes(j) && ![].concat(q.answer).includes(j)));
     if (q.type === 'compare') body.querySelectorAll('.cmp-row').forEach((row, i) => row.querySelectorAll('.cmp-btn').forEach(b => b.classList.toggle('wrong', b.dataset.sym === r[i] && r[i] !== q.pairs[i][2])));
@@ -169,7 +205,7 @@ export function renderQuestion(q, n, topicId, onChange) {
     if (q.type === 'compare') body.querySelectorAll('.cmp-row').forEach((row, i) => row.querySelectorAll('.cmp-btn').forEach(b => { b.disabled = true; if (b.dataset.sym === q.pairs[i][2]) { b.classList.add('right'); b.classList.remove('wrong'); } }));
     if (q.type === 'blanks') body.querySelectorAll('.blank').forEach(i => {
       const b = q.blanks[i.dataset.i];
-      if (!checkBlank(b, i.value)) { i.value = [].concat(b.answer)[0]; i.classList.remove('bad'); i.classList.add('ok'); i.style.fontStyle = 'italic'; }
+      if (!checkBlank(b, i.value)) { i.value = String(answerText(b)).replace(/<=/g, '≤').replace(/>=/g, '≥'); i.classList.remove('bad'); i.classList.add('ok'); i.style.fontStyle = 'italic'; }
       else i.classList.add('ok');
       i.readOnly = true;
     });
@@ -229,7 +265,8 @@ export function renderQuestion(q, n, topicId, onChange) {
     const t = el.querySelector('.q-tag');
     el.classList.toggle('correct', !!r && r.status !== 'shown');
     el.classList.toggle('revealed', !!r && r.status === 'shown');
-    if (!r) { t.className = 'q-tag'; t.textContent = 'Not tried'; return; }
+    if (!r) { t.className = 'q-tag'; t.textContent = q.type === 'proof' ? 'Self-check' : 'Not tried'; return; }
+    if (r.status === 'proof') { t.className = 'q-tag done'; t.textContent = '✓ Self-checked'; return; }
     t.className = 'q-tag ' + (r.status === 'shown' ? 'seen' : 'done');
     t.textContent = r.status === 'first' ? '✓ First try!' : r.status === 'later' ? '✓ Solved' : 'Solution seen';
   }
