@@ -8,9 +8,11 @@ Free, interactive maths-thinking practice for Primary 4 and Primary 5 pupils in 
 - ✏️ **Practise**: questions rated ★ to ★★★ with instant checking, a hint after a wrong first try, and a worked solution after a second wrong try
 - ⭐ **Stars** per topic, saved only in the child's browser (localStorage)
 
-Questions and stories are **original** and set in everyday Singapore life (kopitiam, prata shop, MRT, HDB estates). Each level's topic sequence is modelled on the contents list of a maths-thinking workbook for that level. No text or images from those books are reproduced. P4 illustrations are hand-coded SVG; P5 and P6 scene illustrations are AI-generated, and all maths diagrams are hand-coded SVG drawn to match each question.
+Questions and stories are **original** and set in everyday Singapore life (kopitiam, prata shop, MRT, HDB estates). Each level's topic sequence is modelled on the contents list of a maths-thinking workbook for that level. No text or images from those books are reproduced. P4 illustrations are hand-coded SVG; P3, P5 and P6 scene illustrations are AI-generated, and all maths diagrams are hand-coded SVG drawn to match each question.
 
 ## Contents
+**Primary 3** (`#/p3`): complete. 12 units, 34 pages (26 topics, 3 Maths Stories, 4 Maths in Life pages and a Challenge Zone), 306 questions, following the P3 workbook's topic sequence: decimals and fractions, units of area and volume, grouping to calculate, perimeters and areas, magic shapes, table reasoning, patterns and calendars, meeting and catching up, model drawing, age problems, repeating patterns, intervals, working backwards, passing the ball, one-stroke routes, counting shapes, making numbers and overlapping groups.
+
 **Primary 4** (`#/`): all 13 units are complete, with 28 topics and about 280 practice questions.
 
 **Primary 5** (`#/p5`): complete. 13 units, 34 pages (26 topics, 4 Maths Stories, 3 Maths in Life pages and a Challenge Zone), 298 questions, following the P5 workbook's topic sequence: number sense, factors and primes, area and surface area, logical thinking, journey graphs, drawing diagrams, supposition, equations, counting routes, colouring maps, overlapping, the worst case and the pigeonhole principle.
@@ -31,9 +33,9 @@ A plain static site, with no build step.
 ```
 python3 -m http.server   # then open http://localhost:8000
 node tests.mjs           # checks every answer key against the site's own checker
-for f in tools/verify/*.py tools/verify/p5/*.py tools/verify/p6/*.py; do python3 $f | tail -1; done   # independent recomputation
+for f in tools/verify/*.py tools/verify/p3/*.py tools/verify/p5/*.py tools/verify/p6/*.py; do python3 $f | tail -1; done   # independent recomputation
 ```
-Content lives in `js/content/unitN.js` (P4) and `js/content/p5/unitN.js` (P5) and `js/content/p6/unitN.js` (P6). SVG illustrations are in `js/art.js`; AI illustrations are in `img/p5/` and `img/p6/`. See `AUTHORING.md` before adding content.
+Content lives in `js/content/unitN.js` (P4), `js/content/p3/unitN.js` (P3), `js/content/p5/unitN.js` (P5) and `js/content/p6/unitN.js` (P6). SVG illustrations are in `js/art.js`; AI illustrations are in `img/p3/`, `img/p5/` and `img/p6/`. See `AUTHORING.md` before adding content.
 
 ### Question types
 - `mcq`: one answer (`answer: 2`) or several (`answer: [0, 2]`)

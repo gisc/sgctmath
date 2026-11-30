@@ -109,3 +109,13 @@ Same as P5 (section 8), with these differences.
 - **`p6/draw.js`** adds `numberLine(a, b, {…})` on top of the P5 helpers.
 - **Image pipeline (faster):** generate images, then `insert_fill` each media id onto one of the 10 pages of the scratch Canva design `DAHcXslrzrY` (left 0, top 0, 1920 × 1080), commit, export PNG width 1300, open each URL in the cloud browser and run `grab_ai.py`. If Canva adds a small sparkle mark in a corner, run `python3 tools/desparkle.py img/p6/<name>.webp [r0 b0 r1 b1]` and check `/home/claude/scratch/corner.png`.
 - **Diagram check:** `python3 tools/svgsheet.py <ids> out.png` makes one contact sheet of every diagram; also check that no page is wider than 390 px.
+
+## 10. Primary 3 (added 2026-11-30)
+Same as P5 and P6 (sections 8–9), with these differences.
+- **Files:** `js/content/p3/` (catalog, index, `draw.js`, `unit1.js` … `unit12.js`) and `tools/verify/p3/` (`unit1.py` … `unit7.py`, `unit8_12.py`). Images in `img/p3/`. Ids use the `p3` prefix (`p3t01`–`p3t26`, `p3S1`–`p3S3`, `p3L1`–`p3L4`, `p3CZ`). Home is `#/p3`.
+- **Source pages:** `/home/claude/bookpages3/NNN.jpg`. Topic sequence only.
+- **Pupils' age:** about 9. Keep sentences short, numbers small and contexts familiar (school, HDB, hawker centre, parks). `adult` notes refer to the MOE P3 syllabus and say honestly when a topic is enrichment.
+- **Fractions:** only answers in simplest form count.
+- **`p3/draw.js`** re-exports the P6 helpers; unit files keep their own small helpers (`bars`, `beads`, `piles`, `graph`, `grid`, `venn` and so on).
+- **Stories and pictures:** every explore setup must agree with its picture (who is in it, the setting, the time of day). Rewrite the story, or regenerate the picture, when they disagree.
+
