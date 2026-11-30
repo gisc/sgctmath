@@ -91,7 +91,7 @@ export function renderQuestion(q, n, topicId, onChange) {
     <div class="q-level" title="Difficulty ${lv} of 3">${'★'.repeat(lv)}<span class="off">${'★'.repeat(3 - lv)}</span></div>
     <span class="q-tag"></span></div>
     <div class="q-prompt">${fmt(q.prompt)}</div>
-    ${q.art ? `<div class="q-art">${q.art}</div>` : ''}`;
+    ${q.art ? `<div class="q-art">${typeof q.art === "function" ? q.art() : q.art}</div>` : ''}`;
   const body = h('div', { class: 'q-body' });
   el.append(body);
   let resp;          // current response
