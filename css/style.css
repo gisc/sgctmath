@@ -251,3 +251,4 @@ main:focus,main:focus-visible{outline:none}
 .gx.gw{color:#0b7a73}.gx.gd{color:#d6453a}
 .key h4 .gx{font-size:1em}
 .tbl .off{color:#d9dee8}
+.setup-art{margin:4px 0 14px;overflow-x:auto}.setup-art svg{max-width:100%;height:auto;display:block}

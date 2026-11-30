@@ -13,7 +13,7 @@ Questions and stories are **original** and set in everyday Singapore life (kopit
 ## Contents
 **Primary 4** (`#/`): all 13 units are complete, with 28 topics and about 280 practice questions.
 
-**Primary 5** (`#/p5`): in progress. Topics 1–4 are live (whole and decimal parts, factors and multiples, HCF and LCM, primes); 13 units are planned, following the P5 workbook's topic sequence.
+**Primary 5** (`#/p5`): complete. 13 units, 34 pages (26 topics, 4 Maths Stories, 3 Maths in Life pages and a Challenge Zone), 298 questions, following the P5 workbook's topic sequence: number sense, factors and primes, area and surface area, logical thinking, journey graphs, drawing diagrams, supposition, equations, counting routes, colouring maps, overlapping, the worst case and the pigeonhole principle.
 
 Primary 4:
 
