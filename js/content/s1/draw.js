@@ -48,3 +48,24 @@ export function crease(x, y1, y2) { return `<path d="M${x} ${y1} V${y2}" stroke=
 
 // Small HTML table helper.
 export const table = (head, rows, cls = 'tbl') => `<table class="${cls}"><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+
+// Number line showing solution sets: ranges = [{ from, to, lo: 'open'|'closed'|null, hi: ..., color, text, lift }]
+// (from/to may be ±Infinity for rays). Marks = [{ v, label, color }] are labels above the line at given values.
+export function rangeLine(a, b, { ranges = [], marks = [], dots = [], step = 1, width = 460, label = 'Number line', maxw = 520 } = {}) {
+  const L = 24, R = width - 30, y = 92, sx = v => L + (v - a) * (R - L) / (b - a);
+  let g = `<path d="M${L - 10} ${y} H${R + 18}" stroke="${INK}" stroke-width="3"/><path d="M${R + 10} ${y - 7} l9 7 l-9 7" fill="none" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>`;
+  for (let v = a; v <= b + 1e-9; v += step) {
+    const x = sx(v); g += `<path d="M${x} ${y - 7} v14" stroke="${INK}" stroke-width="2.5"/>` + T(x, y + 28, String(Math.round(v * 100) / 100).replace('-', '−'), { size: 15, fill: v === 0 ? '#0b7a73' : INK });
+  }
+  ranges.forEach(({ from, to, lo = 'open', hi = 'open', color = '#4b4fc9', lift = 0 }) => {
+    const h = y - 30 - lift, x1 = sx(Math.max(from, a - 0.4)), x2 = sx(Math.min(to, b + 0.4));
+    g += `<path d="M${x1} ${h} H${x2}" stroke="${color}" stroke-width="4" stroke-linecap="round"/>`;
+    [[from, lo, x1], [to, hi, x2]].forEach(([v, kind, xx]) => {
+      if (!isFinite(v) || !kind) return;
+      g += `<path d="M${xx} ${h} V${y}" stroke="${color}" stroke-width="1.5" stroke-dasharray="4 3"/><circle cx="${xx}" cy="${h}" r="6" fill="${kind === 'closed' ? color : '#fff'}" stroke="${color}" stroke-width="2.5"/>`;
+    });
+  });
+  dots.forEach(({ v, color = '#3dbb6b' }) => { g += `<circle cx="${sx(v)}" cy="${y}" r="6" fill="${color}" stroke="${INK}" stroke-width="1.5"/>`; });
+  marks.forEach(({ v, label: t, color = '#7b61ff', lift = 0 }) => { g += T(sx(v), y - 42 - lift, t, { size: 15, fill: color }); });
+  return svg(`0 0 ${width} 132`, g, label, `style="max-width:${maxw}px"`);
+}

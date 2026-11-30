@@ -8,4 +8,5 @@ import ch3a from './ch3a.js';
 import ch3b from './ch3b.js';
 import ch3c from './ch3c.js';
 import ch3d from './ch3d.js';
-export const TOPICS = { ...ch1a, ...ch1b, ...ch1c, ...ch1d, ...ch1e, ...ch2, ...ch3a, ...ch3b, ...ch3c, ...ch3d };
+import ch4 from './ch4.js';
+export const TOPICS = { ...ch1a, ...ch1b, ...ch1c, ...ch1d, ...ch1e, ...ch2, ...ch3a, ...ch3b, ...ch3c, ...ch3d, ...ch4 };
