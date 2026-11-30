@@ -13,7 +13,7 @@ Questions and stories are **original** and set in everyday Singapore life (kopit
 ## Contents
 **Primary 4** (`#/`): all 13 units are complete, with 28 topics and about 280 practice questions.
 
-**Primary 5** (`#/p5`): in progress. Unit 1 (Whole Parts and Decimal Parts) is live; 13 units are planned, following the P5 workbook's topic sequence.
+**Primary 5** (`#/p5`): in progress. Topics 1–4 are live (whole and decimal parts, factors and multiples, HCF and LCM, primes); 13 units are planned, following the P5 workbook's topic sequence.
 
 Primary 4:
 
