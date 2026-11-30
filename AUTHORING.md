@@ -120,3 +120,13 @@ Same as P5 and P6 (sections 8–9), with these differences.
 - **Stories and pictures:** every explore setup must agree with its picture (who is in it, the setting, the time of day). Rewrite the story, or regenerate the picture, when they disagree.
 - **Downloading exports:** first try `curl -sS -o out.png "<export url>"` in the workspace, then convert it straight to WebP with PIL (resize to width 1200 if wider, quality 84). Don't use `grab_ai.py` on it, because that script crops a browser backdrop. Gi has asked for `export-download.canva.com` to be allowed. If curl gets a 403 from the proxy, fall back to opening each URL in the cloud browser. Don't export many pages as one combined image for the browser route, because the browser shrinks it to fit the window.
 
+## 11. Primary 2 (added 2026-12-01)
+Same as P3 (section 10), with these differences.
+- **Files:** `js/content/p2/` (catalog, index, `draw.js`, `unit1.js` … `unit10.js`) and `tools/verify/p2/` (`unit1_4.py`, `unit5_10.py`). Images in `img/p2/`. Ids use the `p2` prefix (`p2t01`–`p2t24`, `p2S1`–`p2S3`, `p2L1`–`p2L5`, `p2CZ`). Home is `#/p2`.
+- **Source:** the P2 workbook scans (`p2a.pdf` on Gi's PC; page images in `/home/claude/bookpages2/`). Topic sequence only.
+- **Pupils' age:** about 8. Use whole numbers within 1000, times tables to 10, and very short sentences.
+- **Cube drawings:** `unit5.js` has its own oblique `isoCubes` (`towers`, rows[0] = back row, column 0 = left) so that no cube is hidden. Say "no cubes are hidden behind" in the setup when it matters.
+- **Pictures decide the numbers:** when a picture shows a countable amount (books in a stack, kueh left on a tray, fruit on a balance), change the story's numbers to match it, then update the verifier. In P2 this changed t03 (3 oranges = 1 mango), t22 (4 times, 9 more) and t23 (4 kueh left).
+- **Canva page limit:** Canva refuses to edit a design with 102 pages or more. Keep each scratch design to about 35 pages and start a new one (copy a blank design) when it fills up.
+- **Signs and menus:** AI pictures sometimes add prices or poster words. Paint them out with PIL (fill with the nearby colour, then blur lightly) and check a zoomed crop.
+
