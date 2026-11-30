@@ -253,3 +253,6 @@ main:focus,main:focus-visible{outline:none}
 .key h4 .gx{font-size:1em}
 .tbl .off{color:#d9dee8}
 .setup-art{margin:4px 0 14px;overflow-x:auto}.setup-art svg{max-width:100%;height:auto;display:block}
+/* continued fractions: nested fractions shrink only slightly at each level */
+.frac .frac>span{font-size:.96em}
+.cf{display:inline-block;font-size:1.18em;vertical-align:middle}
