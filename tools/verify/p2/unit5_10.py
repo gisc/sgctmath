@@ -153,7 +153,7 @@ chk('t21', [find(lambda c: 3 * c == 15)[0], 4 * find(lambda r: 5 * r == 20)[0], 
             2 * find(lambda c: 3 * c == 36)[0], 2 * find(lambda a: 4 * a == 80)[0], find(lambda w: 4 * w - 6 == w + 6)[0], 2 * 3 * find(lambda r: 4 * r == 12)[0],
             find(lambda a: 5 * a == 45)[0] + 5],
     [5, 16, 5, 20, 24, 40, 4, 18, 14])
-chk('t22 explore', [(w, 3 * w) for w in find(lambda w: 3 * w - w == 12)], [(6, 18)])
+chk('t22 explore', [(w, 4 * w) for w in find(lambda w: 4 * w - w == 9)], [(3, 12)])
 chk('t22', [find(lambda p: 2 * p - p == 3)[0], find(lambda a: 4 * a - a == 15)[0], 5 * find(lambda b: 5 * b - b == 8)[0], 4 * find(lambda b: 3 * b - b == 16)[0],
             4 * find(lambda c: 4 * c - c == 27)[0], 4 * find(lambda p: 3 * p - p == 4)[0], 2 * find(lambda b: 2 * b - 10 == b + 10)[0], find(lambda a: 5 * a - 12 == a)[0],
             3 * find(lambda b: 3 * b - (b + 6) == 10)[0]],
@@ -182,7 +182,7 @@ def fwd(n, steps):
             n //= 2
         else: n += s
     return n
-chk('t23 explore', find(lambda n: fwd(n, ['half', 'half']) == 8), [32])
+chk('t23 explore', find(lambda n: fwd(n, ['half', 'half']) == 4), [16])
 chk('t23 a,b,c', [find(lambda n: fwd(n, ['half']) == 9), find(lambda n: fwd(n, ['half', 'half']) == 5), find(lambda n: fwd(n, ['half', 'half']) == 3)], [[18], [20], [12]])
 chk('t23 d', find(lambda n: fwd(n, ['half', -2]) == 5), [14]); chk('t23 e', find(lambda n: n % 2 == 0 and n - (n // 2 + 1) == 6), [14])
 chk('t23 f', find(lambda n: fwd(n, ['half'] * 3) == 4), [32]); chk('t23 g', find(lambda n: fwd(n, ['half', 'half', 3]) == 10), [28])

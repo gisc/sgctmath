@@ -6,11 +6,11 @@ const CZ = {
   title: 'Mixed Challenge Problems',
   intro: 'You have a full P2 toolbox now: odd and even numbers, units of length and mass, brackets, clever adding, cube puzzles, number patterns, tree-planting gaps, bar models and working backwards. These problems don\'t tell you which tool to use. Read carefully, choose a strategy, and check your answer.',
   skills: ['Choosing a strategy', 'Drawing a picture', 'Checking'],
-  img: { src: 'img/p2/cz-banner.webp', alt: '' },
+  img: { src: 'img/p2/cz-banner.webp', alt: 'Leo the lion cub leads four children up a staircase of giant toy bricks into the sky, towards a shining star past a rainbow.' },
   explore: {
     title: 'Which Tool?',
     setup: 'Along one side of the <b>MRT station</b> walkway, there is a bench at <b>both ends</b> and a bench every <b>6 m</b>. There are <b>8</b> benches. Aisyah walks from the first bench to the last. Then she walks back to the <b>middle</b> of the walkway. How far does she walk altogether?',
-    img: { src: 'img/p2/cz-explore.webp', alt: '' },
+    img: { src: 'img/p2/cz-explore.webp', alt: 'Aisyah walks happily with her backpack along a covered walkway lined with benches beside an MRT station, as a train passes on the viaduct above.' },
     art: () => treeRow(8, { ends: 'both', gapText: '6 m', label: '8 benches along a walkway with 7 gaps of 6 m' }),
     steps: [
       { who: 'leo', mood: 'teach', text: '1. Understand. We need the length of the walkway first, then add the walk back to the middle.' },

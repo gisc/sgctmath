@@ -65,10 +65,10 @@ const t09 = {
   title: 'Perimeter and Area on a Grid',
   intro: 'The <b>perimeter</b> is the distance all the way <b>around</b> a shape. The <b>area</b> is how much <b>flat space</b> it covers. On squared paper, count the <b>sides of squares</b> along the edge for the perimeter, and count the <b>squares</b> inside for the area.',
   skills: ['Count edges for perimeter', 'Count squares for area', 'Slide edges to make a rectangle'],
-  img: { src: 'img/p2/t09-banner.webp', alt: '' },
+  img: { src: 'img/p2/t09-banner.webp', alt: 'Three pupils colour a garden plan drawn on a big sheet of squared paper, with flower beds, a path and a pond.' },
   explore: {
     setup: 'Arjun and Wei Ming each make a garden plan on squared paper. Each square side is <b>1 m</b>. Arjun\'s is a 4 × 3 rectangle. Wei Ming\'s is a staircase that fits in the same 4 × 3 space. Whose garden needs the longer fence? Whose has more space for plants?',
-    img: { src: 'img/p2/t09-explore.webp', alt: '' },
+    img: { src: 'img/p2/t09-explore.webp', alt: 'Arjun shows Wei Ming the raised vegetable beds of a community garden beside HDB blocks, the kind of garden they are planning.' },
     art: () => gridShape([[0, 0], [1, 0], [2, 0], [3, 0], [0, 1], [1, 1], [2, 1], [3, 1], [0, 2], [1, 2], [2, 2], [3, 2]], 4, 3, { label: 'A 4 by 3 rectangle on squared paper' }) + gridShape([[0, 0], [0, 1], [1, 1], [0, 2], [1, 2], [2, 2], [3, 2]], 4, 3, { label: 'A staircase shape: 1 square in the top row, 2 in the middle row, 4 in the bottom row, all lined up on the left' }),
     steps: [
       { who: 'arjun', text: 'My rectangle has 4 + 3 + 4 + 3 = <b>14 m</b> of fence and 4 × 3 = <b>12</b> squares.' },
@@ -125,10 +125,10 @@ const t10 = {
   title: 'Adding and Taking Away Cubes',
   intro: 'A big cube made of small cubes has the same number of <b>layers</b>, <b>rows</b> and <b>columns</b>. A 2 × 2 × 2 cube has 8 small cubes; a 3 × 3 × 3 cube has 27. To find how many cubes to <b>add</b>, work out how many the big cube needs, then take away the cubes you already have.',
   skills: ['Count cubes layer by layer', 'Find the target', 'Target − what you have'],
-  img: { src: 'img/p2/t10-banner.webp', alt: '' },
+  img: { src: 'img/p2/t10-banner.webp', alt: 'Four children on a round rug build a castle of wooden blocks with towers and a ring-shaped wall.' },
   explore: {
     setup: 'Chloe builds this stack of building blocks. No blocks are hidden behind. What is the <b>smallest</b> number of blocks she must add to make it into a big <b>cube</b>?',
-    img: { src: 'img/p2/t10-explore.webp', alt: '' },
+    img: { src: 'img/p2/t10-explore.webp', alt: 'At home, Chloe kneels on the floor stacking coloured cubes into a stepped pile, with a basket of spare cubes beside her.' },
     art: () => isoCubes(pyr, { label: 'A staircase stack of cubes on a 3 by 3 base: the back-left tower is 3 high, the towers next to it are 2 high, then 1 high, and the front-right corner is empty', maxw: 260 }),
     steps: [
       { who: 'chloe', mood: 'think', text: 'The stack is 3 blocks tall and 3 wide each way. So the smallest cube it fits in is 3 × 3 × 3.' },
@@ -179,10 +179,10 @@ const t11 = {
   title: 'Moving Cubes',
   intro: 'To change one shape into another by <b>moving</b> cubes, first count the cubes to decide what the new shape will be. Then keep as many cubes as possible <b>where they are</b>. Only move the cubes that are in the wrong place.',
   skills: ['Count the cubes', 'Pick the target shape', 'Keep what fits'],
-  img: { src: 'img/p2/t11-banner.webp', alt: '' },
+  img: { src: 'img/p2/t11-banner.webp', alt: 'Four pupils build towers with coloured toy bricks at a table while their teacher leans in to watch.' },
   explore: {
     setup: 'Wei Ming has built this wall of 6 cubes. He wants a neat <b>rectangle</b> wall instead. What is the <b>smallest</b> number of cubes he must move?',
-    img: { src: 'img/p2/t11-explore.webp', alt: '' },
+    img: { src: 'img/p2/t11-explore.webp', alt: 'Wei Ming lifts a wooden block off a low wall of coloured cubes on a table while Leo the lion cub watches closely.' },
     art: () => isoCubes(wall([2, 2, 1, 1]), { label: 'A wall of 6 cubes one deep: towers 2, 2, 1 and 1 high', maxw: 240 }),
     steps: [
       { who: 'weiming', mood: 'think', text: 'I have 2 + 2 + 1 + 1 = 6 cubes. A rectangle of 6 could be 6 × 1, or 3 × 2.' },
@@ -234,10 +234,10 @@ const L2 = {
   title: 'A Big Ring Through a Small Hole',
   intro: 'Can a ring that is <b>bigger</b> than a square hole pass through it, without tearing the paper? Yes! <b>Folding</b> paper changes the shape of a hole. Folding and cutting are great ways to think about shapes, lines of symmetry and counting.',
   skills: ['Folding changes shapes', 'Fold and cut', 'Count the layers'],
-  img: { src: 'img/p2/l2-banner.webp', alt: '' },
+  img: { src: 'img/p2/l2-banner.webp', alt: 'On the school stage at a talent show, Arjun holds up a sheet of paper with a dragon drawing while classmates in the audience clap and cheer.' },
   explore: {
     setup: 'At a school talent show, Arjun cuts a <b>square hole</b> in a sheet of paper. He holds up a metal ring that is <b>wider</b> than the hole. "I will pass this ring through the hole without tearing the paper!" How can he do it?',
-    img: { src: 'img/p2/l2-explore.webp', alt: '' },
+    img: { src: 'img/p2/l2-explore.webp', alt: 'On stage, Arjun holds up a metal ring in one hand and a sheet of paper with a small square hole in the other, while Aisyah in the audience looks puzzled.' },
     steps: [
       { who: 'aisyah', mood: 'think', text: 'The ring is wider than every side of the hole. It can\'t possibly fit!' },
       { who: 'leo', mood: 'teach', text: 'Watch the trick. Arjun folds the paper in half along a line through two corners of the square. The hole becomes a triangle on the fold.' },

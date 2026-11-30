@@ -207,7 +207,7 @@ function renderTopic(id) {
 }
 
 // AI illustration: { src, alt, w, h }
-const HERO2_ALT = '';
+const HERO2_ALT = 'Leo the lion cub builds a tower of coloured blocks with Wei Ming, Aisyah, Arjun and Chloe in a school courtyard beside a dragon playground.';
 const HERO3_ALT = 'Four pupils in school uniform playing hopscotch on a grid of coloured shapes in a park beside HDB flats';
 const HERO6_ALT = 'Four pupils in school uniform solving shape puzzles at a round table in a sunny rooftop garden among HDB blocks';
 const pic = p => `<img src="${p.src}" alt="${p.alt}" width="${p.w || 1200}" height="${p.h || 676}" loading="lazy" decoding="async">`;

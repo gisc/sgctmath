@@ -42,10 +42,10 @@ const t02 = {
   title: 'Units of Length',
   intro: 'We measure short things in <b>centimetres</b> (cm) and long things in <b>metres</b> (m). <b>1 m = 100 cm</b>. A finger is about 1 cm wide; a big step is about 1 m. Always ask: does my answer make sense?',
   skills: ['Choose cm or m', '1 m = 100 cm', 'Check that it makes sense'],
-  img: { src: 'img/p2/t02-banner.webp', alt: '' },
+  img: { src: 'img/p2/t02-banner.webp', alt: 'Children in a classroom measuring things: two measure a desk with a ruler and two boys stretch a tape measure up a doorway.' },
   explore: {
     setup: 'Arjun writes in his diary: "My pencil is <b>15 m</b> long and my classroom door is <b>2 cm</b> tall." Chloe laughs. What has Arjun mixed up?',
-    img: { src: 'img/p2/t02-explore.webp', alt: '' },
+    img: { src: 'img/p2/t02-explore.webp', alt: 'Arjun writes carefully in his diary while Chloe, beside him, laughs.' },
     art: () => ruler(15, 15, { name: 'pencil', label: 'A pencil lying along a ruler from 0 to 15 centimetres' }),
     steps: [
       { who: 'chloe', mood: 'happy', text: 'A pencil as long as 15 metres? That\'s longer than a bus!' },
@@ -102,17 +102,17 @@ const t03 = {
   title: 'Units of Mass',
   intro: 'We measure light things in <b>grams</b> (g) and heavy things in <b>kilograms</b> (kg). <b>1 kg = 1000 g</b>. On a balance, the heavier side goes <b>down</b>. If two things balance, they have the same mass, so you can <b>swap</b> one for the other.',
   skills: ['Choose g or kg', '1 kg = 1000 g', 'Swap things that balance'],
-  img: { src: 'img/p2/t03-banner.webp', alt: '' },
+  img: { src: 'img/p2/t03-banner.webp', alt: 'A smiling uncle behind a fruit stall with a pan balance, oranges, mangoes, papayas and pineapples.' },
   explore: {
-    setup: 'At the wet market, Aisyah sees a balance. <b>2 oranges</b> balance <b>1 mango</b>, and <b>2 mangoes</b> balance <b>1 papaya</b>. How many oranges would balance the papaya?',
-    img: { src: 'img/p2/t03-explore.webp', alt: '' },
-    art: () => balance(many('orange', 2), many('mango', 1), { label: 'A balance with 2 oranges on the left and 1 mango on the right, level' }) + balance(many('mango', 2), many('papaya', 1), { label: 'A balance with 2 mangoes on the left and 1 papaya on the right, level' }),
+    setup: 'At the wet market, Aisyah sees a balance. <b>3 oranges</b> balance <b>1 mango</b>, and <b>2 mangoes</b> balance <b>1 papaya</b>. How many oranges would balance the papaya?',
+    img: { src: 'img/p2/t03-explore.webp', alt: 'Aisyah watches a pan balance at a market stall: three oranges on one pan balance one mango on the other.' },
+    art: () => balance(many('orange', 3), many('mango', 1), { label: 'A balance with 3 oranges on the left and 1 mango on the right, level' }) + balance(many('mango', 2), many('papaya', 1), { label: 'A balance with 2 mangoes on the left and 1 papaya on the right, level' }),
     steps: [
       { who: 'aisyah', mood: 'think', text: 'There are no oranges next to the papaya. How can I tell?' },
       { who: 'leo', mood: 'teach', text: 'Things that balance have the same mass, so we can <b>swap</b> them. The papaya balances 2 mangoes.' },
-      { who: 'weiming', text: 'And each mango balances 2 oranges. So swap each mango for 2 oranges: 2 + 2 = <b>4 oranges</b>!' },
-      { who: 'leo', mood: 'teach', text: 'Now the units. Fruit is weighed in <b>grams</b> or <b>kilograms</b>. If one orange is 200 g, the papaya is 4 × 200 g = 800 g.' },
-      { who: 'chloe', mood: 'happy', text: 'That\'s nearly 1 kg, because <b>1 kg = 1000 g</b>.' },
+      { who: 'weiming', text: 'And each mango balances 3 oranges. So swap each mango for 3 oranges: 3 + 3 = <b>6 oranges</b>!' },
+      { who: 'leo', mood: 'teach', text: 'Now the units. Fruit is weighed in <b>grams</b> or <b>kilograms</b>. If one orange is 100 g, the papaya is 6 × 100 g = 600 g.' },
+      { who: 'chloe', mood: 'happy', text: 'That\'s less than 1 kg, because <b>1 kg = 1000 g</b>.' },
     ],
   },
   keys: [

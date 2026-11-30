@@ -54,10 +54,10 @@ const t12 = {
   title: 'Missing Digits in Multiplication',
   intro: 'In a <b>digit puzzle</b>, some digits of a written sum are hidden. Find them one at a time. Start with the <b>ones</b>: the ones digit of the answer comes from the ones digits being multiplied. Then use the tens, and always <b>check</b> at the end.',
   skills: ['Start with the ones', 'Think about carrying', 'Check by multiplying'],
-  img: { src: 'img/p2/t12-banner.webp', alt: '' },
+  img: { src: 'img/p2/t12-banner.webp', alt: 'Two pupils do maths homework at a kitchen table with a plate of kueh lapis and coconut balls between them.' },
   explore: {
     setup: 'Wei Ming spilled kaya on his homework! In this multiplication, two digits are hidden. What are A and B?',
-    img: { src: 'img/p2/t12-explore.webp', alt: '' },
+    img: { src: 'img/p2/t12-explore.webp', alt: 'Wei Ming spreads his hands in dismay at green kaya smeared across his open exercise book, with kaya toast and a jar of kaya on a plate beside it.' },
     art: () => column(['2A', '3', 'B9'], '×', { label: 'Column multiplication: 2 A times 3 equals B 9' }),
     steps: [
       { who: 'weiming', mood: 'think', text: 'A × 3 must end in 9. Which number times 3 ends in 9?' },
@@ -116,10 +116,10 @@ const t13 = {
   title: 'Missing Digits in Division',
   intro: 'Every division has a matching multiplication: if <b>□ ÷ 4 = 12</b>, then <b>□ = 12 × 4</b>. Use this to find missing numbers. When digits are missing, try the times table and check each one.',
   skills: ['Turn ÷ into ×', 'Try the times table', 'Check by dividing'],
-  img: { src: 'img/p2/t13-banner.webp', alt: '' },
+  img: { src: 'img/p2/t13-banner.webp', alt: 'A teacher gestures at a blank whiteboard while her pupils sit at their desks, thinking hard.' },
   explore: {
     setup: 'Aisyah\'s teacher writes a puzzle on the board: <b>4A ÷ 3 = 1B</b>. A and B are digits. What could they be? There is more than one answer!',
-    img: { src: 'img/p2/t13-explore.webp', alt: '' },
+    img: { src: 'img/p2/t13-explore.webp', alt: 'Aisyah holds a marker and thinks while her teacher in a pink tudung points to the blank whiteboard.' },
     steps: [
       { who: 'aisyah', mood: 'think', text: '4A is a number in the 40s. It must divide exactly by 3.' },
       { who: 'leo', mood: 'teach', text: 'Turn it round: <b>1B × 3 = 4A</b>. Which numbers from 10 to 19, times 3, land in the 40s?' },
@@ -164,10 +164,10 @@ const t14 = {
   title: 'Fill in the Signs',
   intro: 'In these puzzles, the numbers are given but the <b>signs</b> are missing. Decide where to put <b>+</b>, <b>−</b>, <b>×</b> or <b>÷</b> to make the answer right. Look at the size of the answer first: a big answer may need ×, a small one may need −.',
   skills: ['Look at the size of the answer', 'Try and adjust', 'Use the odd/even rule'],
-  img: { src: 'img/p2/t14-banner.webp', alt: '' },
+  img: { src: 'img/p2/t14-banner.webp', alt: 'Four pupils sit cross-legged on a round rug playing a card game, with blank cards laid out between them.' },
   explore: {
     setup: 'Arjun writes <b>1 2 3 4 5</b> on the whiteboard and asks: "Put + or − between the numbers to make <b>5</b>." How can it be done?',
-    img: { src: 'img/p2/t14-explore.webp', alt: '' },
+    img: { src: 'img/p2/t14-explore.webp', alt: 'Arjun stands at the whiteboard holding a marker and grins as Wei Ming, Aisyah and Chloe think hard at their table.' },
     steps: [
       { who: 'chloe', mood: 'think', text: 'If I put + everywhere: 1 + 2 + 3 + 4 + 5 = 15. That\'s 10 too much.' },
       { who: 'leo', mood: 'teach', text: 'Changing a + into a − takes that number away <b>twice</b> (once to remove it, once to subtract it). We need to lose 10, so change the sign in front of a number, or numbers, adding up to <b>5</b>.' },
@@ -219,10 +219,10 @@ const t15 = {
   title: 'Number and Shape Patterns',
   intro: 'A <b>pattern</b> follows a rule. To find the rule, look at how each number <b>changes</b> from one step to the next: does it go up by the same amount, double, or go up by more each time? In a shape puzzle, look at how the numbers in each shape <b>relate</b> to one another.',
   skills: ['Find the step', 'Check the rule', 'Use it to find the missing number'],
-  img: { src: 'img/p2/t15-banner.webp', alt: '' },
+  img: { src: 'img/p2/t15-banner.webp', alt: 'Two children climb an HDB staircase beside a wall mural of repeating coloured half-circles and triangles; the boy points at the pattern.' },
   explore: {
     setup: 'Chloe sees these numbers on the steps of an HDB staircase mural: <b>2, 5, 8, 11, 14, ?</b> What comes next? Then she sees another: <b>1, 2, 4, 7, 11, ?</b>',
-    img: { src: 'img/p2/t15-explore.webp', alt: '' },
+    img: { src: 'img/p2/t15-explore.webp', alt: 'Chloe stands on an HDB staircase, finger on her chin, studying a wall mural of painted steps, arches and spotted balls.' },
     steps: [
       { who: 'chloe', mood: 'think', text: 'From 2 to 5 is +3. From 5 to 8 is +3. From 8 to 11 is +3!' },
       { who: 'leo', mood: 'teach', text: 'So the rule is <b>add 3</b>. 14 + 3 = <b>17</b>.' },
@@ -266,10 +266,10 @@ const t16 = {
   title: 'Shapes That Stand for Numbers',
   intro: 'Sometimes shapes hide numbers. The <b>same shape</b> is always the <b>same number</b>. Find the easiest shape first, then <b>put its value in</b> (substitute) to find the others. Sometimes a whole group of shapes can be swapped at once.',
   skills: ['Start with the easiest line', 'Substitute the value', 'Swap a whole group'],
-  img: { src: 'img/p2/t16-banner.webp', alt: '' },
+  img: { src: 'img/p2/t16-banner.webp', alt: 'Two children lie on a rug colouring a big activity book of stars, hearts, triangles and circles, with crayons spread beside them.' },
   explore: {
     setup: 'Wei Ming finds this puzzle in a magazine. What number is each shape?',
-    img: { src: 'img/p2/t16-explore.webp', alt: '' },
+    img: { src: 'img/p2/t16-explore.webp', alt: 'Wei Ming sits on a sofa puzzling over a puzzle book full of stars, triangles and circles while Leo the lion cub peeks over the back.' },
     art: () => shapeSum([[[S('star'), S('star'), S('star'), S('star'), S('star')], 25], [[S('star'), S('tri', '×')], 15], [[S('star'), S('ci'), S('tri')], 15]], { label: 'Five stars add up to 25. A star times a triangle is 15. A star plus a circle plus a triangle is 15.' }),
     steps: [
       { who: 'weiming', mood: 'think', text: 'Where do I start? The first line only has stars.' },
@@ -326,10 +326,10 @@ const L3 = {
   title: 'Footprint Detectives',
   intro: 'Detectives sometimes use <b>footprints</b> to guess how tall someone is. For most people, their <b>height</b> is about <b>7 times</b> the length of their foot. It is only an estimate, but it is a useful clue!',
   skills: ['Height ≈ foot × 7', 'Estimate and check', 'Work backwards'],
-  img: { src: 'img/p2/l3-banner.webp', alt: '' },
+  img: { src: 'img/p2/l3-banner.webp', alt: 'Three young detectives with magnifying glasses study a trail of paw prints in the sand on a beach, with a bucket of shells and a hermit crab nearby.' },
   explore: {
     setup: 'On a class trip to the beach at East Coast Park, Aisyah\'s group plays a detective game. A trail of footprints in the sand leads to a hidden treasure box. Each footprint is <b>23 cm</b> long. About how tall is the person who hid the box?',
-    img: { src: 'img/p2/l3-explore.webp', alt: '' },
+    img: { src: 'img/p2/l3-explore.webp', alt: 'On a sandy beach, Aisyah points ahead as she and two boys follow a trail of shoe prints towards an old treasure chest under the coconut palms.' },
     art: () => footprint(23, { label: 'A footprint marked 23 cm long' }),
     steps: [
       { who: 'aisyah', mood: 'think', text: 'How can a footprint tell us someone\'s height?' },
@@ -375,10 +375,10 @@ const L4 = {
   title: 'The Hundred Birds Rhyme',
   intro: 'Long ago in China, a poet was asked to write about a painting called "A Hundred Birds Return to Their Nests". His poem did not seem to say "hundred" at all, but a <b>hundred</b> was hidden inside using <b>times tables</b>! Here is a new rhyme with the same trick.',
   skills: ['Spot the hidden sums', 'Use times tables', 'Add up the parts'],
-  img: { src: 'img/p2/l4-banner.webp', alt: '' },
+  img: { src: 'img/p2/l4-banner.webp', alt: 'A lush bird park with hornbills, macaws, parrots and cockatoos in the trees and three flamingos wading in a pool below a waterfall.' },
   explore: {
     setup: 'At Bird Paradise, Wei Ming\'s guide reads out a riddle: "<i>One bird, then one more, / three fours on the shore, / five sixes in the trees, / seven eights on the breeze.</i>" "There are exactly a hundred birds in this rhyme," she says. Can you find them?',
-    img: { src: 'img/p2/l4-explore.webp', alt: '' },
+    img: { src: 'img/p2/l4-explore.webp', alt: 'At Bird Paradise a guide points up at macaws, toucans and hummingbirds in the trees as Wei Ming and his classmates look up excitedly from the boardwalk.' },
     steps: [
       { who: 'weiming', mood: 'think', text: 'I only see small numbers: 1, 3, 4, 5, 6, 7, 8. How can that be a hundred?' },
       { who: 'leo', mood: 'teach', text: '"One bird, then one more" is <b>1 + 1 = 2</b>. "Three fours" means <b>3 × 4 = 12</b>.' },
