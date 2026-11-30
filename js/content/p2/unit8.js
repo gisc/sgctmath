@@ -31,7 +31,7 @@ export function bars(rows, { u = 22, braces = [], label = 'bar model', maxw = 44
 }
 const units = (n, fill) => Array.from({ length: n }, () => ({ n: 3, fill }));
 // a queue of people: n figures with one highlighted (1-based from the front)
-function queue(n, { hl = [], label = '' } = {}) {
+export function queue(n, { hl = [], label = '' } = {}) {
   const s = Math.min(30, 380 / n), W = n * s + 40;
   let g = T(14, 20, 'front', { size: 11, anchor: 'start', fill: '#4a5670' });
   for (let i = 0; i < n; i++) {
