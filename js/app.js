@@ -2,6 +2,7 @@ import { PARTS, UNITS } from './content/catalog.js';
 import { PARTS as P5_PARTS, UNITS as P5_UNITS } from './content/p5/catalog.js';
 import { PARTS as P6_PARTS, UNITS as P6_UNITS } from './content/p6/catalog.js';
 import { PARTS as P3_PARTS, UNITS as P3_UNITS } from './content/p3/catalog.js';
+import { PARTS as P2_PARTS, UNITS as P2_UNITS } from './content/p2/catalog.js';
 import { TOPICS } from './content/index.js';
 import { fmt } from './format.js';
 import { renderQuestion } from './engine.js';
@@ -11,8 +12,9 @@ import * as A from './art.js';
 const main = document.getElementById('main');
 document.getElementById('brandLogo').innerHTML = A.leoFace('happy');
 
-// Levels: P4 lives at #/ (its original links keep working), P3 at #/p3, P5 at #/p5, P6 at #/p6.
+// Levels: P4 lives at #/ (its original links keep working), P2 at #/p2, P3 at #/p3, P5 at #/p5, P6 at #/p6.
 const LEVELS = {
+  p2: { key: 'p2', label: 'Primary 2', home: '#/p2', parts: P2_PARTS, units: P2_UNITS },
   p3: { key: 'p3', label: 'Primary 3', home: '#/p3', parts: P3_PARTS, units: P3_UNITS },
   p4: { key: 'p4', label: 'Primary 4', home: '#/', parts: PARTS, units: UNITS },
   p5: { key: 'p5', label: 'Primary 5', home: '#/p5', parts: P5_PARTS, units: P5_UNITS },
@@ -38,6 +40,7 @@ function route() {
   if (page === 't' && arg) { const m = allTopics.find(x => x.id === arg); if (m) setLevel(LEVELS[m.level]); renderTopic(arg); }
   else if (page === 'progress') renderProgress();
   else if (page === 'about') renderAbout();
+  else if (page === 'p2') { setLevel(LEVELS.p2); renderHome(); }
   else if (page === 'p3') { setLevel(LEVELS.p3); renderHome(); }
   else if (page === 'p5') { setLevel(LEVELS.p5); renderHome(); }
   else if (page === 'p6') { setLevel(LEVELS.p6); renderHome(); }
@@ -61,7 +64,16 @@ function renderHome() {
   const L = current;
   document.title = `SG Maths Thinkers · ${L.label}`;
   const first = allTopics.find(t => t.level === L.key && TOPICS[t.id]);
-  const hero = L.key === 'p3' ? `
+  const hero = L.key === 'p2' ? `
+  <section class="hero hero-p2">
+    <div>
+      <h1>Let's think with <span>Leo!</span></h1>
+      <p>Primary 2 is here! Leo the lion cub brings odd and even numbers, magic squares, cube puzzles, tree-planting problems, bar models and more, all set around Singapore. Check your answers straight away, get hints, and see worked solutions.</p>
+      ${first ? `<a class="btn coral" href="#/t/${first.id}">Start with Topic ${first.n} →</a>` : ''}
+      <a class="btn alt" href="#/about" style="margin-left:6px">For parents &amp; teachers</a>
+    </div>
+    <div class="hero-art hero-photo"><img src="img/p2/hero.webp" width="1200" height="676" alt="${HERO2_ALT}"><div class="hero-leo float">${A.svg('-80 -70 160 200', A.leo({ pose: 'wave', mood: 'happy' }), 'Leo the lion cub')}</div></div>
+  </section>` : L.key === 'p3' ? `
   <section class="hero hero-p3">
     <div>
       <h1>Puzzle time with <span>Leo!</span></h1>
@@ -195,6 +207,7 @@ function renderTopic(id) {
 }
 
 // AI illustration: { src, alt, w, h }
+const HERO2_ALT = '';
 const HERO3_ALT = 'Four pupils in school uniform playing hopscotch on a grid of coloured shapes in a park beside HDB flats';
 const HERO6_ALT = 'Four pupils in school uniform solving shape puzzles at a round table in a sunny rooftop garden among HDB blocks';
 const pic = p => `<img src="${p.src}" alt="${p.alt}" width="${p.w || 1200}" height="${p.h || 676}" loading="lazy" decoding="async">`;
