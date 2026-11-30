@@ -1,6 +1,7 @@
 import { PARTS, UNITS } from './content/catalog.js';
 import { PARTS as P5_PARTS, UNITS as P5_UNITS } from './content/p5/catalog.js';
 import { PARTS as P6_PARTS, UNITS as P6_UNITS } from './content/p6/catalog.js';
+import { PARTS as P3_PARTS, UNITS as P3_UNITS } from './content/p3/catalog.js';
 import { TOPICS } from './content/index.js';
 import { fmt } from './format.js';
 import { renderQuestion } from './engine.js';
@@ -10,8 +11,9 @@ import * as A from './art.js';
 const main = document.getElementById('main');
 document.getElementById('brandLogo').innerHTML = A.leoFace('happy');
 
-// Levels: P4 lives at #/ (its original links keep working), P5 at #/p5, P6 at #/p6.
+// Levels: P4 lives at #/ (its original links keep working), P3 at #/p3, P5 at #/p5, P6 at #/p6.
 const LEVELS = {
+  p3: { key: 'p3', label: 'Primary 3', home: '#/p3', parts: P3_PARTS, units: P3_UNITS },
   p4: { key: 'p4', label: 'Primary 4', home: '#/', parts: PARTS, units: UNITS },
   p5: { key: 'p5', label: 'Primary 5', home: '#/p5', parts: P5_PARTS, units: P5_UNITS },
   p6: { key: 'p6', label: 'Primary 6', home: '#/p6', parts: P6_PARTS, units: P6_UNITS },
@@ -36,6 +38,7 @@ function route() {
   if (page === 't' && arg) { const m = allTopics.find(x => x.id === arg); if (m) setLevel(LEVELS[m.level]); renderTopic(arg); }
   else if (page === 'progress') renderProgress();
   else if (page === 'about') renderAbout();
+  else if (page === 'p3') { setLevel(LEVELS.p3); renderHome(); }
   else if (page === 'p5') { setLevel(LEVELS.p5); renderHome(); }
   else if (page === 'p6') { setLevel(LEVELS.p6); renderHome(); }
   else { setLevel(LEVELS.p4); renderHome(); }
@@ -58,7 +61,16 @@ function renderHome() {
   const L = current;
   document.title = `SG Maths Thinkers · ${L.label}`;
   const first = allTopics.find(t => t.level === L.key && TOPICS[t.id]);
-  const hero = L.key === 'p6' ? `
+  const hero = L.key === 'p3' ? `
+  <section class="hero hero-p3">
+    <div>
+      <h1>Puzzle time with <span>Leo!</span></h1>
+      <p>Primary 3 is here! Leo the lion cub brings clever ways to add and multiply, magic number shapes, catch-up races, counting tricks and more, all set around Singapore. Check your answers straight away, get hints, and see worked solutions.</p>
+      ${first ? `<a class="btn coral" href="#/t/${first.id}">Start with Topic ${first.n} →</a>` : ''}
+      <a class="btn alt" href="#/about" style="margin-left:6px">For parents &amp; teachers</a>
+    </div>
+    <div class="hero-art hero-photo"><img src="img/p3/hero.webp" width="1200" height="676" alt="${HERO3_ALT}"><div class="hero-leo float">${A.svg('-80 -70 160 200', A.leo({ pose: 'wave', mood: 'happy' }), 'Leo the lion cub')}</div></div>
+  </section>` : L.key === 'p6' ? `
   <section class="hero hero-p6">
     <div>
       <h1>Ready for the <span>big leagues?</span></h1>
@@ -183,6 +195,7 @@ function renderTopic(id) {
 }
 
 // AI illustration: { src, alt, w, h }
+const HERO3_ALT = 'Four pupils in school uniform playing hopscotch on a grid of coloured shapes in a park beside HDB flats';
 const HERO6_ALT = 'Four pupils in school uniform solving shape puzzles at a round table in a sunny rooftop garden among HDB blocks';
 const pic = p => `<img src="${p.src}" alt="${p.alt}" width="${p.w || 1200}" height="${p.h || 676}" loading="lazy" decoding="async">`;
 
@@ -224,7 +237,7 @@ function renderAbout() {
     <li><b>Stars</b>: earned per topic (★★★ for 90% or more, with first-try answers counting most). Progress is stored only in this browser, so nothing is sent anywhere.</li>
   </ul>
   <h3>Syllabus fit</h3>
-  <p>Many topics go <b>beyond</b> the MOE syllabus for the level on purpose, for example recurring decimals in P4, the "whole part" and "decimal part" of a number in P5, or negative numbers and cylinders in P6, which are Secondary 1 and 2 ideas. They are enrichment ideas for curious pupils. Each topic has a short note showing how it links to school work.</p>
+  <p>Many topics go <b>beyond</b> the MOE syllabus for the level on purpose, for example decimals and areas in P3, recurring decimals in P4, the "whole part" and "decimal part" of a number in P5, or negative numbers and cylinders in P6, which are Secondary 1 and 2 ideas. They are enrichment ideas for curious pupils. Each topic has a short note showing how it links to school work.</p>
   <h3>Typing answers</h3>
   <p>Answer boxes accept whole numbers, decimals (<code>0.625</code>), fractions (<code>7/4</code>) and mixed numbers (<code>1 3/4</code>) and negative numbers (<code>-5</code>). Fractions must be in their <b>simplest form</b>: an equal but unsimplified fraction such as <code>10/24</code> gets a gentle "simplify it" nudge. Units such as <code>cm</code> or <code>$</code> are ignored.</p>
   <p class="note">Spotted a mistake or have an idea? Let us know via the <a href="https://github.com/gisc/sgctmath/issues" rel="noopener">GitHub project page</a>.</p>

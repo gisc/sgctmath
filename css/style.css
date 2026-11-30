@@ -238,6 +238,7 @@ main:focus,main:focus-visible{outline:none}
 
 /* ---------- AI illustrations ---------- */
 .hero-p5{background:linear-gradient(160deg,#ffe6e1,#fff6dc 55%,#e3f6ff)}
+.hero-p3{background:linear-gradient(160deg,#fff1d6,#e2f6ff 55%,#ffe3ec)}
 .hero-p6{background:linear-gradient(160deg,#e6e1ff,#e3fbf4 55%,#fff3d6)}
 .hero-photo{position:relative}
 .hero-photo img{display:block;width:100%;height:auto;border-radius:24px;box-shadow:0 8px 24px rgba(35,48,74,.18);border:4px solid #fff}
