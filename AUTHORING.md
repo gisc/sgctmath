@@ -118,4 +118,5 @@ Same as P5 and P6 (sections 8–9), with these differences.
 - **Fractions:** only answers in simplest form count.
 - **`p3/draw.js`** re-exports the P6 helpers; unit files keep their own small helpers (`bars`, `beads`, `piles`, `graph`, `grid`, `venn` and so on).
 - **Stories and pictures:** every explore setup must agree with its picture (who is in it, the setting, the time of day). Rewrite the story, or regenerate the picture, when they disagree.
+- **Downloading exports:** first try `curl -sS -o out.png "<export url>"` in the workspace, then run `grab_ai.py` (it crops only a dark browser backdrop, so a direct PNG passes through) or convert straight to WebP. Gi has asked for `export-download.canva.com` to be allowed. If curl gets a 403 from the proxy, fall back to opening each URL in the cloud browser. Don't export many pages as one combined image for the browser route, because the browser shrinks it to fit the window.
 
