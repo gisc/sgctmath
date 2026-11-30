@@ -345,7 +345,7 @@ function renderAbout() {
   document.title = 'For Parents & Teachers · SG Maths Thinkers';
   main.innerHTML = `<div class="card">
   <h1>For parents &amp; teachers</h1>
-  <p><b>SG Maths Thinkers</b> is free, interactive enrichment practice for pupils from <b>Primary 1</b> to <b>Primary 6</b>. Each level's topic sequence follows a popular maths-thinking workbook, but every explanation, question and story here is <b>original</b> and set in everyday Singapore life. The scene illustrations for Primary 1, 2, 3, 5 and 6 are AI-generated; all maths diagrams are drawn to match the numbers in each question.</p>
+  <p><b>SG Maths Thinkers</b> is free, interactive enrichment practice for pupils from <b>Primary 1</b> to <b>Secondary 1</b>. Each level's topic sequence follows a popular maths-thinking workbook, but every explanation, question and story here is <b>original</b> and set in everyday Singapore life. Secondary 1 follows a problem-solving workbook organised by question types, with worked examples, exam-style practice and self-check proofs. The scene illustrations for Primary 1, 2, 3, 5 and 6 are AI-generated; all maths diagrams are drawn to match the numbers in each question.</p>
   <h3>How it works</h3>
   <ul>
     <li><b>Let's Explore</b>: a short worked example, revealed one step at a time, so children think before they see the next step.</li>

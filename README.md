@@ -1,6 +1,6 @@
-# SG Maths Thinkers · Primary 4 & 5
+# SG Maths Thinkers · Primary 1 to Secondary 1
 
-Free, interactive maths-thinking practice for Primary 4 and Primary 5 pupils in Singapore.
+Free, interactive maths-thinking practice for pupils from Primary 1 to Secondary 1 in Singapore.
 **Live site:** https://gisc.github.io/sgctmath/
 
 - 🔍 **Let's Explore**: worked examples revealed one step at a time
@@ -16,6 +16,8 @@ Questions and stories are **original** and set in everyday Singapore life (kopit
 **Primary 2** (`#/p2`): complete. 10 units, 33 pages (24 topics, 3 Maths Stories, 5 Maths in Life pages and a Challenge Zone), 297 questions, following the P2 workbook's topic sequence: odd and even, length and mass, the meaning of × and ÷, brackets, splitting and making tens, multiplication and division, perimeter and area on grids, adding, taking and moving cubes, missing digits, filling in signs, number patterns, shapes for numbers, trees and intervals, stairs, sawing logs, queues, sum and times, difference and times, working backwards with halves, and fixing + − mistakes.
 
 **Primary 3** (`#/p3`): complete. 12 units, 34 pages (26 topics, 3 Maths Stories, 4 Maths in Life pages and a Challenge Zone), 306 questions, following the P3 workbook's topic sequence: decimals and fractions, units of area and volume, grouping to calculate, perimeters and areas, magic shapes, table reasoning, patterns and calendars, meeting and catching up, model drawing, age problems, repeating patterns, intervals, working backwards, passing the ball, one-stroke routes, counting shapes, making numbers and overlapping groups.
+
+**Secondary 1** (`#/s1`): complete. 6 chapters, 37 pages (24 topics, 7 method pages, 5 investigations and a Challenge Space), 428 questions including 6 self-check proofs, following the Sec 1 problem-solving workbook's sequence: real numbers (number lines, comparing, clever calculation, absolute value, new definitions, flowcharts and number bases, square and cube roots), algebraic expressions and patterns, linear and simultaneous equations, linear inequalities, geometry basics (cube nets, segments, angles, parallel lines, Euler's formula) and the coordinate plane. Each topic is split into question types: a worked example revealed step by step with a "why" note beside each step, then follow-ups, then Topic Practice ending in an Exam Style band. Pages beyond the Sec 1 syllabus carry a tag ("Sec 2 topic", "Beyond Sec 1").
 
 **Primary 4** (`#/`): all 13 units are complete, with 28 topics and about 280 practice questions.
 
