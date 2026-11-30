@@ -1,4 +1,5 @@
 import { PARTS, UNITS } from './content/catalog.js';
+import { PARTS as P5_PARTS, UNITS as P5_UNITS } from './content/p5/catalog.js';
 import { TOPICS } from './content/index.js';
 import { fmt } from './format.js';
 import { renderQuestion } from './engine.js';
@@ -8,17 +9,35 @@ import * as A from './art.js';
 const main = document.getElementById('main');
 document.getElementById('brandLogo').innerHTML = A.leoFace('happy');
 
-const allTopics = UNITS.flatMap(u => u.topics.map(t => ({ ...t, unit: u })));
+// Levels: P4 lives at #/ (its original links keep working), P5 at #/p5.
+const LEVELS = {
+  p4: { key: 'p4', label: 'Primary 4', home: '#/', parts: PARTS, units: UNITS },
+  p5: { key: 'p5', label: 'Primary 5', home: '#/p5', parts: P5_PARTS, units: P5_UNITS },
+};
+const allTopics = Object.values(LEVELS).flatMap(L => L.units.flatMap(u => u.topics.map(t => ({ ...t, unit: u, level: L.key }))));
+let current = LEVELS.p4;
+function setLevel(L) {
+  current = L;
+  document.querySelector('.brand-text small').textContent = L.label;
+  document.querySelector('.brand').setAttribute('href', L.home);
+  const homeLink = document.querySelector('.topnav a');
+  homeLink.setAttribute('href', L.home);
+  document.body.dataset.level = L.key;
+}
+const levelSwitch = () => `<nav class="level-switch" aria-label="Choose a level">${Object.values(LEVELS).map(L =>
+  `<a href="${L.home}" class="${L === current ? 'on' : ''}" ${L === current ? 'aria-current="page"' : ''}>${L.label}</a>`).join('')}</nav>`;
 const starStr = n => `${'★'.repeat(n)}<span class="off">${'★'.repeat(3 - n)}</span>`;
 
 function route() {
   const hash = location.hash || '#/';
   const [, page, arg] = hash.split('/');
-  document.querySelectorAll('.topnav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#/' + (page || '')));
-  if (page === 't' && arg) renderTopic(arg);
+  if (page === 't' && arg) { const m = allTopics.find(x => x.id === arg); if (m) setLevel(LEVELS[m.level]); renderTopic(arg); }
   else if (page === 'progress') renderProgress();
   else if (page === 'about') renderAbout();
-  else renderHome();
+  else if (page === 'p5') { setLevel(LEVELS.p5); renderHome(); }
+  else { setLevel(LEVELS.p4); renderHome(); }
+  const here = page === 'progress' || page === 'about' ? '#/' + page : (page === 't' ? null : current.home);
+  document.querySelectorAll('.topnav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === here));
   main.focus({ preventScroll: true });
   if (!location.hash.includes('#q-')) window.scrollTo({ top: 0 });
 }
@@ -33,9 +52,19 @@ function topicLink(t) {
 }
 
 function renderHome() {
-  document.title = 'SG Maths Thinkers · Primary 4';
-  const first = allTopics.find(t => TOPICS[t.id]);
-  main.innerHTML = `
+  const L = current;
+  document.title = `SG Maths Thinkers · ${L.label}`;
+  const first = allTopics.find(t => t.level === L.key && TOPICS[t.id]);
+  const hero = L.key === 'p5' ? `
+  <section class="hero hero-p5">
+    <div>
+      <h1>Level up your <span>maths thinking!</span></h1>
+      <p>Primary 5 is here! Leo the lion cub is back with new puzzles about factors, areas, journeys, clever counting and more, all set around Singapore. Check your answers straight away, get hints, and see worked solutions.</p>
+      ${first ? `<a class="btn coral" href="#/t/${first.id}">Start with Topic ${first.n} →</a>` : ''}
+      <a class="btn alt" href="#/about" style="margin-left:6px">For parents &amp; teachers</a>
+    </div>
+    <div class="hero-art hero-photo"><img src="img/p5/hero.webp" width="1200" height="676" alt="Four pupils in school uniform solving number puzzles at a round stone table in an HDB void deck"><div class="hero-leo float">${A.svg('-80 -70 160 200', A.leo({ pose: 'wave', mood: 'happy' }), 'Leo the lion cub')}</div></div>
+  </section>` : `
   <section class="hero">
     <div>
       <h1>Think like a <span>maths detective!</span></h1>
@@ -44,10 +73,11 @@ function renderHome() {
       <a class="btn alt" href="#/about" style="margin-left:6px">For parents &amp; teachers</a>
     </div>
     <div class="hero-art">${A.heroScene()}</div>
-  </section>
-  ${PARTS.map(p => `
+  </section>`;
+  main.innerHTML = `${levelSwitch()}${hero}
+  ${L.parts.map(p => `
     <div class="part-head"><span class="tag" style="background:${p.color}">Part ${p.id}</span><div><h2>${p.title}</h2><p>${p.blurb}</p></div></div>
-    <div class="units">${UNITS.filter(u => u.part === p.id).map(u => `
+    <div class="units">${L.units.filter(u => u.part === p.id).map(u => `
       <section class="unit">
         <div class="unit-top" style="background:${u.color}">${A.UNIT_ICONS[u.icon]()}<div><small>Unit ${u.id}</small><h3>${u.title}</h3></div></div>
         <ol>${u.topics.map(t => topicLink({ ...t, unit: u })).join('')}</ol>
@@ -66,13 +96,13 @@ function renderTopic(id) {
   if (!t || !meta) { main.innerHTML = `<div class="card"><h2>That page isn't ready yet</h2><p><a href="#/">Back to home</a></p></div>`; return; }
   document.title = `${meta.title} · SG Maths Thinkers`;
   const u = meta.unit;
-  const ready = allTopics.filter(x => TOPICS[x.id]);
+  const ready = allTopics.filter(x => x.level === meta.level && TOPICS[x.id]);
   const i = ready.findIndex(x => x.id === id);
   const prev = ready[i - 1], next = ready[i + 1];
   const label = meta.feature ? (meta.n === 'Life' ? 'Maths in Life' : meta.n === 'Story' ? 'Maths Story' : 'Challenge') : `Topic ${meta.n}`;
 
   main.innerHTML = `
-  <div class="crumbs"><a href="#/">Home</a> › Unit ${u.id}: ${u.title}</div>
+  <div class="crumbs"><a href="${LEVELS[meta.level].home}">${LEVELS[meta.level].label}</a> › Unit ${u.id}: ${u.title}</div>
   <section class="topic-hero" style="background:linear-gradient(135deg, ${u.color}, ${shade(u.color)})">
     <div>
       <div class="kicker">${label}</div>
@@ -80,7 +110,7 @@ function renderTopic(id) {
       <p>${fmt(t.intro)}</p>
       <div class="chips">${(t.skills || []).map(s => `<span class="chip">${s}</span>`).join('')}</div>
     </div>
-    <div class="art">${t.art ? t.art() : ''}</div>
+    <div class="art${t.img ? ' photo' : ''}">${t.img ? pic(t.img) : t.art ? t.art() : ''}</div>
   </section>
 
   <section class="section" id="explore">
@@ -88,7 +118,7 @@ function renderTopic(id) {
     <div class="card"><div class="story">
       <div><p style="margin-top:0">${fmt(t.explore.setup)}</p><div class="steps" id="steps"></div>
         <div class="step-controls"><button class="btn sun" id="nextStep">Next step ▶</button><button class="btn alt small" id="allSteps">Show all</button><span class="step-count" id="stepCount"></span></div></div>
-      <div class="art">${t.explore.art ? t.explore.art() : ''}</div>
+      <div class="art${t.explore.img ? ' photo' : ''}">${t.explore.img ? pic(t.explore.img) : t.explore.art ? t.explore.art() : ''}</div>
     </div></div>
   </section>
 
@@ -107,7 +137,7 @@ function renderTopic(id) {
 
   <div class="navrow">
     ${prev ? `<a class="btn alt" href="#/t/${prev.id}">← ${prev.feature ? prev.title : 'Topic ' + prev.n}</a>` : '<span></span>'}
-    ${next ? `<a class="btn" href="#/t/${next.id}">${next.feature ? next.title : 'Topic ' + next.n + ': ' + next.title} →</a>` : `<a class="btn" href="#/">Back to all topics</a>`}
+    ${next ? `<a class="btn" href="#/t/${next.id}">${next.feature ? next.title : 'Topic ' + next.n + ': ' + next.title} →</a>` : `<a class="btn" href="${LEVELS[meta.level].home}">Back to all topics</a>`}
   </div>`;
 
   // explore steps
@@ -140,6 +170,9 @@ function renderTopic(id) {
   update();
 }
 
+// AI illustration: { src, alt, w, h }
+const pic = p => `<img src="${p.src}" alt="${p.alt}" width="${p.w || 1200}" height="${p.h || 676}" loading="lazy" decoding="async">`;
+
 function shade(hex) {
   const n = parseInt(hex.slice(1), 16);
   const f = c => Math.max(0, Math.round(c * 0.72)).toString(16).padStart(2, '0');
@@ -148,14 +181,18 @@ function shade(hex) {
 
 function renderProgress() {
   document.title = 'My Stars · SG Maths Thinkers';
-  const rows = allTopics.filter(t => TOPICS[t.id]).map(t => {
-    const sc = topicScore(TOPICS[t.id]);
-    return `<tr><td style="text-align:left"><a href="#/t/${t.id}">${t.feature ? t.title : `Topic ${t.n}: ${t.title}`}</a></td><td>${sc.done}/${sc.total}</td><td style="color:var(--sun);font-size:22px">${starStr(sc.stars)}</td></tr>`;
+  const rows = Object.values(LEVELS).map(L => {
+    const ts = allTopics.filter(t => t.level === L.key && TOPICS[t.id]);
+    if (!ts.length) return '';
+    return `<tr class="lvl-row"><th colspan="3" style="text-align:left">${L.label}</th></tr>` + ts.map(t => {
+      const sc = topicScore(TOPICS[t.id]);
+      return `<tr><td style="text-align:left"><a href="#/t/${t.id}">${t.feature ? t.title : `Topic ${t.n}: ${t.title}`}</a></td><td>${sc.done}/${sc.total}</td><td style="color:var(--sun);font-size:22px">${starStr(sc.stars)}</td></tr>`;
+    }).join('');
   }).join('');
   const total = allTopics.filter(t => TOPICS[t.id]).reduce((a, t) => a + topicScore(TOPICS[t.id]).stars, 0);
   main.innerHTML = `<div class="card" style="display:flex;gap:20px;align-items:center;flex-wrap:wrap">
     <div style="width:120px">${A.svg('-80 -70 160 200', A.leo({ pose: 'wave', mood: 'happy' }), 'Leo')}</div>
-    <div><h1 style="margin:0">My Stars</h1><p style="margin:0">You have collected <b style="font-size:26px;color:var(--teal)">${total}</b> stars so far. Keep going!</p></div></div>
+    <div><h1 style="margin:0">My Stars</h1><p style="margin:0">You have collected <b style="font-size:26px;color:var(--teal)">${total}</b> ${total === 1 ? 'star' : 'stars'} so far. Keep going!</p></div></div>
     <div class="card" style="margin-top:18px;overflow-x:auto"><table class="tbl" style="width:100%"><thead><tr><th style="text-align:left">Topic</th><th>Done</th><th>Stars</th></tr></thead><tbody>${rows}</tbody></table>
     <p><button class="btn alt small" id="resetAll">Clear all my progress</button></p></div>`;
   main.querySelector('#resetAll').onclick = () => { if (confirm('Clear ALL progress on this device?')) { resetAll(); renderProgress(); } };
@@ -165,7 +202,7 @@ function renderAbout() {
   document.title = 'For Parents & Teachers · SG Maths Thinkers';
   main.innerHTML = `<div class="card">
   <h1>For parents &amp; teachers</h1>
-  <p><b>SG Maths Thinkers</b> is free, interactive enrichment practice for Primary 4 pupils. Its topic sequence follows a popular maths-thinking workbook, but every explanation, question, story and illustration here is <b>original</b> and set in everyday Singapore life.</p>
+  <p><b>SG Maths Thinkers</b> is free, interactive enrichment practice for <b>Primary 4</b> and <b>Primary 5</b> pupils. Each level's topic sequence follows a popular maths-thinking workbook, but every explanation, question and story here is <b>original</b> and set in everyday Singapore life. The Primary 5 scene illustrations are AI-generated; all maths diagrams are drawn to match the numbers in each question.</p>
   <h3>How it works</h3>
   <ul>
     <li><b>Let's Explore</b>: a short worked example, revealed one step at a time, so children think before they see the next step.</li>
@@ -174,7 +211,7 @@ function renderAbout() {
     <li><b>Stars</b>: earned per topic (★★★ for 90% or more, with first-try answers counting most). Progress is stored only in this browser, so nothing is sent anywhere.</li>
   </ul>
   <h3>Syllabus fit</h3>
-  <p>Many topics go <b>beyond</b> the MOE Primary 4 syllabus on purpose, for example recurring decimals and using letters for numbers. They are enrichment ideas for curious pupils. Each topic has a short note showing how it links to school work.</p>
+  <p>Many topics go <b>beyond</b> the MOE syllabus for the level on purpose, for example recurring decimals in P4 or the "whole part" and "decimal part" of a number in P5. They are enrichment ideas for curious pupils. Each topic has a short note showing how it links to school work.</p>
   <h3>Typing answers</h3>
   <p>Answer boxes accept whole numbers, decimals (<code>0.625</code>), fractions (<code>7/4</code>) and mixed numbers (<code>1 3/4</code>). Fractions must be in their <b>simplest form</b>: an equal but unsimplified fraction such as <code>10/24</code> gets a gentle "simplify it" nudge. Units such as <code>cm</code> or <code>$</code> are ignored.</p>
   <p class="note">Spotted a mistake or have an idea? Let us know via the <a href="https://github.com/gisc/sgctmath/issues" rel="noopener">GitHub project page</a>.</p>

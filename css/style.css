@@ -229,3 +229,25 @@ main:focus,main:focus-visible{outline:none}
 @media (max-width:560px){.feedback{flex-direction:column;gap:6px}.feedback .fb-ico{width:36px;height:36px}.solution{padding:10px 12px}.solution ol{padding-left:18px}}
 .story>*,.feedback>div,.step>.bubble{min-width:0}.solution,.bubble{overflow-x:auto}
 @media (max-width:560px){.feedback>div{align-self:stretch;max-width:100%}}
+
+/* ---------- levels (P4 / P5) ---------- */
+.level-switch{display:flex;gap:8px;margin:0 0 16px;flex-wrap:wrap}
+.level-switch a{font-family:var(--font-h);font-weight:800;font-size:18px;text-decoration:none;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:999px;padding:6px 18px;box-shadow:0 3px 0 var(--line)}
+.level-switch a.on{background:var(--coral);border-color:var(--coral);color:#fff;box-shadow:0 3px 0 #d8473a}
+.tbl tr.lvl-row th{background:var(--teal-l);color:var(--teal-d);font-family:var(--font-h);font-size:19px}
+
+/* ---------- AI illustrations ---------- */
+.hero-p5{background:linear-gradient(160deg,#ffe6e1,#fff6dc 55%,#e3f6ff)}
+.hero-photo{position:relative}
+.hero-photo img{display:block;width:100%;height:auto;border-radius:24px;box-shadow:0 8px 24px rgba(35,48,74,.18);border:4px solid #fff}
+.hero-leo{position:absolute;right:-22px;bottom:-34px;width:24%;max-width:130px;filter:drop-shadow(0 6px 10px rgba(35,48,74,.25))}
+.hero-leo svg{display:block;width:100%;height:auto}
+.art.photo{padding:6px}
+.art.photo img{display:block;width:100%;height:auto;border-radius:18px}
+.topic-hero .art.photo{background:#fff}
+.story .art.photo img{border-radius:18px;box-shadow:0 6px 18px rgba(35,48,74,.14)}
+/* whole-part [x] and decimal-part {x} brackets (P5 Unit 1) */
+.gx{font-weight:900;font-size:1.12em;padding:0 1px}
+.gx.gw{color:#0b7a73}.gx.gd{color:#d6453a}
+.key h4 .gx{font-size:1em}
+.tbl .off{color:#d9dee8}

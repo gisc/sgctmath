@@ -1,6 +1,6 @@
-# SG Maths Thinkers · Primary 4
+# SG Maths Thinkers · Primary 4 & 5
 
-Free, interactive maths-thinking practice for Primary 4 pupils in Singapore.
+Free, interactive maths-thinking practice for Primary 4 and Primary 5 pupils in Singapore.
 **Live site:** https://gisc.github.io/sgctmath/
 
 - 🔍 **Let's Explore**: worked examples revealed one step at a time
@@ -8,10 +8,14 @@ Free, interactive maths-thinking practice for Primary 4 pupils in Singapore.
 - ✏️ **Practise**: questions rated ★ to ★★★ with instant checking, a hint after a wrong first try, and a worked solution after a second wrong try
 - ⭐ **Stars** per topic, saved only in the child's browser (localStorage)
 
-Questions, stories and illustrations are **original** and set in everyday Singapore life (kopitiam, prata shop, MRT, HDB estates). The topic sequence is modelled on the contents list of a P4 maths-thinking workbook. No text or images from that book are reproduced.
+Questions and stories are **original** and set in everyday Singapore life (kopitiam, prata shop, MRT, HDB estates). Each level's topic sequence is modelled on the contents list of a maths-thinking workbook for that level. No text or images from those books are reproduced. P4 illustrations are hand-coded SVG; P5 scene illustrations are AI-generated, and all maths diagrams are hand-coded SVG drawn to match each question.
 
 ## Contents
-All 13 units are complete: 28 topics and about 280 practice questions.
+**Primary 4** (`#/`): all 13 units are complete, with 28 topics and about 280 practice questions.
+
+**Primary 5** (`#/p5`): in progress. Unit 1 (Whole Parts and Decimal Parts) is live; 13 units are planned, following the P5 workbook's topic sequence.
+
+Primary 4:
 
 | Part | Units |
 |---|---|
@@ -25,9 +29,9 @@ A plain static site, with no build step.
 ```
 python3 -m http.server   # then open http://localhost:8000
 node tests.mjs           # checks every answer key against the site's own checker
-for f in tools/verify/*.py; do python3 $f | tail -1; done   # independent recomputation
+for f in tools/verify/*.py tools/verify/p5/*.py; do python3 $f | tail -1; done   # independent recomputation
 ```
-Content lives in `js/content/unitN.js`. Illustrations are hand-coded SVG in `js/art.js`.
+Content lives in `js/content/unitN.js` (P4) and `js/content/p5/unitN.js` (P5). SVG illustrations are in `js/art.js`; P5 AI illustrations are in `img/p5/`. See `AUTHORING.md` before adding content.
 
 ### Question types
 - `mcq`: one answer (`answer: 2`) or several (`answer: [0, 2]`)

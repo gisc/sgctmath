@@ -89,3 +89,13 @@ Markup in any text: `[[f:3/4]]` fraction · `[[m:2 1/3]]` mixed number · `[[r:0
 
 ## 7. Final report (your last message)
 Topic ids done, number of questions, a one-line summary per topic, the verify output summary, any requested engine/CSS changes, and anything you're unsure about.
+
+## 8. Primary 5 (added 2026-11-30)
+Everything above applies to P5 too, with these differences.
+- **Files:** `js/content/p5/catalog.js` (course map), `js/content/p5/index.js` (imports the unit files), `js/content/p5/unitN.js`, and `tools/verify/p5/unitN.py`. Images go in `img/p5/`.
+- **Ids** carry a `p5` prefix (`p5t01`, `p5S1`, `p5L1`, `p5CZ`), because progress is stored by topic id and P4 already uses `t01`, `S1` and so on. Each unit file exports `{ p5t01: t01, … }`.
+- **Routes:** P4 home stays at `#/` (old links keep working), P5 home is `#/p5`, and topic pages are `#/t/<id>` for both levels.
+- **Source pages:** `/home/claude/bookpages5/NNN.jpg`. Book page p is image p + 8 (book p.2 = `010.jpg`). Use them only for the skill list and the difficulty ladder, never for text, numbers or pictures.
+- **Pupils' age:** 10–11. The syllabus fit in `adult` refers to the MOE P5 syllabus (and says honestly when a topic is P6, secondary or enrichment).
+- **Illustrations:** the owner asked for AI-generated scene illustrations for P5. Each topic has `img` (banner) and `explore.img` (a different scene that matches the explore story): `{ src: 'img/p5/tNN-banner.webp', alt: '…' }`. Leo stays the hand-drawn SVG mascot, used in the dialogue and the hero. **Maths diagrams stay hand-coded SVG** so that they match the numbers exactly. An AI picture must never carry numbers or facts that a question depends on.
+- **AI image pipeline** (Canva connector): `generate-image` (16:9, flat vector style, Singapore setting, diverse SG pupils in school uniform, "no text") → `create-design` with the media ids as references ("each page contains only the referenced illustration, edge to edge") → `export-design` as PNG, width 1300 → open each export URL in the cloud browser at 1600×992 → `python3 tools/grab_ai.py <screenshot> img/p5/<name>.webp` crops the backdrop and saves WebP. The sandbox cannot download from Canva directly. Check every image: no garbled text, no wrong flags or uniforms, characters drawn respectfully, and it matches the story.
