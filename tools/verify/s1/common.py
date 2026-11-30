@@ -11,6 +11,7 @@ def P(s):
     s = re.sub(r'√(\d+(?:\.\d+)?|[a-z])', r'sqrt(\1)', str(s).replace('−', '-')).replace('√', 'sqrt')
     return parse_expr(s, transformations=TR)
 def _eq(a, b):
+    if isinstance(b, tuple): return isinstance(a, list) and len(a) == len(b) and all(abs(float(u) - float(v)) < 1e-9 for u, v in zip(a, b))
     if isinstance(a, list) and len(a) == 1 and isinstance(a[0], str) and isinstance(b, str): a = a[0]
     if isinstance(b, str) and isinstance(a, str):
         if a == b: return True
