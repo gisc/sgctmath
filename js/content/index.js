@@ -14,4 +14,5 @@ import unit11 from './unit11.js';
 import unit12 from './unit12.js';
 import unit13 from './unit13.js';
 import { TOPICS as P5 } from './p5/index.js';
-export const TOPICS = { ...unit1, ...unit2, ...unit3, ...unit4, ...unit4b, ...unit5, ...unit6, ...unit6b, ...unit7, ...unit8, ...unit9, ...unit10, ...unit11, ...unit12, ...unit13, ...P5 };
+import { TOPICS as P6 } from './p6/index.js';
+export const TOPICS = { ...unit1, ...unit2, ...unit3, ...unit4, ...unit4b, ...unit5, ...unit6, ...unit6b, ...unit7, ...unit8, ...unit9, ...unit10, ...unit11, ...unit12, ...unit13, ...P5, ...P6 };

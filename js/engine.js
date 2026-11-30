@@ -58,7 +58,7 @@ function renderTemplate(tpl, blanks) {
 }
 function inp(i, blanks, size) {
   const b = blanks[i] || {};
-  const mode = b.kind === 'text' ? 'text' : 'decimal';
+  const mode = b.kind === 'text' || b.signed ? 'text' : 'decimal'; // signed: answers may be negative, and the decimal keypad has no minus key on iPhones
   return `<input class="blank ${size}" data-i="${i}" inputmode="${mode}" autocomplete="off" aria-label="${b.label || 'answer ' + (+i + 1)}">`;
 }
 

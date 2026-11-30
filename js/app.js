@@ -1,5 +1,6 @@
 import { PARTS, UNITS } from './content/catalog.js';
 import { PARTS as P5_PARTS, UNITS as P5_UNITS } from './content/p5/catalog.js';
+import { PARTS as P6_PARTS, UNITS as P6_UNITS } from './content/p6/catalog.js';
 import { TOPICS } from './content/index.js';
 import { fmt } from './format.js';
 import { renderQuestion } from './engine.js';
@@ -9,10 +10,11 @@ import * as A from './art.js';
 const main = document.getElementById('main');
 document.getElementById('brandLogo').innerHTML = A.leoFace('happy');
 
-// Levels: P4 lives at #/ (its original links keep working), P5 at #/p5.
+// Levels: P4 lives at #/ (its original links keep working), P5 at #/p5, P6 at #/p6.
 const LEVELS = {
   p4: { key: 'p4', label: 'Primary 4', home: '#/', parts: PARTS, units: UNITS },
   p5: { key: 'p5', label: 'Primary 5', home: '#/p5', parts: P5_PARTS, units: P5_UNITS },
+  p6: { key: 'p6', label: 'Primary 6', home: '#/p6', parts: P6_PARTS, units: P6_UNITS },
 };
 const allTopics = Object.values(LEVELS).flatMap(L => L.units.flatMap(u => u.topics.map(t => ({ ...t, unit: u, level: L.key }))));
 let current = LEVELS.p4;
@@ -35,6 +37,7 @@ function route() {
   else if (page === 'progress') renderProgress();
   else if (page === 'about') renderAbout();
   else if (page === 'p5') { setLevel(LEVELS.p5); renderHome(); }
+  else if (page === 'p6') { setLevel(LEVELS.p6); renderHome(); }
   else { setLevel(LEVELS.p4); renderHome(); }
   const here = page === 'progress' || page === 'about' ? '#/' + page : (page === 't' ? null : current.home);
   document.querySelectorAll('.topnav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === here));
@@ -55,7 +58,16 @@ function renderHome() {
   const L = current;
   document.title = `SG Maths Thinkers · ${L.label}`;
   const first = allTopics.find(t => t.level === L.key && TOPICS[t.id]);
-  const hero = L.key === 'p5' ? `
+  const hero = L.key === 'p6' ? `
+  <section class="hero hero-p6">
+    <div>
+      <h1>Ready for the <span>big leagues?</span></h1>
+      <p>Primary 6 puzzles are here! Leo the lion cub brings numbers below zero, clever circle shortcuts, arrangements, clock hands, teamwork problems and more, all set around Singapore. Check your answers straight away, get hints, and see worked solutions.</p>
+      ${first ? `<a class="btn coral" href="#/t/${first.id}">Start with Topic ${first.n} →</a>` : ''}
+      <a class="btn alt" href="#/about" style="margin-left:6px">For parents &amp; teachers</a>
+    </div>
+    <div class="hero-art hero-photo"><img src="img/p6/hero.webp" width="1200" height="676" alt="${HERO6_ALT}"><div class="hero-leo float">${A.svg('-80 -70 160 200', A.leo({ pose: 'wave', mood: 'happy' }), 'Leo the lion cub')}</div></div>
+  </section>` : L.key === 'p5' ? `
   <section class="hero hero-p5">
     <div>
       <h1>Level up your <span>maths thinking!</span></h1>
@@ -171,6 +183,7 @@ function renderTopic(id) {
 }
 
 // AI illustration: { src, alt, w, h }
+const HERO6_ALT = 'Four pupils in school uniform solving shape puzzles at a round table in a sunny rooftop garden among HDB blocks';
 const pic = p => `<img src="${p.src}" alt="${p.alt}" width="${p.w || 1200}" height="${p.h || 676}" loading="lazy" decoding="async">`;
 
 function shade(hex) {
@@ -202,7 +215,7 @@ function renderAbout() {
   document.title = 'For Parents & Teachers · SG Maths Thinkers';
   main.innerHTML = `<div class="card">
   <h1>For parents &amp; teachers</h1>
-  <p><b>SG Maths Thinkers</b> is free, interactive enrichment practice for <b>Primary 4</b> and <b>Primary 5</b> pupils. Each level's topic sequence follows a popular maths-thinking workbook, but every explanation, question and story here is <b>original</b> and set in everyday Singapore life. The Primary 5 scene illustrations are AI-generated; all maths diagrams are drawn to match the numbers in each question.</p>
+  <p><b>SG Maths Thinkers</b> is free, interactive enrichment practice for <b>Primary 4</b>, <b>Primary 5</b> and <b>Primary 6</b> pupils. Each level's topic sequence follows a popular maths-thinking workbook, but every explanation, question and story here is <b>original</b> and set in everyday Singapore life. The Primary 5 and Primary 6 scene illustrations are AI-generated; all maths diagrams are drawn to match the numbers in each question.</p>
   <h3>How it works</h3>
   <ul>
     <li><b>Let's Explore</b>: a short worked example, revealed one step at a time, so children think before they see the next step.</li>
@@ -211,9 +224,9 @@ function renderAbout() {
     <li><b>Stars</b>: earned per topic (★★★ for 90% or more, with first-try answers counting most). Progress is stored only in this browser, so nothing is sent anywhere.</li>
   </ul>
   <h3>Syllabus fit</h3>
-  <p>Many topics go <b>beyond</b> the MOE syllabus for the level on purpose, for example recurring decimals in P4 or the "whole part" and "decimal part" of a number in P5. They are enrichment ideas for curious pupils. Each topic has a short note showing how it links to school work.</p>
+  <p>Many topics go <b>beyond</b> the MOE syllabus for the level on purpose, for example recurring decimals in P4, the "whole part" and "decimal part" of a number in P5, or negative numbers and cylinders in P6, which are Secondary 1 and 2 ideas. They are enrichment ideas for curious pupils. Each topic has a short note showing how it links to school work.</p>
   <h3>Typing answers</h3>
-  <p>Answer boxes accept whole numbers, decimals (<code>0.625</code>), fractions (<code>7/4</code>) and mixed numbers (<code>1 3/4</code>). Fractions must be in their <b>simplest form</b>: an equal but unsimplified fraction such as <code>10/24</code> gets a gentle "simplify it" nudge. Units such as <code>cm</code> or <code>$</code> are ignored.</p>
+  <p>Answer boxes accept whole numbers, decimals (<code>0.625</code>), fractions (<code>7/4</code>) and mixed numbers (<code>1 3/4</code>) and negative numbers (<code>-5</code>). Fractions must be in their <b>simplest form</b>: an equal but unsimplified fraction such as <code>10/24</code> gets a gentle "simplify it" nudge. Units such as <code>cm</code> or <code>$</code> are ignored.</p>
   <p class="note">Spotted a mistake or have an idea? Let us know via the <a href="https://github.com/gisc/sgctmath/issues" rel="noopener">GitHub project page</a>.</p>
   </div>`;
 }
