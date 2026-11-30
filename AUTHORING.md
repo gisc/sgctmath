@@ -99,3 +99,13 @@ Everything above applies to P5 too, with these differences.
 - **Pupils' age:** 10–11. The syllabus fit in `adult` refers to the MOE P5 syllabus (and says honestly when a topic is P6, secondary or enrichment).
 - **Illustrations:** the owner asked for AI-generated scene illustrations for P5. Each topic has `img` (banner) and `explore.img` (a different scene that matches the explore story): `{ src: 'img/p5/tNN-banner.webp', alt: '…' }`. Leo stays the hand-drawn SVG mascot, used in the dialogue and the hero. **Maths diagrams stay hand-coded SVG** so that they match the numbers exactly. An AI picture must never carry numbers or facts that a question depends on.
 - **AI image pipeline** (Canva connector): `generate-image` (16:9, flat vector style, Singapore setting, diverse SG pupils in school uniform, "no text") → `create-design` with the media ids as references ("each page contains only the referenced illustration, edge to edge") → `export-design` as PNG, width 1300 → open each export URL in the cloud browser at 1600×992 → `python3 tools/grab_ai.py <screenshot> img/p5/<name>.webp` crops the backdrop and saves WebP. The sandbox cannot download from Canva directly. Check every image: no garbled text, no wrong flags or uniforms, characters drawn respectfully, and it matches the story.
+
+## 9. Primary 6 (added 2026-11-30)
+Same as P5 (section 8), with these differences.
+- **Files:** `js/content/p6/` (catalog, index, `draw.js`, `unitN.js`) and `tools/verify/p6/unitN.py`. Images in `img/p6/`. Ids use the `p6` prefix (`p6t01`, `p6S1`, `p6L1`, `p6CZ`). Home is `#/p6`.
+- **Source pages:** `/home/claude/bookpages6/NNN.jpg` (book page p = image p + 8). Topic sequence only.
+- **Pupils' age:** 11–12; `adult` notes refer to the MOE P6 syllabus and say honestly when a topic is secondary or enrichment.
+- **Negative answers:** add `signed: true` to a blank so the phone keyboard can type a minus sign.
+- **`p6/draw.js`** adds `numberLine(a, b, {…})` on top of the P5 helpers.
+- **Image pipeline (faster):** generate images, then `insert_fill` each media id onto one of the 10 pages of the scratch Canva design `DAHcXslrzrY` (left 0, top 0, 1920 × 1080), commit, export PNG width 1300, open each URL in the cloud browser and run `grab_ai.py`. If Canva adds a small sparkle mark in a corner, run `python3 tools/desparkle.py img/p6/<name>.webp [r0 b0 r1 b1]` and check `/home/claude/scratch/corner.png`.
+- **Diagram check:** `python3 tools/svgsheet.py <ids> out.png` makes one contact sheet of every diagram; also check that no page is wider than 390 px.
