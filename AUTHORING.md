@@ -130,3 +130,12 @@ Same as P3 (section 10), with these differences.
 - **Canva page limit:** Canva refuses to edit a design with 102 pages or more. Keep each scratch design to about 35 pages and start a new one (copy a blank design) when it fills up.
 - **Signs and menus:** AI pictures sometimes add prices or poster words. Paint them out with PIL (fill with the nearby colour, then blur lightly) and check a zoomed crop.
 
+## 12. Primary 1 (added 2026-12-01)
+Same as P2 (section 11), with these differences.
+- **Files:** `js/content/p1/` (catalog, index, `draw.js` re-exporting `../p6/draw.js`, `unit1.js` … `unit10.js`) and `tools/verify/p1/all.py`. Images in `img/p1/`. Ids use the `p1` prefix (`p1t01`–`p1t25`, `p1S1`–`p1S2`, `p1L1`–`p1L4`, `p1CZ`). Home is `#/p1`.
+- **Source:** the P1 workbook scans (`p1a.pdf` on Gi's PC; page images in `/home/claude/bookpages1/`). Topic sequence only.
+- **Pupils' age:** about 7. Use whole numbers within 100 (place value to 3 digits only in unit 1 and the digit-card page), adding and taking away only, and very short sentences.
+- **Shared drawings:** P1 borrows `isoCubes`, `towers`, `wall`, `gridShape`, `column`, `bars`, `queue` and `flow` from the P2 units instead of copying them.
+- **Getting pictures out of Canva:** downloads from `export-download.canva.com` are blocked in the workspace. The reliable route is the desktop browser pane: open the export URL, run a script in the page that draws the PNG on a canvas, saves it as a 1200-px WebP download, then copy it from Downloads into the connected WDY folder and stage it. Export links expire after a few hours, so export again (one page at a time is fine) if a link returns 403.
+- **Painting out text:** use OpenCV inpainting (`cv2.inpaint`, Telea) for small marks on plain or patterned areas, and a feathered patch copied from just beside the mark for larger areas such as the corner sparkle watermark. Keep the untouched originals in a scratch folder so each fix starts clean.
+

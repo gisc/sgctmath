@@ -60,10 +60,10 @@ const t01 = {
   title: 'Tens and Ones: Place Value',
   intro: 'In a number, <b>where</b> a digit sits tells you what it is worth. In <b>36</b>, the 3 is in the <b>tens</b> place, so it means 3 tens, or 30. The 6 is in the <b>ones</b> place, so it means 6 ones. The same digit can be worth different amounts in different places!',
   skills: ['Tens and ones', 'The same digit, different values', 'Hundreds (a peek ahead)'],
-  img: { src: 'img/p1/t01-banner.webp', alt: '' },
+  img: { src: 'img/p1/t01-banner.webp', alt: 'In a P1 classroom, children bundle ice-cream sticks into tens with rubber bands while their teacher smiles.' },
   explore: {
     setup: 'Chloe\'s HDB block number is <b>66</b>. "The two 6s look the same," she says. "Do they mean the same thing?"',
-    img: { src: 'img/p1/t01-explore.webp', alt: '' },
+    img: { src: 'img/p1/t01-explore.webp', alt: 'Chloe, in a yellow dress, points up at her HDB block. Bicycles and a stone table stand at the void deck.' },
     art: () => blocks(0, 6, 6, { label: '66 in base-ten blocks: 6 tens rods and 6 ones cubes' }),
     steps: [
       { who: 'chloe', mood: 'think', text: 'They are both 6. So they must be the same… right?' },
@@ -119,10 +119,10 @@ const t02 = {
   title: 'Writing Numbers',
   intro: 'To write a number, start from the <b>biggest</b> place and work right. If a place has <b>nothing</b> in it, write a <b>0</b> there to hold the place. Without the 0, 1 hundred and 5 ones would look like 15 instead of <b>105</b>!',
   skills: ['Write from the biggest place', 'Zero holds a place', 'Numbers from an abacus'],
-  img: { src: 'img/p1/t02-banner.webp', alt: '' },
+  img: { src: 'img/p1/t02-banner.webp', alt: 'At a bank counter, a boy holding a piggy bank watches his mum hand money to a smiling teller.' },
   explore: {
     setup: 'At the bank, Wei Ming\'s mum changes notes. She gets <b>1</b> hundred-dollar note, <b>no</b> ten-dollar notes and <b>4</b> one-dollar coins. Wei Ming writes the amount as <b>$14</b>. Is he right?',
-    img: { src: 'img/p1/t02-explore.webp', alt: '' },
+    img: { src: 'img/p1/t02-explore.webp', alt: 'Wei Ming draws in his notebook at the bank counter beside his mum, who holds one orange note with four gold coins in front of her.' },
     art: () => pvChart(['hundreds', 'tens', 'ones'], [1, '?', 4], { label: 'Place-value chart: 1 hundred, a missing tens digit, 4 ones' }),
     steps: [
       { who: 'weiming', mood: 'think', text: 'I see a 1 and a 4, so I wrote 14.' },
@@ -169,10 +169,10 @@ const t03 = {
   title: 'Reading Numbers',
   intro: 'We read numbers from the <b>left</b>: hundreds, then tens, then ones. Say "hundred", then "<b>and</b>", then the rest: <b>245</b> is "two hundred and forty-five". A <b>0</b> is not read out: <b>307</b> is "three hundred and seven", and <b>50</b> is just "fifty".',
   skills: ['Read from the left', 'Zeros are silent', 'Number words'],
-  img: { src: 'img/p1/t03-banner.webp', alt: '' },
+  img: { src: 'img/p1/t03-banner.webp', alt: 'Children on a bus wave out of the window at a green double-decker bus pulling into a bus stop where people wait.' },
   explore: {
     setup: 'On the bus, Aisyah sees the number <b>170</b> on the front of a bus. Arjun reads it as "one seven zero". Aisyah reads it as "one hundred and seventy". Who is reading it the right way?',
-    img: { src: 'img/p1/t03-explore.webp', alt: '' },
+    img: { src: 'img/p1/t03-explore.webp', alt: 'Arjun and Aisyah sit on a bus seat. Aisyah points out of the window at a green double-decker bus while Arjun thinks.' },
     art: () => pvChart(['hundreds', 'tens', 'ones'], [1, 7, 0], { label: 'Place-value chart: 1 hundred, 7 tens, 0 ones' }),
     steps: [
       { who: 'arjun', mood: 'think', text: 'I just say each digit. One, seven, zero.' },

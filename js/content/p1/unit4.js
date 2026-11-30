@@ -60,10 +60,10 @@ const t09 = {
   title: 'How Adding Works',
   intro: 'To add two 2-digit numbers, add <b>tens to tens</b> and <b>ones to ones</b>, then put them together. 35 + 22: 30 + 20 = 50 and 5 + 2 = 7, so the answer is 57. In <b>column addition</b>, line up the ones under the ones and the tens under the tens, and start adding from the <b>ones</b>.',
   skills: ['Split into tens and ones', 'Line up the places', 'Start from the ones'],
-  img: { src: 'img/p1/t09-banner.webp', alt: '' },
+  img: { src: 'img/p1/t09-banner.webp', alt: 'In the school garden, pupils put plastic bottles into blue recycling bins beside the vegetable beds.' },
   explore: {
     setup: 'Aisyah\'s class collects <b>35</b> plastic bottles for recycling on Monday and <b>22</b> on Tuesday. How many bottles is that altogether?',
-    img: { src: 'img/p1/t09-explore.webp', alt: '' },
+    img: { src: 'img/p1/t09-explore.webp', alt: 'Aisyah and Arjun carry bags of plastic bottles along a path towards a blue recycling bin.' },
     art: () => blocks(0, 3, 5, { label: '35 as 3 tens and 5 ones' }) + blocks(0, 2, 2, { label: '22 as 2 tens and 2 ones' }),
     steps: [
       { who: 'aisyah', mood: 'think', text: '35 + 22… that is a big sum for me.' },
@@ -110,10 +110,10 @@ const t10 = {
   title: 'Making Tens',
   intro: 'Ten is a friendly number. Look for pairs that <b>make 10</b>: 1 + 9, 2 + 8, 3 + 7, 4 + 6, 5 + 5. Add those first. To work out 9 + 6, borrow <b>1</b> from the 6 to turn 9 into 10: 10 + 5 = 15.',
   skills: ['Number bonds to 10', 'Pair numbers that make 10', 'Borrow to make a ten'],
-  img: { src: 'img/p1/t10-banner.webp', alt: '' },
+  img: { src: 'img/p1/t10-banner.webp', alt: 'A busy school canteen: pupils queue at a food stall and eat at long tables.' },
   explore: {
     setup: 'At recess, Arjun buys snacks. He pays <b>7</b> coins, <b>8</b> coins, <b>3</b> coins and <b>2</b> coins at four stalls. Chloe says she can add them in her head in one go. How?',
-    img: { src: 'img/p1/t10-explore.webp', alt: '' },
+    img: { src: 'img/p1/t10-explore.webp', alt: 'Arjun holds out his coins to a smiling canteen auntie at a fruit and snack stall, with Chloe beside him.' },
     art: () => tenFrames([[7, 3], [8, 2]], { label: 'Two full ten-frames: 7 red and 3 blue make 10; 8 red and 2 blue make 10' }),
     steps: [
       { who: 'arjun', mood: 'think', text: '7 + 8 = 15, then 15 + 3 = 18, then 18 + 2 = 20. Phew!' },
@@ -158,10 +158,10 @@ const L1 = {
   title: 'Maths in Life: Why Is There No $3 Note?',
   intro: 'Singapore has <b>$2</b>, <b>$5</b> and <b>$10</b> notes and a <b>$1</b> coin, but no $3 or $4 note. Why not? Because with <b>$1, $2 and $5</b> you can already make <b>every</b> amount from $1 to $10 using just a few pieces. A $3 note would not be needed!',
   skills: ['Make amounts with $1, $2 and $5', 'Use as few pieces as possible', 'Count the ways'],
-  img: { src: 'img/p1/l1-banner.webp', alt: '' },
+  img: { src: 'img/p1/l1-banner.webp', alt: 'A school bookshop with shelves of exercise books, pencil cases and paints, and a smiling shopkeeper at the till.' },
   explore: {
     setup: 'At the school bookshop, Chloe wants to buy a pencil case for <b>$3</b>. "Why isn\'t there a $3 note?" she asks. Can she pay exactly $3 with the money in her purse?',
-    img: { src: 'img/p1/l1-explore.webp', alt: '' },
+    img: { src: 'img/p1/l1-explore.webp', alt: 'Chloe peers into her coin purse, which holds a purple note, a green note and some coins, as she holds a pencil case at the bookshop counter.' },
     art: () => money(['$1', '$2', '$5']),
     steps: [
       { who: 'chloe', mood: 'think', text: 'I have $1 coins, $2 notes and $5 notes. No $3.' },

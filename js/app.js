@@ -75,7 +75,7 @@ function renderHome() {
       ${first ? `<a class="btn coral" href="#/t/${first.id}">Start with Topic ${first.n} →</a>` : ''}
       <a class="btn alt" href="#/about" style="margin-left:6px">For parents &amp; teachers</a>
     </div>
-    <div class="hero-art hero-photo"><img src="img/p1/hero.webp" width="1200" height="676" alt="${HERO1_ALT}"><div class="hero-leo float">${A.svg('-80 -70 160 200', A.leo({ pose: 'wave', mood: 'happy' }), 'Leo the lion cub')}</div></div>
+    <div class="hero-art hero-photo"><img src="img/p1/hero.webp" width="1200" height="674" alt="${HERO1_ALT}"><div class="hero-leo float">${A.svg('-80 -70 160 200', A.leo({ pose: 'wave', mood: 'happy' }), 'Leo the lion cub')}</div></div>
   </section>` : L.key === 'p2' ? `
   <section class="hero hero-p2">
     <div>
@@ -219,7 +219,7 @@ function renderTopic(id) {
 }
 
 // AI illustration: { src, alt, w, h }
-const HERO1_ALT = '';
+const HERO1_ALT = 'Leo the lion cub sits on a picnic mat in a park near HDB blocks with Wei Ming, Aisyah, Chloe and Arjun, among towers of coloured blocks, shapes and a toy balance.';
 const HERO2_ALT = 'Leo the lion cub builds a tower of coloured blocks with Wei Ming, Aisyah, Arjun and Chloe in a school courtyard beside a dragon playground.';
 const HERO3_ALT = 'Four pupils in school uniform playing hopscotch on a grid of coloured shapes in a park beside HDB flats';
 const HERO6_ALT = 'Four pupils in school uniform solving shape puzzles at a round table in a sunny rooftop garden among HDB blocks';

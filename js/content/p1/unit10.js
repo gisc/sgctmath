@@ -8,11 +8,11 @@ const CZ = {
   title: 'Mixed Challenge Problems',
   intro: 'Your P1 toolbox is full: tens and ones, balances, making tens, shapes, patterns, counting in order, queues, bar models and working backwards. These problems don\'t tell you which tool to use. Read carefully, choose a tool, and check your answer.',
   skills: ['Choosing a tool', 'Drawing a picture', 'Checking'],
-  img: { src: 'img/p1/cz-banner.webp', alt: '' },
+  img: { src: 'img/p1/cz-banner.webp', alt: 'At dusk, Leo leads Chloe, Arjun, Wei Ming and Aisyah across stepping stones in a lily pond under a bright star.' },
   explore: {
     title: 'Which Tool?',
     setup: 'At the Botanic Gardens, Chloe and Wei Ming collect <b>16</b> leaves altogether. Chloe has <b>4 more</b> than Wei Ming. Then Chloe gives Wei Ming some leaves so that they have the <b>same</b>. How many does she give him?',
-    img: { src: 'img/p1/cz-explore.webp', alt: '' },
+    img: { src: 'img/p1/cz-explore.webp', alt: 'In the Botanic Gardens, Chloe holds a bunch of leaves while Wei Ming kneels beside a basket of leaves.' },
     art: () => bars([{ name: 'Wei Ming', segs: [U(6, '#3dbb6b', '?')] }, { name: 'Chloe', segs: [U(6, '#3dbb6b', '?'), U(2, '#ff6b5b'), U(2, '#ffd27a')] }], { u: 24, braces: [{ row: 1, from: 6, to: 10, text: '4 more', top: true }], label: 'Bar model: Wei Ming one part; Chloe one part and 4 more; 16 altogether' }),
     steps: [
       { who: 'leo', mood: 'teach', text: '1. Understand. We know the total and the difference. We want the number she gives.' },
