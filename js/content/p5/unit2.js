@@ -314,4 +314,383 @@ const t04 = {
   adult: '<b>Syllabus link:</b> prime and composite numbers are <b>not</b> in the current MOE primary syllabus. They appear in <b>Secondary 1</b> (primes, prime factorisation), so this whole topic is <b>enrichment</b>, building on P4 factors and multiples. It is a favourite area for maths olympiad questions.<br><b>Common mistakes:</b> thinking 1 is prime; thinking all odd numbers are prime (9, 21, 51, 57, 91 are traps); forgetting that 2 is prime.<br><b>Tip:</b> the parity idea (odd + odd = even, so an odd sum of two primes must include 2) unlocks many puzzle questions. Encourage children to ask "odd or even?" early.',
 };
 
-export default { p5t02: t02, p5t03: t03, p5t04: t04 };
+// factor tree: node = number or [number, left, right]. Leaves get their own columns, so nothing overlaps.
+function factorTree(tree, { col = 46, dy = 58 } = {}) {
+  const leaves = t => Array.isArray(t) ? leaves(t[1]) + leaves(t[2]) : 1;
+  const depth = t => Array.isArray(t) ? 1 + Math.max(depth(t[1]), depth(t[2])) : 1;
+  const W = leaves(tree) * col + 20, H = depth(tree) * dy + 6;
+  let g = '';
+  function draw(t, x0, y) {            // returns x of node; x0 = left edge of this subtree's columns
+    if (!Array.isArray(t)) { const x = x0 + col / 2; node(t, x, y, true); return x; }
+    const xl = draw(t[1], x0, y + dy), xr = draw(t[2], x0 + leaves(t[1]) * col, y + dy), x = (xl + xr) / 2;
+    g = `<path d="M${x} ${y} L${xl} ${y + dy} M${x} ${y} L${xr} ${y + dy}" stroke="${INK}" stroke-width="2.5"/>` + g;
+    node(t[0], x, y, false); return x;
+  }
+  function node(v, x, y, prime) {
+    const r = String(v).length > 3 ? 22 : 18;
+    g += `<circle cx="${x}" cy="${y}" r="${r}" fill="${prime ? '#ffc94a' : '#e0f0ff'}" stroke="${INK}" stroke-width="2.5"/>` + T(x, y + 5, 0, v, { size: String(v).length > 2 ? 13 : 16 });
+  }
+  draw(tree, 10, 26);
+  return svg(`0 0 ${W} ${H}`, g, 'Factor tree (prime factors in yellow)', `style="max-width:${W + 20}px"`);
+}
+
+/* ===================== Topic 5: Breaking Numbers into Prime Factors ===================== */
+const t05 = {
+  id: 'p5t05',
+  title: 'Breaking Numbers into Prime Factors',
+  intro: 'Every whole number bigger than 1 can be built by multiplying primes, and there is only one way to do it! Learn to draw <b>factor trees</b> and use prime factors to crack puzzles about ages, products and factors.',
+  skills: ['Factor trees', 'Prime factors', 'Counting factors'],
+  img: { src: 'img/p5/t05-banner.webp', alt: 'Pupils building a large paper factor tree in a school makerspace with their teacher' },
+  explore: {
+    img: { src: 'img/p5/t05-explore.webp', alt: 'Three cousins of different ages at a birthday party at an HDB void deck' },
+    setup: 'At a family party at the void deck, Cousin Farah says: "Our three ages multiplied together make <b>1001</b>. We are all older than 1." How old are the cousins?',
+    steps: [
+      { who: 'arjun', mood: 'think', text: '1001 is big… where do I even start? Guessing will take forever.' },
+      { who: 'leo', text: 'Break it into <b>prime factors</b>. Try the small primes one by one: 1001 is odd (not ÷ 2), its digits add to 2 (not ÷ 3), it does not end in 0 or 5 (not ÷ 5). Try 7: 1001 ÷ 7 = <b>143</b>. Then 143 ÷ 11 = <b>13</b>.', art: () => factorTree([1001, 7, [143, 11, 13]]) },
+      { who: 'chloe', text: 'So 1001 = 7 × 11 × 13, and all three are prime. A prime cannot be split any further, so the only way to make three ages bigger than 1 is <b>7, 11 and 13</b>!' },
+      { who: 'leo', mood: 'think', text: 'Here\'s the amazing part: whichever way you start a factor tree, you end with the <b>same primes</b>. Look at 360:', art: () => `<div style="display:flex;gap:10px;flex-wrap:wrap">${factorTree([360, [36, [6, 2, 3], [6, 2, 3]], [10, 2, 5]])}${factorTree([360, 2, [180, 2, [90, 2, [45, 5, [9, 3, 3]]]]], { col: 40, dy: 46 })}</div>` },
+      { who: 'weiming', text: 'Both trees give 360 = 2 × 2 × 2 × 3 × 3 × 5. Mathematicians write repeated factors with a small number on top: 360 = 2<sup>3</sup> × 3<sup>2</sup> × 5.' },
+      { who: 'aisyah', text: 'And we can <b>count factors</b> without listing them! A factor of 360 uses 2 zero, one, two or three times (4 choices), 3 zero, one or two times (3 choices), and 5 zero or one time (2 choices). 4 × 3 × 2 = <b>24 factors</b>.' },
+    ],
+  },
+  keys: [
+    { title: 'Prime factorisation', text: 'Write a number as a product of primes: 84 = 2 × 2 × 3 × 7. Use a factor tree, or keep dividing by 2, 3, 5, 7, 11, … Every number has only <b>one</b> prime factorisation.' },
+    { title: 'Index notation', text: '2 × 2 × 2 is written 2<sup>3</sup> ("2 cubed"). So 360 = 2<sup>3</sup> × 3<sup>2</sup> × 5.' },
+    { title: 'Counting factors', text: 'Add 1 to each power and multiply: 360 = 2<sup>3</sup> × 3<sup>2</sup> × 5<sup>1</sup> has (3+1) × (2+1) × (1+1) = 24 factors.' },
+    { title: 'Puzzle power', text: 'When numbers multiply to a given product (ages, room numbers, prices), factorise the product first. The primes show you every possibility.' },
+  ],
+  practice: [
+    { id: 'a', level: 1, type: 'blanks', prompt: 'Write 84 as a product of prime factors, from smallest to largest.',
+      template: '84 = {0} × {1} × {2} × {3}', blanks: [{ answer: 2, size: 'sm' }, { answer: 2, size: 'sm' }, { answer: 3, size: 'sm' }, { answer: 7, size: 'sm' }],
+      hint: 'Halve 84, then halve again, then keep dividing by the next prime.',
+      solution: ['84 ÷ 2 = 42, 42 ÷ 2 = 21, 21 ÷ 3 = 7, and 7 is prime.', '84 = <b>2 × 2 × 3 × 7</b>'] },
+    { id: 'b', level: 1, type: 'mcq', prompt: 'Which of these is the <b>prime factorisation</b> of 60?',
+      options: ['6 × 10', '2 × 30', '2 × 2 × 3 × 5', '4 × 3 × 5'], answer: 2,
+      hint: 'Every number in a prime factorisation must be prime.',
+      solution: '6, 10, 30 and 4 are not prime, so only <b>2 × 2 × 3 × 5</b> is a prime factorisation of 60.' },
+    { id: 'c', level: 1, type: 'blanks', prompt: 'A rectangular garden bed at a community garden has an area of <b>91 m²</b>. Its length and width are whole numbers of metres, and neither is 1 m. What are its length and width?',
+      template: 'Length {0} m, width {1} m', blanks: [{ answer: 13, label: 'length' }, { answer: 7, label: 'width' }],
+      hint: 'Try dividing 91 by 2, 3, 5 and 7.',
+      solution: ['91 is not ÷ 2, 3 or 5, but 91 ÷ 7 = 13. So 91 = 7 × 13, and both are prime.', 'The only way without using 1 m: length <b>13 m</b>, width <b>7 m</b>.'] },
+    { id: 'd', level: 2, type: 'blanks', prompt: 'How many factors does <b>72</b> have? (Use its prime factorisation.)',
+      template: '{0} factors', blanks: [{ answer: 12 }],
+      hint: '72 = 2 × 2 × 2 × 3 × 3. How many choices are there for the number of 2s, and for the number of 3s?',
+      solution: ['72 = 2<sup>3</sup> × 3<sup>2</sup>.', 'A factor can use 0, 1, 2 or 3 twos (4 choices) and 0, 1 or 2 threes (3 choices).', '4 × 3 = <b>12</b> factors: 1, 2, 3, 4, 6, 8, 9, 12, 18, 24, 36, 72 ✓'] },
+    { id: 'e', level: 2, type: 'blanks', prompt: 'Jun Jie\'s HDB unit number and the next unit number are two <b>consecutive</b> whole numbers whose product is <b>702</b>. What are the two numbers?',
+      template: '{0} and {1}', blanks: [{ answer: 26, label: 'smaller number' }, { answer: 27, label: 'larger number' }],
+      hint: 'Factorise 702, then regroup the primes into two numbers that are 1 apart. They must be close to each other. What is 25 × 25?',
+      solution: ['702 = 2 × 3 × 3 × 3 × 13.', 'The two numbers are close together, near 26 (since 26 × 26 = 676).', 'Group as 2 × 13 = 26 and 3 × 3 × 3 = 27.', 'The numbers are <b>26</b> and <b>27</b>.'] },
+    { id: 'f', level: 2, type: 'blanks', prompt: 'Mrs Ong\'s three children are all different ages, each <b>older than 1</b>. The product of their ages is <b>105</b>. What is the sum of their ages?',
+      template: 'Sum = {0}', blanks: [{ answer: 15 }],
+      hint: 'Factorise 105 into primes. Can any prime be split further?',
+      solution: ['105 = 3 × 5 × 7, three different primes.', 'Three ages, each bigger than 1, must be exactly 3, 5 and 7.', 'Sum = 3 + 5 + 7 = <b>15</b>'] },
+    { id: 'g', level: 2, type: 'blanks', prompt: 'What is the <b>smallest</b> whole number that has exactly <b>6</b> factors?',
+      template: '{0}', blanks: [{ answer: 12 }],
+      hint: '6 = 6 × 1 or 3 × 2. So the number is p<sup>5</sup>, or p<sup>2</sup> × q for primes p and q. Use the smallest primes.',
+      solution: ['A number with 6 factors is either p<sup>5</sup> (6 = 5 + 1) or p<sup>2</sup> × q (6 = (2+1) × (1+1)).', 'Smallest of the first kind: 2<sup>5</sup> = 32. Smallest of the second kind: 2<sup>2</sup> × 3 = 12.', 'The answer is <b>12</b> (factors 1, 2, 3, 4, 6, 12).'] },
+    { id: 'h', level: 3, type: 'blanks', prompt: 'What is the <b>smallest</b> whole number you can multiply 72 by to get a <b>square number</b>?',
+      template: '{0}', blanks: [{ answer: 2 }],
+      hint: 'In a square number, every prime appears an even number of times. Look at 72 = 2 × 2 × 2 × 3 × 3.',
+      solution: ['72 = 2 × 2 × 2 × 3 × 3: the 3s are paired, but there are three 2s.', 'Multiply by one more <b>2</b>: 72 × 2 = 144 = 12 × 12 ✓'] },
+    { id: 'i', level: 3, type: 'blanks', prompt: 'Work out 1 × 2 × 3 × … × 20 (multiply all the whole numbers from 1 to 20). How many <b>zeros</b> are at the end of the answer?',
+      template: '{0} zeros', blanks: [{ answer: 4 }],
+      hint: 'Each end zero comes from a 10 = 2 × 5. There are plenty of 2s, so count how many 5s appear in the prime factors.',
+      solution: ['Each zero at the end needs a factor 10 = 2 × 5.', 'Factors of 5 come from 5, 10, 15 and 20: four 5s. (No number up to 20 contains 5 × 5.)', 'There are many more 2s than 5s, so there are <b>4</b> zeros.', '(Check: 1 × 2 × … × 20 = 2 432 902 008 176 640 000.)'] },
+  ],
+  adult: '<b>Syllabus link:</b> prime factorisation and index notation are <b>Secondary 1</b> topics, so this is <b>enrichment</b> that builds directly on P4 factors and on the primes in Topic 4. The "add 1 to each power and multiply" rule for counting factors is an olympiad favourite.<br><b>Common mistakes:</b> stopping a factor tree at a composite number (e.g. leaving a 9); forgetting the 1 + 1 for a prime that appears once; counting 2s instead of 5s for end zeros.<br><b>Tip:</b> let children start factor trees in different ways and compare. Discovering that they always reach the same primes is a powerful moment.',
+};
+
+/* ===================== Topic 6: Divisibility Detective ===================== */
+const t06 = {
+  id: 'p5t06',
+  title: 'Divisibility Detective',
+  intro: 'Can you tell whether a big number divides exactly by 3, 4, 8, 9 or 11 <b>without</b> doing the division? Learn the detective rules, then use them to recover smudged digits!',
+  skills: ['Divisibility rules', 'Digit sums', 'Missing digits'],
+  img: { src: 'img/p5/t06-banner.webp', alt: 'Pupils in paper detective hats examining number cards with magnifying glasses, with a lion plush on the desk' },
+  explore: {
+    img: { src: 'img/p5/t06-explore.webp', alt: 'Two children examining a smudged receipt at a neighbourhood provision shop' },
+    setup: 'Mr Kumar\'s provision shop sold <b>72 identical packets</b> of kaya to a school canteen. The receipt got wet: the total shows <b>$□67.9□</b>, with the first and last digits smudged. Every packet costs the same. What was the total?',
+    steps: [
+      { who: 'weiming', mood: 'think', text: 'In cents, the total is a 5-digit number □679□. It must be a multiple of 72, because 72 packets cost the same. But I can\'t divide by 72 without knowing the digits!' },
+      { who: 'leo', text: 'Split 72 into <b>8 × 9</b> (they share no common factor). The total must divide by 8 <b>and</b> by 9. Each has a quick test that only needs some of the digits.' },
+      { who: 'chloe', text: '<b>Test for 8:</b> the number made by the <b>last three digits</b> must divide by 8. So 79□ must divide by 8. Only <b>792</b> works (792 = 8 × 99). The last digit is <b>2</b>!' },
+      { who: 'arjun', text: '<b>Test for 9:</b> the <b>digit sum</b> must divide by 9. □ + 6 + 7 + 9 + 2 = □ + 24. The next multiple of 9 is 27, so the first digit is <b>3</b>.' },
+      { who: 'leo', text: 'The total was <b>$367.92</b>. Check: 36 792 ÷ 72 = 511, so each packet cost <b>$5.11</b>. Case closed! 🔍',
+        art: () => `<table class="tbl"><thead><tr><th>Divides by</th><th>Detective test</th></tr></thead><tbody>
+          <tr><td>2, 5, 10</td><td>look at the last digit</td></tr><tr><td>4</td><td>last <b>two</b> digits divide by 4</td></tr><tr><td>8</td><td>last <b>three</b> digits divide by 8</td></tr>
+          <tr><td>3, 9</td><td><b>digit sum</b> divides by 3 (or 9)</td></tr><tr><td>11</td><td>(sum of digits in odd places) − (sum in even places) is 0 or divides by 11</td></tr>
+          <tr><td>6, 12, 15, 72 …</td><td>split into tests that share no factor: 6 = 2 × 3, 72 = 8 × 9</td></tr></tbody></table>` },
+    ],
+  },
+  keys: [
+    { title: 'Last digits', text: '2 and 5: last digit. 4: last 2 digits. 8: last 3 digits. (Because 10 is a multiple of 2 and 5, 100 of 4, and 1000 of 8.)' },
+    { title: 'Digit sums', text: 'A number divides by 3 if its digit sum does, and by 9 if its digit sum does: 3672 → 3 + 6 + 7 + 2 = 18 ✓ both.' },
+    { title: 'The 11 test', text: 'Add the digits in the odd places and the even places separately. If the difference is 0, 11, 22, … the number divides by 11: 7392 → (7 + 9) − (3 + 2) = 11 ✓.' },
+    { title: 'Combine tests', text: 'For 6, 12, 15, 18, 36, 72 …, split into factors that share nothing (12 = 3 × 4, not 2 × 6) and check both. abcabc = abc × 1001 always divides by 7, 11 and 13.' },
+  ],
+  practice: [
+    { id: 'a', level: 1, type: 'mcq', prompt: 'Which of these numbers divide exactly by <b>9</b>?',
+      options: ['4572', '3681', '9098', '7245', '6312'], answer: [0, 1, 3],
+      hint: 'Add the digits of each number. Is the sum a multiple of 9?',
+      solution: ['4 + 5 + 7 + 2 = 18 ✓', '3 + 6 + 8 + 1 = 18 ✓', '9 + 0 + 9 + 8 = 26 ✗', '7 + 2 + 4 + 5 = 18 ✓', '6 + 3 + 1 + 2 = 12 ✗'] },
+    { id: 'b', level: 1, type: 'blanks', prompt: 'The 4-digit number <b>37□4</b> divides exactly by 9. What is the missing digit?',
+      template: 'Missing digit = {0}', blanks: [{ answer: 4, size: 'sm' }],
+      hint: 'The known digits add up to 3 + 7 + 4 = 14. What must you add to reach a multiple of 9?',
+      solution: ['3 + 7 + 4 = 14. The next multiple of 9 is 18.', 'Missing digit = 18 − 14 = <b>4</b>. (3744 = 9 × 416 ✓)'] },
+    { id: 'c', level: 1, type: 'mcq', prompt: 'Which of these divide exactly by <b>4</b>?',
+      options: ['5318', '7524', '2036', '9142', '6100'], answer: [1, 2, 4],
+      hint: 'Only the last two digits matter. Is that 2-digit number a multiple of 4?',
+      solution: ['18 ✗', '24 ✓', '36 ✓', '42 ✗ (42 ÷ 4 = 10 r 2)', '00 ✓'] },
+    { id: 'd', level: 2, type: 'mcq', prompt: 'Which of these numbers divide exactly by <b>11</b>?',
+      options: ['7392', '4851', '6251', '90 827'], answer: [0, 1, 3],
+      hint: 'Subtract: (1st + 3rd + 5th digits) − (2nd + 4th digits). Is the answer 0 or a multiple of 11?',
+      solution: ['7392: (7 + 9) − (3 + 2) = 11 ✓', '4851: (4 + 5) − (8 + 1) = 0 ✓', '6251: (6 + 5) − (2 + 1) = 8 ✗', '90 827: (9 + 8 + 7) − (0 + 2) = 22 ✓'] },
+    { id: 'e', level: 2, type: 'blanks', prompt: 'Using each of the digits <b>0, 3, 5, 7</b> exactly once, Nurul makes the <b>largest</b> 4-digit number that divides exactly by <b>15</b>. What is her number?',
+      template: '{0}', blanks: [{ answer: 7530 }],
+      hint: '15 = 3 × 5. The digit sum is 0 + 3 + 5 + 7 = 15, so every arrangement divides by 3. For 5, what must the last digit be?',
+      solution: ['Digit sum = 15, so any arrangement divides by 3.', 'To divide by 5, it must end in 0 or 5.', 'Largest ending in 0: 7530. Largest ending in 5: 7305. The larger is <b>7530</b>.'] },
+    { id: 'f', level: 2, type: 'blanks', prompt: 'How many whole numbers from 1 to 200 divide exactly by <b>6</b> but <b>not</b> by 4?',
+      template: '{0} numbers', blanks: [{ answer: 17 }],
+      hint: 'Count the multiples of 6. A multiple of 6 that also divides by 4 is a multiple of 12. Take those away.',
+      solution: ['Multiples of 6 up to 200: 200 ÷ 6 = 33 r 2, so 33.', 'Multiples of 6 that also divide by 4 are multiples of 12: 200 ÷ 12 = 16 r 8, so 16.', '33 − 16 = <b>17</b>'] },
+    { id: 'g', level: 2, type: 'mcq', prompt: 'Siti writes any 3-digit number twice to make a 6-digit number, like 254 → 254 254. Which number is <b>always</b> a factor of her 6-digit number?',
+      options: ['7', '11', '13', '1001', 'All of these'], answer: 4,
+      hint: 'What do you multiply 254 by to get 254 254?',
+      solution: ['254 254 = 254 × 1001, and every number written twice works the same way.', '1001 = 7 × 11 × 13.', 'So 7, 11, 13 and 1001 are all factors: <b>All of these</b>.'] },
+    { id: 'h', level: 3, type: 'blanks', prompt: 'The 5-digit number <b>4□32□</b> divides exactly by <b>36</b>. The two missing digits may be different. Find the <b>largest</b> possible number.',
+      template: '{0}', blanks: [{ answer: 49320 }],
+      hint: '36 = 4 × 9. For 4, look at the last two digits 2□. For 9, use the digit sum.',
+      solution: ['For 4: 2□ must be 20, 24 or 28.', 'For 9: 4 + □ + 3 + 2 + □ must be 18 or 27.', 'Last digit 0: first □ = 9 → 4 + 9 + 3 + 2 + 0 = 18 ✓ → 49 320.', 'Last digit 4 → first □ = 5 → 45 324. Last digit 8 → first □ = 1 → 41 328.', 'Largest: <b>49 320</b> (= 36 × 1370 ✓).'] },
+    { id: 'i', level: 3, type: 'blanks', prompt: 'A 3-digit number divides exactly by 9. If you remove its <b>last digit</b>, the 2-digit number left divides exactly by 13. How many such 3-digit numbers are there?',
+      template: '{0} numbers', blanks: [{ answer: 7 }],
+      hint: 'List the 2-digit multiples of 13. For each one, which last digit makes the digit sum a multiple of 9? Sometimes there are two choices!',
+      solution: ['2-digit multiples of 13: 13, 26, 39, 52, 65, 78, 91.', 'For each, choose a last digit so the digit sum is a multiple of 9: 13 → 135; 26 → 261; 39 → 396; 52 → 522; 65 → 657; 78 → 783; 91 → 918.', 'Could any have two choices (last digit 0 and 9)? Only if the first two digits already add to a multiple of 9, but none of them do.', 'So there are <b>7</b> numbers.'] },
+  ],
+  adult: '<b>Syllabus link:</b> divisibility tests are not formally in the MOE primary syllabus; the tests for 2, 5 and 10 are often met in P3–P4, and the rest are <b>enrichment</b>. Missing-digit problems combining two tests are common in olympiad and GEP-style papers.<br><b>Common mistakes:</b> using 12 = 2 × 6 (which share a factor) instead of 3 × 4; for 8, checking only two digits; mixing up the odd and even places in the 11 test.<br><b>Tip:</b> ask children to explain why the digit-sum test works (10 = 9 + 1, 100 = 99 + 1, …). It is a beautiful early piece of reasoning.',
+};
+
+/* ===================== Topic 7: Decimal Shortcuts ===================== */
+const t07 = {
+  id: 'p5t07',
+  title: 'Decimal Shortcuts',
+  intro: 'Why work hard when you can work smart? Spot <b>friendly pairs</b>, take out common factors and round to easy numbers. Beat the calculator with decimals!',
+  skills: ['Friendly pairs', 'Distributive law', 'Rounding and adjusting'],
+  img: { src: 'img/p5/t07-banner.webp', alt: 'A boy racing a calculator in mental sums at a school maths fair while classmates cheer' },
+  explore: {
+    img: { src: 'img/p5/t07-explore.webp', alt: 'Two pupils buying chicken rice at a busy hawker centre' },
+    setup: 'At the hawker centre, Aunty Rosnah buys <b>8</b> packets of chicken rice at <b>$4.25</b> each for her family, and Uncle Jun buys <b>2</b> more at the same price for his. Chloe and Aisyah try to find the total in their heads.',
+    steps: [
+      { who: 'chloe', mood: 'think', text: '8 × 4.25 = … and then 2 × 4.25 = … and then add them. That\'s a lot of steps!' },
+      { who: 'leo', text: 'Both use <b>$4.25</b>. Take it out as a <b>common factor</b>: 8 × 4.25 + 2 × 4.25 = (8 + 2) × 4.25 = 10 × 4.25 = <b>$42.50</b>. One easy step!' },
+      { who: 'aisyah', text: 'I know some <b>friendly pairs</b> that make 1 or 10: 0.25 × 4 = 1, 0.125 × 8 = 1, 1.25 × 8 = 10, 2.5 × 4 = 10, 0.5 × 2 = 1.',
+        art: () => `<table class="tbl"><thead><tr><th>Friendly pair</th><th>Makes</th></tr></thead><tbody><tr><td>0.5 × 2</td><td>1</td></tr><tr><td>0.25 × 4</td><td>1</td></tr><tr><td>0.125 × 8</td><td>1</td></tr><tr><td>2.5 × 4</td><td>10</td></tr><tr><td>1.25 × 8</td><td>10</td></tr><tr><td>12.5 × 8</td><td>100</td></tr></tbody></table>` },
+      { who: 'arjun', text: 'So 0.125 × 72 = 0.125 × 8 × 9 = 1 × 9 = <b>9</b>. I split 72 into 8 × 9 to make a friendly pair!' },
+      { who: 'leo', mood: 'think', text: 'Last trick: <b>round and adjust</b>. 9.9 × 7.4 + 0.74? Write 0.74 as 0.1 × 7.4. Then it is (9.9 + 0.1) × 7.4 = 10 × 7.4 = <b>74</b>. Look for a sneaky common factor hiding behind a moved decimal point!' },
+      { who: 'weiming', text: 'One more: 6.25 × 4.37 + 62.5 × 0.563. Since 62.5 × 0.563 = 6.25 × 5.63, the sum is 6.25 × (4.37 + 5.63) = 6.25 × 10 = <b>62.5</b>.' },
+    ],
+  },
+  keys: [
+    { title: 'Friendly pairs', text: 'Look for pairs that make 1, 10 or 100: 0.25 × 4, 0.125 × 8, 2.5 × 4, 1.25 × 8, 12.5 × 8. Split numbers to create them: 3.2 = 8 × 0.4.' },
+    { title: 'Common factor', text: 'a × b + a × c = a × (b + c), and a × b − a × c = a × (b − c). Look for the same number in every part.' },
+    { title: 'Move the decimal point', text: 'A common factor may be hiding: 62.5 × 0.563 = 6.25 × 5.63. Move the point one place right in one number and one place left in the other.' },
+    { title: 'Round and adjust', text: '9.9 = 10 − 0.1 and 99.9 = 100 − 0.1. Work with the round number, then adjust.' },
+  ],
+  practice: [
+    { id: 'a', level: 1, type: 'blanks', prompt: 'Work these out the smart way.',
+      template: '0.25 × 3.7 × 4 = {0}<br>1.25 × 2.3 × 8 = {1}', blanks: [{ answer: 3.7 }, { answer: 23 }],
+      hint: 'Multiply the friendly pair first.',
+      solution: ['0.25 × 4 = 1, so the answer is 1 × 3.7 = <b>3.7</b>.', '1.25 × 8 = 10, so the answer is 10 × 2.3 = <b>23</b>.'] },
+    { id: 'b', level: 1, type: 'blanks', prompt: 'Mr Ravi buys <b>4.6 kg</b> of prawns at $7.30 per kg and another 4.6 kg of fish at $2.70 per kg at the wet market. What does he pay altogether?',
+      template: '${0}', blanks: [{ answer: 46 }],
+      hint: 'Both parts use 4.6 kg. 4.6 × 7.30 + 4.6 × 2.70 = 4.6 × (… + …).',
+      solution: ['4.6 × 7.30 + 4.6 × 2.70 = 4.6 × (7.30 + 2.70)', '= 4.6 × 10 = <b>$46.00</b>'] },
+    { id: 'c', level: 1, type: 'blanks', prompt: 'Work out 0.125 × 72 using a friendly pair.',
+      template: '{0}', blanks: [{ answer: 9 }],
+      hint: '72 = 8 × 9.',
+      solution: ['0.125 × 72 = 0.125 × 8 × 9 = 1 × 9 = <b>9</b>'] },
+    { id: 'd', level: 2, type: 'blanks', prompt: 'Work out 1.25 × 3.2 × 2.5.',
+      template: '{0}', blanks: [{ answer: 10 }],
+      hint: 'Split 3.2 into 8 × 0.4. Then make two friendly pairs.',
+      solution: ['3.2 = 8 × 0.4.', '1.25 × 8 × 0.4 × 2.5 = (1.25 × 8) × (0.4 × 2.5) = 10 × 1 = <b>10</b>'] },
+    { id: 'e', level: 2, type: 'blanks', prompt: 'Work out 9.9 × 7.4 + 0.74.',
+      template: '{0}', blanks: [{ answer: 74 }],
+      hint: '0.74 = 0.1 × 7.4. Now look for a common factor.',
+      solution: ['0.74 = 0.1 × 7.4.', '9.9 × 7.4 + 0.1 × 7.4 = (9.9 + 0.1) × 7.4 = 10 × 7.4 = <b>74</b>'] },
+    { id: 'f', level: 2, type: 'blanks', prompt: 'A kopitiam sells kaya toast sets at <b>$3.99</b> each. A tour group buys <b>25</b> sets. Find the total quickly.',
+      template: '${0}', blanks: [{ answer: 99.75 }],
+      hint: '$3.99 = $4 − $0.01. Work out 25 × $4, then take away 25 × $0.01.',
+      solution: ['25 × 3.99 = 25 × (4 − 0.01) = 100 − 0.25', '= <b>$99.75</b>'] },
+    { id: 'g', level: 2, type: 'blanks', prompt: 'Work out 6.25 × 4.37 + 62.5 × 0.563.',
+      template: '{0}', blanks: [{ answer: 62.5 }],
+      hint: 'Rewrite 62.5 × 0.563 so that it has a factor 6.25 too.',
+      solution: ['62.5 × 0.563 = 6.25 × 5.63 (point moved right in one and left in the other).', '6.25 × 4.37 + 6.25 × 5.63 = 6.25 × (4.37 + 5.63) = 6.25 × 10 = <b>62.5</b>'] },
+    { id: 'h', level: 3, type: 'blanks', prompt: 'Work out 1.1 + 2.2 + 3.3 + … + 9.9.',
+      template: '{0}', blanks: [{ answer: 49.5 }],
+      hint: 'Pair the first and last, the second and second-last… Or take out 1.1 as a common factor.',
+      solution: ['Each term is 1.1 × a whole number: 1.1 × (1 + 2 + … + 9).', '1 + 2 + … + 9 = 45.', '1.1 × 45 = <b>49.5</b>'] },
+    { id: 'i', level: 3, type: 'blanks', prompt: 'Work out <b>4.8 × 7.25 + 0.48 × 37.5 − 2.4 × 2</b>.',
+      template: '{0}', blanks: [{ answer: 48 }],
+      hint: 'Make every part have the factor 4.8: 0.48 × 37.5 = 4.8 × 3.75, and 2.4 × 2 = 4.8 × 1.',
+      solution: ['0.48 × 37.5 = 4.8 × 3.75 (point moved). And 2.4 × 2 = 4.8 × 1 (double one, halve the other).', '4.8 × (7.25 + 3.75 − 1) = 4.8 × 10', '= <b>48</b>'] },
+  ],
+  adult: '<b>Syllabus link:</b> P5 decimals (multiplying and dividing decimals by whole numbers and by 10, 100, 1000) and P4–P5 mental-calculation strategies. Using the distributive law with decimals and "moving the decimal point" between factors is <b>enrichment</b> that strengthens number sense.<br><b>Common mistakes:</b> moving the decimal point in the same direction in both factors; forgetting the adjustment step in "round and adjust"; using a common factor that only appears in some of the terms.<br><b>Tip:</b> have children estimate first (about how big should the answer be?) so they can spot a misplaced decimal point.',
+};
+
+const OP = (c, sym) => `<span style="color:${c};font-weight:900">${sym}</span>`;
+const STAR = OP('#7b61ff', '☆'), DIA = OP('#ff6b5b', '◇'), HASH = OP('#0f9d94', '⊕'), TRI = OP('#f2a516', '△');
+// code machine picture: a, b in → rule → out
+function machine(a, b, rule, out) {
+  return svg('0 0 340 120', `<rect x="96" y="18" width="150" height="84" rx="16" fill="#7b61ff" stroke="${INK}" stroke-width="3"/>
+    <rect x="110" y="40" width="122" height="40" rx="8" fill="#fff"/>${T(171, 66, 0, rule, { size: 15 })}
+    <rect x="14" y="26" width="60" height="30" rx="8" fill="#fff4d1" stroke="${INK}" stroke-width="2.5"/>${T(44, 47, 0, a, { size: 16 })}
+    <rect x="14" y="66" width="60" height="30" rx="8" fill="#fff4d1" stroke="${INK}" stroke-width="2.5"/>${T(44, 87, 0, b, { size: 16 })}
+    <path d="M76 41 h18 M76 81 h18 M248 60 h20" stroke="${INK}" stroke-width="3" marker-end=""/>
+    <rect x="270" y="42" width="60" height="36" rx="10" fill="#3dbb6b" stroke="${INK}" stroke-width="2.5"/>${T(300, 66, 0, out, { size: 17, fill: '#fff' })}`, 'Code machine', 'style="max-width:380px"');
+}
+
+/* ===================== Topic 8: Make-Your-Own Operations ===================== */
+const t08 = {
+  id: 'p5t08',
+  title: 'Make-Your-Own Operations',
+  intro: '+, −, × and ÷ are not the only operations! Mathematicians invent new symbols with their own rules. Learn to read a new rule carefully and follow it exactly, even when it is backwards or nested.',
+  skills: ['Following rules', 'Order of operations', 'Working backwards'],
+  img: { src: 'img/p5/t08-banner.webp', alt: 'Four pupils inventing their own symbols on a whiteboard' },
+  explore: {
+    img: { src: 'img/p5/t08-explore.webp', alt: 'Children pressing buttons on a colourful code machine exhibit at the Science Centre' },
+    setup: 'At the Science Centre, a "code machine" takes in two numbers a and b and follows a secret rule: <b>a ' + STAR + ' b = 2 × a − b + 5</b>.',
+    steps: [
+      { who: 'aisyah', text: 'Let me try 6 ' + STAR + ' 4. Put a = 6 and b = 4 into the rule: 2 × 6 − 4 + 5 = <b>13</b>.', art: () => machine(6, 4, '2a − b + 5', 13) },
+      { who: 'weiming', mood: 'think', text: 'Is 4 ' + STAR + ' 6 the same? 2 × 4 − 6 + 5 = <b>7</b>. Different! The <b>order matters</b> for this rule: the first number is always a.' },
+      { who: 'leo', text: 'With brackets, work <b>inside first</b>. 6 ' + STAR + ' (3 ' + STAR + ' 4): first 3 ' + STAR + ' 4 = 2 × 3 − 4 + 5 = 7. Then 6 ' + STAR + ' 7 = 12 − 7 + 5 = <b>10</b>.' },
+      { who: 'arjun', mood: 'think', text: 'Can we go backwards? If x ' + STAR + ' 3 = 20, then 2 × x − 3 + 5 = 20, so 2 × x + 2 = 20, 2 × x = 18 and <b>x = 9</b>.' },
+      { who: 'chloe', text: 'Some rules are written in words, like "a ' + TRI + ' b means add b numbers in a row, starting from a". Then 4 ' + TRI + ' 3 = 4 + 5 + 6 = <b>15</b>. Read the rule slowly and copy the pattern exactly!' },
+    ],
+  },
+  keys: [
+    { title: 'Substitute carefully', text: 'Replace a with the first number and b with the second, everywhere in the rule. Then follow the normal order of operations.' },
+    { title: 'Order may matter', text: 'For many new rules, a ' + STAR + ' b ≠ b ' + STAR + ' a. Never swap the numbers unless you have checked the rule.' },
+    { title: 'Brackets first', text: 'Work out the inside of the brackets first. With no brackets, go from left to right.' },
+    { title: 'Working backwards', text: 'If the answer is given, write the rule as a number sentence with an unknown, then undo the steps.' },
+  ],
+  practice: [
+    { id: 'a', level: 1, type: 'blanks', prompt: 'a ' + DIA + ' b = 3 × a − 2 × b. Work out 7 ' + DIA + ' 4.',
+      template: '7 ' + DIA + ' 4 = {0}', blanks: [{ answer: 13 }],
+      hint: 'Put a = 7 and b = 4 into 3 × a − 2 × b.',
+      solution: ['3 × 7 − 2 × 4 = 21 − 8 = <b>13</b>'] },
+    { id: 'b', level: 1, type: 'blanks', prompt: 'At a game stall at the school carnival, a ' + HASH + ' b = a × b − (a + b). Work out 6 ' + HASH + ' 5.',
+      template: '6 ' + HASH + ' 5 = {0}', blanks: [{ answer: 19 }],
+      hint: 'Multiply first, then subtract the sum.',
+      solution: ['6 × 5 − (6 + 5) = 30 − 11 = <b>19</b>'] },
+    { id: 'c', level: 1, type: 'blanks', prompt: 'a ' + STAR + ' b = 2 × a + b. Work out both of these.',
+      template: '5 ' + STAR + ' 2 = {0} &nbsp; 2 ' + STAR + ' 5 = {1}', blanks: [{ answer: 12 }, { answer: 9 }],
+      hint: 'The FIRST number is always a.',
+      solution: ['5 ' + STAR + ' 2 = 2 × 5 + 2 = <b>12</b>', '2 ' + STAR + ' 5 = 2 × 2 + 5 = <b>9</b>', 'The order matters for this rule!'] },
+    { id: 'd', level: 2, type: 'blanks', prompt: 'a ' + DIA + ' b = a × b + 1. Work out (2 ' + DIA + ' 3) ' + DIA + ' 4.',
+      template: '{0}', blanks: [{ answer: 29 }],
+      hint: 'Brackets first: 2 ' + DIA + ' 3 = ?',
+      solution: ['2 ' + DIA + ' 3 = 2 × 3 + 1 = 7', '7 ' + DIA + ' 4 = 7 × 4 + 1 = <b>29</b>'] },
+    { id: 'e', level: 2, type: 'blanks', prompt: 'a ' + STAR + ' b = 3 × a − b + 1. If x ' + STAR + ' 5 = 23, find x.',
+      template: 'x = {0}', blanks: [{ answer: 9 }],
+      hint: 'Write 3 × x − 5 + 1 = 23 and undo the steps.',
+      solution: ['3 × x − 5 + 1 = 23', '3 × x − 4 = 23, so 3 × x = 27', 'x = <b>9</b>'] },
+    { id: 'f', level: 2, type: 'blanks', prompt: 'a ' + TRI + ' b means "add b whole numbers in a row, starting from a". For example, 4 ' + TRI + ' 3 = 4 + 5 + 6 = 15.',
+      template: '10 ' + TRI + ' 4 = {0}<br>If x ' + TRI + ' 4 = 50, then x = {1}', blanks: [{ answer: 46 }, { answer: 11, label: 'x' }],
+      hint: 'x ' + TRI + ' 4 = x + (x + 1) + (x + 2) + (x + 3) = 4 × x + 6.',
+      solution: ['10 ' + TRI + ' 4 = 10 + 11 + 12 + 13 = <b>46</b>', 'x ' + TRI + ' 4 = 4 × x + 6 = 50, so 4 × x = 44 and x = <b>11</b>.'] },
+    { id: 'g', level: 2, type: 'blanks', prompt: 'In a game at the void deck, a ' + HASH + ' b means "the <b>larger</b> of a and b" and a ' + DIA + ' b means "the <b>smaller</b> of a and b". Work out (2.5 ' + HASH + ' 1.9) ' + DIA + ' (3 ' + DIA + ' 2.2).',
+      template: '{0}', blanks: [{ answer: 2.2 }],
+      hint: 'Work out each bracket first.',
+      solution: ['2.5 ' + HASH + ' 1.9 = 2.5 (the larger)', '3 ' + DIA + ' 2.2 = 2.2 (the smaller)', '2.5 ' + DIA + ' 2.2 = <b>2.2</b> (the smaller)'] },
+    { id: 'h', level: 3, type: 'blanks', prompt: 'a ' + HASH + ' b = a × b + a + b. Work out 1 ' + HASH + ' 2 ' + HASH + ' 3 (from left to right). Then find the whole number x for which x ' + HASH + ' x = 35.',
+      template: '1 ' + HASH + ' 2 ' + HASH + ' 3 = {0} &nbsp; x = {1}', blanks: [{ answer: 23 }, { answer: 5, label: 'x' }],
+      hint: 'x ' + HASH + ' x = x × x + x + x. Try small whole numbers for x.',
+      solution: ['1 ' + HASH + ' 2 = 2 + 1 + 2 = 5, then 5 ' + HASH + ' 3 = 15 + 5 + 3 = <b>23</b>.', 'x × x + 2 × x = 35. Try x = 5: 25 + 10 = 35 ✓. So x = <b>5</b>.'] },
+    { id: 'i', level: 3, type: 'blanks', prompt: 'a ' + STAR + ' b = (a + b) ÷ 2, the number halfway between a and b. Leo works out 1 ' + STAR + ' (2 ' + STAR + ' (3 ' + STAR + ' 5)). What does he get?',
+      template: '{0}', blanks: [{ answer: 2 }],
+      hint: 'Start with the innermost bracket: 3 ' + STAR + ' 5.',
+      solution: ['3 ' + STAR + ' 5 = (3 + 5) ÷ 2 = 4', '2 ' + STAR + ' 4 = (2 + 4) ÷ 2 = 3', '1 ' + STAR + ' 3 = (1 + 3) ÷ 2 = <b>2</b>'] },
+  ],
+  adult: '<b>Syllabus link:</b> "defined operations" are not in the MOE syllabus, but they practise the <b>order of operations</b> (P4–P5) and prepare children for <b>algebra</b> (P6), where letters stand for numbers. This topic is <b>enrichment</b>, common in olympiad papers.<br><b>Common mistakes:</b> swapping a and b; ignoring brackets; forgetting the normal order of operations inside the rule.<br><b>Tip:</b> let children invent their own operation and test a friend. Checking whether a ' + STAR + ' b = b ' + STAR + ' a is a lovely early look at "commutative" rules.',
+};
+
+/* ===================== Story 1: Climbing the Void Deck Stairs ===================== */
+const stairs = n => { const f = [1, 1]; for (let i = 2; i <= n; i++) f[i] = f[i - 1] + f[i - 2]; return f[n]; };
+function _unusedStairsPic(paths) {
+  // up to 4 steps, each path drawn as hops
+  const col = ['#ff6b5b', '#0f9d94', '#7b61ff', '#f2a516', '#4aa8ff'];
+  let g = '';
+  for (let k = 0; k < 4; k++) g += `<rect x="${20 + k * 60}" y="${150 - (k + 1) * 30}" width="${300 - k * 60 - 20}" height="${(k + 1) * 30}" fill="${k % 2 ? '#e3e9f2' : '#f1f4f9'}" stroke="${INK}" stroke-width="2"/>`;
+  paths.forEach((p, i) => {
+    let pos = 0, d = `M${30 + i * 4} ${150 - i * 3}`;
+    p.forEach(h => { const n = pos + h; d += ` Q${30 + (pos + n) * 30 + i * 4} ${150 - n * 30 - 34 - i * 3} ${30 + n * 60 / 2 * 1 + i * 4} ${150 - n * 30 - i * 3}`; pos = n; });
+    g += `<path d="${d}" fill="none" stroke="${col[i]}" stroke-width="3" stroke-dasharray="5 4"/>`;
+  });
+  return svg('0 0 320 160', g, 'Ways up a short staircase', 'style="max-width:360px"');
+}
+const S1 = {
+  id: 'p5S1',
+  title: 'Maths Story: Climbing the Void Deck Stairs',
+  intro: 'Wei Ming climbs the stairs up from the void deck every day, taking one or two steps at a time. How many different ways can he do it? The answer hides one of the most famous number patterns in the world!',
+  skills: ['Patterns', 'Counting ways', 'Fibonacci numbers'],
+  img: { src: 'img/p5/s1-banner.webp', alt: 'Pupils admiring the spiral pattern of a giant sunflower in the Flower Dome at Gardens by the Bay' },
+  explore: {
+    img: { src: 'img/p5/s1-explore.webp', alt: 'A boy climbing the stairs of an HDB block one or two steps at a time while a friend counts from the landing' },
+    setup: 'The lift at Blk 128 is under repair, so Wei Ming walks up. Each time, he climbs either <b>1 step</b> or <b>2 steps</b>. Aisyah wonders: "How many different ways can you climb a flight of <b>10 steps</b>?"',
+    steps: [
+      { who: 'weiming', mood: 'think', text: 'Ten steps is too many to list. Let me start small. 1 step: only (1). 2 steps: (1,1) or (2), which is 2 ways. 3 steps: (1,1,1), (1,2), (2,1): 3 ways.' },
+      { who: 'aisyah', text: '4 steps: 1+1+1+1, 1+1+2, 1+2+1, 2+1+1, 2+2. That makes <b>5 ways</b>. So far it goes 1, 2, 3, 5…' },
+      { who: 'leo', mood: 'think', text: 'Think about your <b>last move</b> onto step 4. You either came from step 3 (one step) or from step 2 (two steps). So ways(4) = ways(3) + ways(2) = 3 + 2 = 5. Each number is the <b>sum of the two before it</b>!' },
+      { who: 'arjun', text: 'So: 1, 2, 3, 5, 8, 13, 21, 34, 55, <b>89</b>. There are <b>89 ways</b> to climb 10 steps!',
+        art: () => [[1, 2, 3, 4, 5], [6, 7, 8, 9, 10]].map(r => `<table class="tbl" style="margin-bottom:6px"><tbody><tr><th>Steps</th>${r.map(n => `<th>${n}</th>`).join('')}</tr><tr><th>Ways</th>${r.map(n => `<td class="${n === 10 ? 'hl' : ''}">${stairs(n)}</td>`).join('')}</tr></tbody></table>`).join('') },
+      { who: 'chloe', text: 'These are the <b>Fibonacci numbers</b>: 1, 1, 2, 3, 5, 8, 13, … At the Flower Dome, the seeds in a sunflower curl in spirals, and the numbers of spirals are usually two Fibonacci neighbours, such as 34 and 55!' },
+      { who: 'leo', text: 'The same pattern counts lots of things: ways to tile a long path with 2-by-1 tiles, family trees of bees, and the spirals on pineapples and pine cones. A simple rule, "add the last two", makes something beautiful.' },
+    ],
+  },
+  keys: [
+    { title: 'The rule', text: 'Each Fibonacci number is the sum of the two before it: 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, …' },
+    { title: 'Think about the last move', text: 'To reach step n, the last move came from step n − 1 or step n − 2. So ways(n) = ways(n − 1) + ways(n − 2).' },
+    { title: 'Start small', text: 'When a counting question is too big, solve 1, 2, 3, 4 first, look for a pattern, then explain why it works.' },
+    { title: 'Odd and even', text: 'The pattern odd, odd, even repeats forever: every 3rd Fibonacci number is even.' },
+  ],
+  practice: [
+    { id: 'a', level: 1, type: 'blanks', prompt: 'Continue the Fibonacci numbers: 1, 1, 2, 3, 5, 8, 13, …',
+      template: '…, 13, {0}, {1}, {2}', blanks: [{ answer: 21, size: 'sm' }, { answer: 34, size: 'sm' }, { answer: 55, size: 'sm' }],
+      hint: 'Add the two numbers before.',
+      solution: ['8 + 13 = <b>21</b>, 13 + 21 = <b>34</b>, 21 + 34 = <b>55</b>'] },
+    { id: 'b', level: 1, type: 'blanks', prompt: 'Taking 1 or 2 steps at a time, how many different ways can Wei Ming climb <b>6 steps</b>?',
+      template: '{0} ways', blanks: [{ answer: 13 }],
+      hint: 'The ways for 1, 2, 3, 4, 5 steps are 1, 2, 3, 5, 8.',
+      solution: ['ways(6) = ways(5) + ways(4) = 8 + 5 = <b>13</b>'] },
+    { id: 'c', level: 1, type: 'mcq', prompt: 'Which of these numbers are Fibonacci numbers?',
+      options: ['21', '40', '89', '100', '144'], answer: [0, 2, 4],
+      hint: 'List the Fibonacci numbers up to 150.',
+      solution: '1, 1, 2, 3, 5, 8, 13, <b>21</b>, 34, 55, <b>89</b>, <b>144</b>. 40 and 100 are not in the list.' },
+    { id: 'd', level: 2, type: 'blanks', prompt: 'The staircase to the rooftop garden has <b>12</b> steps. How many ways can Chloe climb it, taking 1 or 2 steps at a time?',
+      template: '{0} ways', blanks: [{ answer: 233 }],
+      hint: '10 steps: 89 ways. 9 steps: 55 ways. Keep going.',
+      solution: ['11 steps: 89 + 55 = 144', '12 steps: 144 + 89 = <b>233</b>'] },
+    { id: 'e', level: 2, type: 'blanks', prompt: 'A path at East Coast Park is 2 m wide and <b>8 m</b> long. It is paved with tiles 1 m by 2 m, which can lie across or along the path. In how many different ways can it be paved?',
+      template: '{0} ways', blanks: [{ answer: 34 }],
+      hint: 'Look at the end of the path. Either one tile lies across it (leaving 7 m), or two tiles lie along it side by side (leaving 6 m).',
+      solution: ['ways(n) = ways(n − 1) + ways(n − 2), with ways(1) = 1 and ways(2) = 2.', '1, 2, 3, 5, 8, 13, 21, <b>34</b>'] },
+    { id: 'f', level: 2, type: 'blanks', prompt: 'Of the first <b>30</b> Fibonacci numbers (1, 1, 2, 3, 5, …), how many are <b>even</b>?',
+      template: '{0}', blanks: [{ answer: 10 }],
+      hint: 'Write odd (O) or even (E) for the first few: O, O, E, O, O, E, … Why does the pattern repeat?',
+      solution: ['odd + odd = even, odd + even = odd, even + odd = odd, so the pattern O, O, E repeats forever.', 'Every 3rd number is even: 30 ÷ 3 = <b>10</b>.'] },
+    { id: 'g', level: 2, type: 'blanks', prompt: 'Now Wei Ming is allowed to climb <b>1, 2 or 3</b> steps at a time. How many ways can he climb <b>6</b> steps?',
+      template: '{0} ways', blanks: [{ answer: 24 }],
+      hint: 'Now the last move can come from 1, 2 or 3 steps below. ways(1) = 1, ways(2) = 2, ways(3) = 4.',
+      solution: ['ways(n) = ways(n − 1) + ways(n − 2) + ways(n − 3).', 'ways(1) = 1, ways(2) = 2, ways(3) = 4 (1+1+1, 1+2, 2+1, 3).', 'ways(4) = 4 + 2 + 1 = 7, ways(5) = 7 + 4 + 2 = 13, ways(6) = 13 + 7 + 4 = <b>24</b>'] },
+    { id: 'h', level: 3, type: 'blanks', prompt: 'The stairs at Blk 128 are broken at <b>step 5</b>: nobody may stand on it. Taking 1 or 2 steps at a time, how many ways can Wei Ming climb <b>10 steps</b>?',
+      template: '{0} ways', blanks: [{ answer: 25 }],
+      hint: 'He must jump from step 4 straight to step 6. Count the ways to reach step 4, then the ways from step 6 to step 10.',
+      solution: ['To avoid step 5, he must step on 4 and then take a 2-step to 6.', 'Ways to reach step 4: 5. Ways from step 6 to step 10 (4 more steps): 5.', 'Total: 5 × 5 = <b>25</b>'] },
+    { id: 'i', level: 3, type: 'blanks', prompt: 'Add up the first <b>10</b> Fibonacci numbers: 1 + 1 + 2 + 3 + 5 + 8 + 13 + 21 + 34 + 55. Then find the 12th Fibonacci number. What do you notice?',
+      template: 'Sum = {0} &nbsp; 12th Fibonacci number = {1}', blanks: [{ answer: 143, label: 'sum' }, { answer: 144, label: '12th Fibonacci number' }],
+      hint: 'The 11th Fibonacci number is 89.',
+      solution: ['1 + 1 + 2 + 3 + 5 + 8 + 13 + 21 + 34 + 55 = <b>143</b>.', 'The 11th is 34 + 55 = 89, and the 12th is 55 + 89 = <b>144</b>.', 'The sum of the first n Fibonacci numbers is always 1 less than the (n + 2)th one!'] },
+  ],
+  adult: '<b>About this story:</b> the Fibonacci sequence is usually introduced with a famous puzzle about rabbits from 13th-century Italy. Here children discover the same numbers on the stairs of an HDB block, through the key idea of thinking about the <b>last move</b> (a first taste of recursion). <b>Syllabus link:</b> number patterns (P4–P5); recursive counting is <b>enrichment</b>.<br><b>Discussion:</b> ask children to find Fibonacci numbers in nature at the Gardens by the Bay domes or the Botanic Gardens: count the spirals on a pine cone or pineapple.',
+};
+
+export default { p5t02: t02, p5t03: t03, p5t04: t04, p5t05: t05, p5t06: t06, p5t07: t07, p5t08: t08, p5S1: S1 };

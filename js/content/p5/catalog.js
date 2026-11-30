@@ -19,7 +19,7 @@ export const UNITS = [
       { id: 'p5t06', n: 6, title: 'Divisibility Detective' },
       { id: 'p5t07', n: 7, title: 'Decimal Shortcuts' },
       { id: 'p5t08', n: 8, title: 'Make-Your-Own Operations' },
-      { id: 'p5S1', n: 'Story', title: 'Maths Story: The Growing Garden Pattern', feature: true },
+      { id: 'p5S1', n: 'Story', title: 'Maths Story: Climbing the Void Deck Stairs', feature: true },
     ] },
   { id: 3, part: 'A', title: 'Seeing Shapes', icon: 'geometry', color: '#7b61ff',
     topics: [
@@ -42,13 +42,13 @@ export const UNITS = [
     ] },
   { id: 6, part: 'B', title: 'Draw a Diagram', icon: 'bar', color: '#0f9d94',
     topics: [
-      { id: 'p5t17', n: 17, title: 'Calculating with Diagrams' },
+      { id: 'p5t17', n: 17, title: 'Drawing Diagrams to Calculate' },
       { id: 'p5S2', n: 'Story', title: 'Maths Story: Sharing the Rambutans', feature: true },
     ] },
   { id: 7, part: 'B', title: 'Make a Supposition', icon: 'suppose', color: '#4aa8ff',
     topics: [
       { id: 'p5t18', n: 18, title: 'Taking the Whole Job as 1' },
-      { id: 'p5t19', n: 19, title: 'Growing and Shrinking Problems' },
+      { id: 'p5t19', n: 19, title: 'Grass That Keeps Growing' },
     ] },
   { id: 8, part: 'B', title: 'Use an Equation', icon: 'suppose', color: '#7b61ff',
     topics: [
@@ -58,8 +58,8 @@ export const UNITS = [
     ] },
   { id: 9, part: 'B', title: 'Addition Principle', icon: 'add', color: '#3dbb6b',
     topics: [
-      { id: 'p5t22', n: 22, title: 'Counting Shapes' },
-      { id: 'p5t23', n: 23, title: 'Counting Shapes in Tricky Figures' },
+      { id: 'p5t22', n: 22, title: 'Counting Shortest Routes' },
+      { id: 'p5t23', n: 23, title: 'Shortest Routes on Tricky Maps' },
     ] },
   { id: 10, part: 'B', title: 'Multiplication Principle', icon: 'mult', color: '#f2a516',
     topics: [{ id: 'p5t24', n: 24, title: 'Colouring Maps' }] },
