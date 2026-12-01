@@ -60,7 +60,7 @@ const t14 = {
   img: { src: 'img/p3/t14-banner.webp', alt: 'A park connector beside a canal, with two schoolchildren waving to each other from opposite sides while joggers and cyclists pass' },
   explore: {
     setup: 'Aisyah and Arjun stand at opposite ends of an <b>800 m</b> park connector. They start walking towards each other at the same time. Aisyah walks <b>45 m</b> each minute and Arjun walks <b>55 m</b> each minute. When do they meet?',
-    img: { src: 'img/p3/t14-explore.webp', alt: 'Aisyah and Arjun meeting on a park path with a high five, while Leo the lion cheers holding a stopwatch' },
+    img: { src: 'img/p3/t14-explore.webp', alt: 'Aisyah and Arjun meeting on a park path with a high five, while Leo the lion cub cheers holding a stopwatch' },
     art: () => path({ ends: ['Aisyah', 'Arjun'], walkers: [{ at: 0.06, dir: 1, text: '45 m each min' }, { at: 0.94, dir: -1, text: '55 m each min', color: BLUE }], spans: [{ from: 0, to: 1, text: '800 m' }], label: 'An 800 m path with Aisyah at the left end walking right at 45 m a minute and Arjun at the right end walking left at 55 m a minute' }),
     steps: [
       { who: 'arjun', mood: 'think', text: 'We walk at different speeds. How can we work out when we meet?' },
@@ -106,7 +106,7 @@ const t14 = {
       template: '{0} m', blanks: [{ answer: 240 }],
       hint: 'You don\'t need to know where they started! Think backwards from the meeting.', solution: ['In the last 2 minutes they close the gap completely.', 'So the gap was (70 + 50) × 2 = <b>240 m</b>'] },
   ],
-  adult: '<b>Syllabus link:</b> speed is a <b>P6</b> topic in the MOE syllabus. Here it appears only as "metres each minute", using P3 multiplication and division. The key idea, the gap shrinking by the sum of both distances, sets up P6 work on speed.<br><b>Common mistakes:</b> subtracting the speeds when the walkers move towards each other; forgetting a head start.<br><b>Tip:</b> walk it out in a corridor with your child, counting steps each second.',
+  adult: '<b>Syllabus link:</b> speed is not in the current (2021) MOE primary syllabus; it is met in Secondary 1. Here it appears only as "metres each minute", using P3 multiplication and division. The key idea, the gap shrinking by the sum of both distances, returns in the P4 boat and train topics and in Secondary 1.<br><b>Common mistakes:</b> subtracting the speeds when the walkers move towards each other; forgetting a head start.<br><b>Tip:</b> walk it out in a corridor with your child, counting steps each second.',
 };
 
 // ---------- t15 · Catching up ----------
@@ -163,7 +163,7 @@ const t15 = {
       template: '{0} times', blanks: [{ answer: 4 }],
       hint: 'She passes him every time she gains another 300 m.', solution: ['Gain: 60 m a minute, so she gains 300 m every 5 minutes.', 'In 20 minutes: 20 ÷ 5 = <b>4 times</b>'] },
   ],
-  adult: '<b>Syllabus link:</b> as with meeting problems, speed is <b>P6</b>; this uses only P3 multiplication and division with "metres each minute".<br><b>Common mistakes:</b> adding the speeds instead of taking away; forgetting to turn a head start in minutes into metres; counting the start as a pass on a track.<br><b>Tip:</b> compare with meeting problems: towards each other, add; same direction, take away.',
+  adult: '<b>Syllabus link:</b> as with meeting problems, speed is not in the current MOE primary syllabus (it is met in Secondary 1); this uses only P3 multiplication and division with "metres each minute". The same idea returns in P5 Catching Up.<br><b>Common mistakes:</b> adding the speeds instead of taking away; forgetting to turn a head start in minutes into metres; counting the start as a pass on a track.<br><b>Tip:</b> compare with meeting problems: towards each other, add; same direction, take away.',
 };
 
 // ---------- t16 · Overlapping lengths ----------
@@ -175,7 +175,7 @@ const t16 = {
   img: { src: 'img/p3/t16-banner.webp', alt: 'Pupils on a classroom floor gluing coloured paper strips end to end into a long banner, while their teacher measures it with a long ruler' },
   explore: {
     setup: 'For the class banner, Arjun glues <b>6</b> paper strips in a line. Each strip is <b>50 cm</b> long, and each join overlaps by <b>5 cm</b>. How long is the banner?',
-    img: { src: 'img/p3/t16-explore.webp', alt: 'Arjun gluing the overlapping ends of a yellow and a blue paper strip on the floor, while Leo the lion inspects the overlap with a magnifying glass' },
+    img: { src: 'img/p3/t16-explore.webp', alt: 'Arjun gluing the overlapping ends of a yellow and a blue paper strip on the floor, while Leo the lion cub inspects the overlap with a magnifying glass' },
     art: () => strips([50, 50, 50, 50, 50, 50], 5, { unit: 1.4, text: '6 strips of 50 cm, overlapping 5 cm at each join', label: 'Six 50 cm strips in a line, each overlapping the next by 5 cm' }),
     steps: [
       { who: 'arjun', mood: 'think', text: '6 × 50 = 300 cm. Is the banner 300 cm long?' },
@@ -236,7 +236,7 @@ const L3 = {
   img: { src: 'img/p3/l3-banner.webp', alt: 'Children sitting in a ring on a play mat at a birthday party in an HDB flat, with balloons and a cake, as some children get up and leave the ring laughing' },
   explore: {
     setup: 'At Chloe\'s birthday party, <b>10</b> children sit in a ring with name cards <b>1 to 10</b>. Starting from child 1, they count "1, 2, 1, 2, …" round and round. Everyone who says "2" leaves. Which card wins?',
-    img: { src: 'img/p3/l3-explore.webp', alt: 'Chloe drawing rings of dots on paper at a party table and crossing some out, while Leo the lion looks on excitedly' },
+    img: { src: 'img/p3/l3-explore.webp', alt: 'Chloe drawing rings of dots on paper at a party table and crossing some out, while Leo the lion cub looks on excitedly' },
     art: () => ring(10, { out: [2, 4, 6, 8, 10, 3, 7, 1, 9], win: 5, label: '10 children in a ring numbered 1 to 10. Children 1, 2, 3, 4, 6, 7, 8, 9 and 10 are crossed out and child 5 is the winner' }),
     steps: [
       { who: 'chloe', mood: 'think', text: 'Round 1: 2, 4, 6, 8, 10 leave. Then 1 says "1", 3 says "2" and leaves…' },

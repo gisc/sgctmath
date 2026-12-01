@@ -39,7 +39,7 @@ const t05 = {
   img: { src: 'img/p3/t05-banner.webp', alt: 'A class charity sale in a covered school hall, with pupils running stalls of cookies, potted plants, crayons, drinks and books under coloured bunting' },
   explore: {
     setup: 'At the class charity sale, Arjun adds up the money from five stalls: <b>$37 + $26 + $63 + $74 + $45</b>. His calculator is flat. Can he do it in his head?',
-    img: { src: 'img/p3/t05-explore.webp', alt: 'Arjun at a charity-sale table working out a sum in his head beside a cash box of notes and coins and a calculator, while Leo the lion cheers' },
+    img: { src: 'img/p3/t05-explore.webp', alt: 'Arjun at a charity-sale table working out a sum in his head beside a cash box of notes and coins and a calculator, while Leo the lion cub cheers' },
     art: () => pairArcs([37, 26, 63, 74, 45], [[0, 2], [1, 3]], { ops: ['+', '+', '+', '+'], label: '37 + 26 + 63 + 74 + 45 with arcs joining 37 with 63 and 26 with 74' }),
     steps: [
       { who: 'arjun', mood: 'think', text: '37 + 26 = 63, then 63 + 63 = 126… This is slow.' },
@@ -171,7 +171,7 @@ const t07 = {
   img: { src: 'img/p3/t07-banner.webp', alt: 'Children skipping rope at an HDB void deck, with a boy in a red T-shirt jumping while friends turn the rope and cheer' },
   explore: {
     setup: 'Hafiz skips rope every day for a week. His counts are <b>152, 148, 151, 149, 153, 147</b> and <b>150</b>. How many skips is that altogether?',
-    img: { src: 'img/p3/t07-explore.webp', alt: 'Hafiz on a park bench with a skipping rope over his shoulder, writing in a notebook with a bar chart as Leo the lion watches' },
+    img: { src: 'img/p3/t07-explore.webp', alt: 'Hafiz on a park bench with a skipping rope over his shoulder, writing in a notebook with a bar chart as Leo the lion cub watches' },
     steps: [
       { who: 'arjun', mood: 'think', text: 'Seven three-digit numbers. That\'s a lot of carrying!' },
       { who: 'leo', mood: 'teach', text: 'They are all <b>close to 150</b>. Use 150 as the base. 7 days × 150 = 1050.' },
@@ -224,7 +224,7 @@ const t07 = {
       hint: 'Use 500 as the base. There are 4 plus-numbers and 1 minus-number, so the bases give 4 × 500 − 500.',
       solution: ['Bases: 500 − 500 + 500 + 500 + 500 = 1500', 'Differences: +7 − (−5) + 6 − 11 + 5 = 7 + 5 + 6 − 11 + 5 = 12', 'Total: <b>1512</b>'] },
   ],
-  adult: '<b>Syllabus link:</b> addition within 10 000 is <b>P3</b>; average is <b>P5</b>, so question f is a gentle preview. Choosing a base number is a powerful estimation and mental-maths habit.<br><b>Common mistakes:</b> forgetting to count how many numbers there are; adding a "below" difference instead of taking it away; in question i, forgetting that −495 is 5 below 500, so it <i>adds</i> 5.<br><b>Tip:</b> write the ups and downs under each number before adding them.',
+  adult: '<b>Syllabus link:</b> addition within 10 000 is <b>P3</b>; average is <b>P6</b> in the 2021 syllabus, so question f is a gentle preview. Choosing a base number is a powerful estimation and mental-maths habit.<br><b>Common mistakes:</b> forgetting to count how many numbers there are; adding a "below" difference instead of taking it away; in question i, forgetting that −495 is 5 below 500, so it <i>adds</i> 5.<br><b>Tip:</b> write the ups and downs under each number before adding them.',
 };
 
 // ---------- S2 · The Sudoku corner ----------
@@ -236,7 +236,7 @@ const S2 = {
   img: { src: 'img/p3/s2-banner.webp', alt: 'Pupils in a school library filling in grid puzzles with pencils, with a large blank grid poster on the wall' },
   explore: {
     setup: 'In the library, Wei Ming finds a 4 × 4 Sudoku in the class newsletter: every row, every column and each 2 × 2 box must have the numbers <b>1, 2, 3</b> and <b>4</b> exactly once. Where should he start?',
-    img: { src: 'img/p3/s2-explore.webp', alt: 'Wei Ming in the library holding a pencil over a blank grid puzzle while Leo the lion leans over to look' },
+    img: { src: 'img/p3/s2-explore.webp', alt: 'Wei Ming in the library holding a pencil over a blank grid puzzle while Leo the lion cub leans over to look' },
     art: () => sudoku(['1..3', '.2..', '43..', '...4'], { mark: [{ r: 0, c: 1, label: 'A' }, { r: 1, c: 3, label: 'B' }], label: 'A 4 by 4 Sudoku. Row 1: 1, A, blank, 3. Row 2: blank, 2, blank, B. Row 3: 4, 3, blank, blank. Row 4: blank, blank, blank, 4' }),
     steps: [
       { who: 'weiming', mood: 'think', text: 'There are so many gaps. Where do I start?' },

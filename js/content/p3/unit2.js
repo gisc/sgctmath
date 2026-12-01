@@ -184,7 +184,7 @@ const S1 = {
   img: { src: 'img/p3/s1-banner.webp', alt: 'A teacher helping pupils stretch rubber bands over the pegs of wooden geoboards to make triangles and rectangles' },
   explore: {
     setup: 'In the maths room, Chloe stretches a rubber band into a slanted shape on a geoboard. The pegs are 1 cm apart. "How do I find its area? It\'s not a rectangle!"',
-    img: { src: 'img/p3/s1-explore.webp', alt: 'Chloe stretching a blue rubber band around the pegs of a geoboard to make a shape while Leo the lion points at it' },
+    img: { src: 'img/p3/s1-explore.webp', alt: 'Chloe stretching a blue rubber band around the pegs of a geoboard to make a shape while Leo the lion cub points at it' },
     art: () => geoboard([[1, 0], [4, 1], [3, 4], [0, 3]], { label: 'A tilted square on a 6 by 6 geoboard with corners at (1,0), (4,1), (3,4) and (0,3); 4 red dots on its edge and 9 green dots inside' }),
     steps: [
       { who: 'chloe', mood: 'think', text: 'I can\'t count whole squares, the edges cut through them.' },

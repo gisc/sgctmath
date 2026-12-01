@@ -262,7 +262,7 @@ const s1E3 = {
           { why: 'Coefficients.', text: '<i>D</i> = ' + box2(3, 4, 5, '−2') + ' = −6 − 20 = −26.' },
           { why: 'Right-hand numbers in the ' + X + ' column.', text: '<i>D</i><sub>' + X + '</sub> = ' + box2(10, 4, 8, '−2') + ' = −20 − 32 = −52, so ' + X + ' = −52 ÷ −26 = 2.' },
           { why: 'Right-hand numbers in the ' + Y + ' column.', text: '<i>D</i><sub>' + Y + '</sub> = ' + box2(3, 10, 5, 8) + ' = 24 − 50 = −26, so ' + Y + ' = 1.' },
-          { why: 'Compare with elimination (topic 14): same answer, <b>(2, 1)</b>.', text: 'Why does it work? Eliminating ' + Y + ' from the general pair gives (<i>ad</i> − <i>bc</i>)' + X + ' = <i>ed</i> − <i>bf</i>, which is exactly <i>D</i>' + X + ' = <i>D</i><sub>' + X + '</sub>.' },
+          { why: 'Compare with elimination (Topic 14): same answer, <b>(2, 1)</b>.', text: 'Why does it work? Eliminating ' + Y + ' from the general pair gives (<i>ad</i> − <i>bc</i>)' + X + ' = <i>ed</i> − <i>bf</i>, which is exactly <i>D</i>' + X + ' = <i>D</i><sub>' + X + '</sub>.' },
         ],
         tip: 'Always work out <i>D</i> first. If <i>D</i> = 0 you cannot divide.',
       },
@@ -282,7 +282,7 @@ const s1E3 = {
           { why: 'The left side of the second equation is double the first, but 7 is not double 3.', text: 'So there is <b>no solution</b>.' },
           { why: 'If the second were 2' + X + ' + 4' + Y + ' = 6, it would be the same equation.', text: 'Then there are <b>infinitely many</b> solutions.' },
         ],
-        tip: '<i>D</i> ≠ 0 means exactly one solution. <i>D</i> = 0 means none or infinitely many (topic 15).',
+        tip: '<i>D</i> ≠ 0 means exactly one solution. <i>D</i> = 0 means none or infinitely many (Topic 15).',
       },
       practice: [
         { id: '2a', level: 2, type: 'blanks', prompt: 'For which <i>k</i> is <i>D</i> = 0 for <i>k</i>' + X + ' + 3' + Y + ' = 1, 2' + X + ' + 6' + Y + ' = 5?', template: '<i>k</i> = {0}', blanks: [{ answer: 1 }],
@@ -297,10 +297,10 @@ const s1E3 = {
       hint: '<i>D</i> = −10 − 6 = −16.', solution: ['<i>D</i><sub>' + X + '</sub> = −22 − 26 = −48, ' + X + ' = 3.', '<i>D</i><sub>' + Y + '</sub> = 65 − 33 = 32, ' + Y + ' = −2.'] },
     { id: 'c', level: 2, type: 'mcq', prompt: 'Which pair has exactly one solution?', options: ['2' + X + ' + ' + Y + ' = 1, 4' + X + ' + 2' + Y + ' = 3', X + ' − ' + Y + ' = 2, 3' + X + ' − 3' + Y + ' = 6', '3' + X + ' + ' + Y + ' = 4, ' + X + ' + 3' + Y + ' = 4', X + ' + 2' + Y + ' = 0, 2' + X + ' + 4' + Y + ' = 1'], answer: 2,
       hint: 'Find <i>D</i> for each.', solution: ['Only the third has <i>D</i> = 9 − 1 = 8 ≠ 0. The others have <i>D</i> = 0.'] },
-    { id: 'd', level: 2, exam: true, type: 'blanks', prompt: 'For the pair 3' + X + ' − ' + Y + ' = 2, 6' + X + ' + <i>m</i>' + Y + ' = 5 to have no solution, what is <i>m</i>?', template: '<i>m</i> = {0}', blanks: [{ answer: -2, signed: true }],
-      hint: '<i>D</i> = 3<i>m</i> + 6 = 0.', solution: ['<i>m</i> = −2; then 6' + X + ' − 2' + Y + ' is 4 by the first equation, not 5 ✓'] },
+    { id: 'd', level: 2, exam: true, type: 'blanks', prompt: 'For the pair 2' + X + ' + 4' + Y + ' = 3, ' + X + ' + <i>m</i>' + Y + ' = 7 to have no solution, what is <i>m</i>?', template: '<i>m</i> = {0}', blanks: [{ answer: 2, signed: true }],
+      hint: '<i>D</i> = 2<i>m</i> − 4 = 0.', solution: ['<i>m</i> = 2; then the second equation doubled reads 2' + X + ' + 4' + Y + ' = 14, not 3 ✓'] },
   ],
-  adult: '<b>Beyond Sec 1.</b> Determinants and matrices belong to pre-university Further Mathematics. Here they appear only as an investigation, using the "box of four numbers" from topic 5.',
+  adult: '<b>Beyond Sec 1.</b> Determinants and matrices belong to pre-university Further Mathematics. Here they appear only as an investigation, using the "box of four numbers" from Topic 5.',
 };
 
 const s1E4 = {
@@ -341,8 +341,8 @@ const s1E4 = {
         tip: 'Once you find one solution, the next comes by adding 3 to ' + Y + ' and taking 5 from ' + X + ': the steps follow the coefficients.',
       },
       practice: [
-        { id: '2a', level: 1, type: 'blanks', prompt: 'How many pairs of positive integers solve ' + X + ' + 2' + Y + ' = 7?', template: '{0}', blanks: [{ answer: 3 }],
-          hint: Y + ' = 1, 2, 3.', solution: ['(5, 1), (3, 2), (1, 3): <b>3</b>.'] },
+        { id: '2a', level: 1, type: 'blanks', prompt: 'How many pairs of positive integers solve ' + X + ' + 3' + Y + ' = 10?', template: '{0}', blanks: [{ answer: 3 }],
+          hint: Y + ' = 1, 2, 3.', solution: ['(7, 1), (4, 2), (1, 3): <b>3</b>.'] },
       ],
     },
   ],
@@ -356,7 +356,7 @@ const s1E4 = {
     { id: 'd', level: 3, exam: true, type: 'blanks', prompt: 'Wei Ming buys 20 items for exactly $20: pens at $2, rulers at $1 and erasers at 50¢, at least one of each. In how many ways can he do it?', template: '{0}', blanks: [{ answer: 6 }],
       hint: 'Eliminate the erasers: 3' + X + ' + ' + Y + ' = 20.', solution: ['2' + X + ' + ' + Y + ' + ' + F('<i>z</i>', 2) + ' = 20 and ' + X + ' + ' + Y + ' + <i>z</i> = 20.', 'Double the first and subtract: 3' + X + ' + ' + Y + ' = 20, and then <i>z</i> = 2' + X + '.', X + ' = 1 to 6 all work (' + Y + ' = 17 down to 2): <b>6</b> ways.'] },
   ],
-  adult: '<b>Beyond Sec 1.</b> From the <i>Zhang Qiujian Suanjing</i> (5th century). Whole-number equations like these are called Diophantine equations; they appear in olympiad training.',
+  adult: '<b>Beyond Sec 1.</b> From the <i>Zhang Qiujian Suanjing</i> (5th century). Whole-number equations like these are called Diophantine equations; they appear in olympiad training. <b>Earlier levels:</b> the P2 page The Hundred Birds Rhyme and the P4 chickens-and-rabbits topic are gentler cousins of this puzzle.',
 };
 
 export default { s1M2, s1M3, s1M4, s1E3, s1E4 };

@@ -131,7 +131,7 @@ const t15 = {
       hint: 'In 12 hours, how many times does the minute hand lap the hour hand? In each lap, how many times are they at 90°?',
       solution: ['In 12 hours the minute hand turns 12 rounds and the hour hand 1 round, so the minute hand laps it 12 − 1 = 11 times.', 'In each lap the angle between them passes 90° twice (once on the way out, once on the way back).', '11 × 2 = <b>22</b> times. (Not 24: you might expect 2 in every hour, but at exactly 3:00 and 9:00 one right angle is shared by two hours.)'] },
   ],
-  adult: '<b>Syllabus link:</b> clock-angle problems are <b>enrichment</b>. They combine P4–P5 angles with P6 speed: the hands are two "runners" on a circular track, and the catch-up rule time = distance gap ÷ speed difference applies exactly as in P6 speed questions.<br><b>Common mistakes:</b> forgetting that the hour hand moves between the numbers (3:30 is not 90°); dividing by 6 instead of 5.5; writing 16.36 minutes instead of the exact 16 4/11.<br><b>Tip:</b> 5.5 = 11/2, so "÷ 5.5" is "× 2/11". Answers with elevenths are a good sign!',
+  adult: '<b>Syllabus link:</b> clock-angle problems are <b>enrichment</b>. They combine P4–P5 angles with the idea of speed (not in the current MOE primary syllabus; it is met in Secondary 1): the hands are two "runners" on a circular track, and the catch-up rule time = distance gap ÷ speed difference applies exactly as in the Catching Up topics of P3 and P5.<br><b>Common mistakes:</b> forgetting that the hour hand moves between the numbers (3:30 is not 90°); dividing by 6 instead of 5.5; writing 16.36 minutes instead of the exact 16 4/11.<br><b>Tip:</b> 5.5 = 11/2, so "÷ 5.5" is "× 2/11". Answers with elevenths are a good sign!',
 };
 
 // ---------- t16 · Work done separately, think together ----------
@@ -364,10 +364,10 @@ const S3 = {
     { title: 'Squares add up neatly', text: '1² + 1² + 2² + 3² + 5² + 8² = 8 × 13. The squares fit together exactly into a rectangle.' },
   ],
   practice: [
-    { id: 'a', level: 1, type: 'blanks', prompt: 'Write the next two Fibonacci numbers.<br>1, 1, 2, 3, 5, 8, 13, ___, ___',
-      template: '{0}, {1}', blanks: [{ answer: 21, label: 'next number' }, { answer: 34, label: 'number after that' }],
+    { id: 'a', level: 1, type: 'blanks', prompt: 'Write the next two Fibonacci numbers.<br>1, 1, 2, 3, 5, 8, 13, 21, 34, ___, ___',
+      template: '{0}, {1}', blanks: [{ answer: 55, label: 'next number' }, { answer: 89, label: 'number after that' }],
       hint: 'Add the last two numbers each time.',
-      solution: ['8 + 13 = <b>21</b>', '13 + 21 = <b>34</b>'] },
+      solution: ['21 + 34 = <b>55</b>', '34 + 55 = <b>89</b>'] },
     { id: 'b', level: 1, type: 'blanks', prompt: 'Work out 21 ÷ 13, correct to <b>2 decimal places</b>.',
       template: '{0}', blanks: [{ answer: 1.62 }],
       hint: '21 ÷ 13 = 1.615…',

@@ -42,7 +42,7 @@ const t19 = {
   img: { src: 'img/p6/t19-banner.webp', alt: 'Pupils in a classroom look at a whiteboard covered in long sums, with some groups of digits circled in colour; one boy holds a calculator.' },
   explore: {
     setup: 'Wei Ming\'s calculator shows "Error" when he tries to compare<br><b>A</b> = 123 456 789 × 987 654 322 and <b>B</b> = 123 456 790 × 987 654 321.<br>Which is bigger, and by how much?',
-    img: { src: 'img/p6/t19-explore.webp', alt: 'Wei Ming frowns at a calculator showing a red warning sign while Leo the lion leans over his shoulder, smiling, beside an open exercise book.' },
+    img: { src: 'img/p6/t19-explore.webp', alt: 'Wei Ming frowns at a calculator showing a red warning sign while Leo the lion cub leans over his shoulder, smiling, beside an open exercise book.' },
     steps: [
       { who: 'weiming', mood: 'think', text: 'The numbers are too long for my calculator. And they look almost the same!' },
       { who: 'leo', mood: 'teach', text: 'That\'s the clue. Let <b>a</b> = 123 456 789 and <b>b</b> = 987 654 321. Then 123 456 790 is a + 1, and 987 654 322 is b + 1.' },

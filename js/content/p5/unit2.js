@@ -71,7 +71,7 @@ const t02 = {
       options: ['48 is a multiple of 6 and of 8', '8 is a multiple of 48', '6 and 8 are factors of 48', '48 is a factor of 6'], answer: [0, 2],
       hint: 'In a multiplication, the two numbers being multiplied are factors of the answer, and the answer is a multiple of each of them.',
       solution: ['48 ÷ 6 = 8 and 48 ÷ 8 = 6 with no remainder, so 48 is a multiple of 6 and of 8 ✓, and 6 and 8 are factors of 48 ✓.', '8 is a <b>factor</b> of 48, not a multiple of it ✗. 48 is a <b>multiple</b> of 6, not a factor of it ✗.'] },
-    { id: 'b', level: 1, type: 'blanks', prompt: 'Auntie Mei has <b>40 pineapple tarts</b> to arrange in a rectangle on a tray. Complete the factor pairs of 40.',
+    { id: 'b', level: 1, type: 'blanks', prompt: 'Aunty Mei has <b>40 pineapple tarts</b> to arrange in a rectangle on a tray. Complete the factor pairs of 40.',
       template: '40 = 1 × 40 = 2 × {0} = {1} × 10 = 5 × {2}<br>So 40 has {3} factors.',
       blanks: [{ answer: 20, size: 'sm' }, { answer: 4, size: 'sm' }, { answer: 8, size: 'sm' }, { answer: 8, size: 'sm', label: 'number of factors' }],
       hint: 'Divide 40 by 2, then find what times 10 makes 40, then divide 40 by 5. Count every number in the pairs.',

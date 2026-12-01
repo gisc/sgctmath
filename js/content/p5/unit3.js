@@ -260,7 +260,7 @@ const t11 = {
       hint: 'Removing a face-centre cube loses 1 square but opens a hole. Once the centre cube is also gone, the holes join up into a tunnel.',
       solution: ['Start: 6 × 9 = 54 squares.', 'Each face loses its centre square: 54 − 6 = 48.', 'Inside, the 12 cubes along the middle of the edges each show new faces into the tunnel: each edge-middle cube now shows 2 extra faces, so 12 × 2 = 24.', 'Total = 48 + 24 = <b>72 cm²</b>.'] },
   ],
-  adult: '<b>Syllabus link:</b> volume of cubes and cuboids is P5 and nets are P4–P6; <b>surface area</b> as a calculation is not formally in the primary syllabus, so this topic is <b>enrichment</b>. Every stack is drawn from the same data the answers are checked against.<br><b>Common mistakes:</b> forgetting the bottom; using the three-views shortcut on shapes with dents; forgetting that a hole adds inside walls.<br><b>Tip:</b> build the stacks with real cubes (Lego or multilink) and stick paper squares on the faces to count them.',
+  adult: '<b>Syllabus link:</b> volume of cubes and cuboids is P5 and nets are P4; <b>surface area</b> as a calculation is not formally in the primary syllabus, so this topic is <b>enrichment</b>. Every stack is drawn from the same data the answers are checked against.<br><b>Common mistakes:</b> forgetting the bottom; using the three-views shortcut on shapes with dents; forgetting that a hole adds inside walls.<br><b>Tip:</b> build the stacks with real cubes (Lego or multilink) and stick paper squares on the faces to count them.',
 };
 
 /* ===================== Maths in Life 1: Packing with the Least Material ===================== */

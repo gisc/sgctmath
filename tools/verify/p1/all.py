@@ -207,8 +207,8 @@ chk('t23 g', [d for d in range(20) if d - 4 == 4], [8])
 chk('t23 h', [m for m in range(20) if 12 - m == 8 and 4 + m == 8], [4])
 def sumdiff(s, d): return [(b, a) for a in range(0, s + 1) for b in range(0, s + 1) if a + b == s and b - a == d]
 chk('t24 explore (Chloe, Arjun)', sumdiff(10, 2), [(6, 4)])
-chk('t24 a-g', [sumdiff(8, 2), sumdiff(12, 4), sumdiff(15, 3), sumdiff(20, 6), sumdiff(14, 2), sumdiff(17, 5), sumdiff(30, 10)],
-    [[(5, 3)], [(8, 4)], [(9, 6)], [(13, 7)], [(8, 6)], [(11, 6)], [(20, 10)]])
+chk('t24 a-g', [sumdiff(8, 2), sumdiff(12, 4), sumdiff(15, 3), sumdiff(20, 6), sumdiff(12, 2), sumdiff(17, 5), sumdiff(30, 10)],
+    [[(5, 3)], [(8, 4)], [(9, 6)], [(13, 7)], [(7, 5)], [(11, 6)], [(20, 10)]])
 chk('t24 h', [(a, c) for a in range(25) for c in range(25) if a + c == 24 and a - 2 == c + 2], [(14, 10)])
 # ---- Unit 9
 def forwards(x, steps):

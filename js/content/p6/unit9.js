@@ -19,7 +19,7 @@ const cz = {
   title: 'Mixed Challenge Problems',
   intro: 'You have a full P6 toolbox now: clever calculation, numbers below zero, circles and solids, counting arrangements, work and clock problems, letters for unknowns, equations and extremes. These problems don\'t tell you which tool to use. Choose wisely!',
   skills: ['Choosing a strategy', 'Build up from small cases', 'Checking'],
-  img: { src: 'img/p6/cz-banner.webp', alt: 'Five pupils and Leo the lion climb a giant staircase of coloured puzzle blocks towards a shining golden star.' },
+  img: { src: 'img/p6/cz-banner.webp', alt: 'Five pupils and Leo the lion cub climb a giant staircase of coloured puzzle blocks towards a shining golden star.' },
   explore: {
     img: { src: 'img/p6/cz-explore.webp', alt: 'Two workers lay a long, narrow path of small white tiles and longer red and blue tiles at a void deck while two pupils point at the pattern.' },
     title: 'Build Up from Small Cases',

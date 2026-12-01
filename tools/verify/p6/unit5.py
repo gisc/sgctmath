@@ -93,7 +93,7 @@ job = 20 * 5; chk('t18 i', 4 + Fr(job - 4 * 5, 2 + 6), 14)
 # S3
 f = [1, 1]
 while len(f) < 12: f.append(f[-1] + f[-2])
-chk('S3 a', (f[7], f[8]), (21, 34))
+chk('S3 a', (f[9], f[10]), (55, 89))
 chk('S3 b', round(21 / 13 + 1e-12, 2), 1.62)
 chk('S3 c', (sum(x * x for x in f[:6]) == 13 * 8), True)
 chk('S3 d', sum(x * x for x in f[:7]), 273)

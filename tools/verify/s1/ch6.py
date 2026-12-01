@@ -58,7 +58,7 @@ for n in range(2, 60): assert sum(Fr(1, k * k) for k in range(1, n + 1)) < 2
 for n in range(1, 60): assert sum(Fr(1, k) for k in range(n + 1, 2 * n + 1)) >= Fr(1, 2)
 seen.update({'s1CZ/a', 's1CZ/b', 's1CZ/f', 's1CZ/k'})
 pr = Fr(1)
-for k in range(2, 11): pr *= 1 - Fr(1, k * k)
+for k in range(2, 51): pr *= 1 - Fr(1, k * k)
 chk('s1CZ/c', [pr])
 s = sp.solve([2 * x + 3 * y - 2, 4 * x - 3 * y - 1], [x, y]); u, v = s[x], s[y]
 s2 = sp.solve([x + y - 1 / u, x - y - 1 / v], [x, y]); chk('s1CZ/d', [(s2[x], s2[y])])

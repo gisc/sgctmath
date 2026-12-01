@@ -265,7 +265,7 @@ const t20 = {
       solution: ['At the end each has 75 ÷ 3 = 25.', 'Undo ③ (Wen Hui → Daniel 4): Daniel 25 − 4 = 21, Wen Hui 25 + 4 = 29.', 'Undo ② (Farah → Wen Hui 9): Farah 25 + 9 = 34, Wen Hui 29 − 9 = 20.', 'Undo ① (Daniel → Farah 6): Daniel 21 + 6 = 27, Farah 34 − 6 = 28.',
         revTable(['Daniel', 'Farah', 'Wen Hui'], [{ label: 'Start', cells: [27, 28, 20].map(v => cv(v)) }, { step: '① Daniel gives Farah 6' }, { label: 'After ①', cells: [21, 34, 20].map(v => cv(v)) }, { step: '② Farah gives Wen Hui 9' }, { label: 'After ②', cells: [21, 25, 29].map(v => cv(v)) }, { step: '③ Wen Hui gives Daniel 4' }, { label: 'End', cells: [25, 25, 25].map(v => cv(v)) }], { hi: 0 }),
         'Check: 27 + 28 + 20 = 75 ✓', 'At first: Daniel <b>27</b>, Farah <b>28</b>, Wen Hui <b>20</b>.'] },
-    { id: 'f', level: 2, type: 'blanks', prompt: 'Auntie Lily\'s drinks stall has two dispensers of barley water, A and B, with <b>30 L</b> altogether. She pours <b>half</b> of the barley water in A into B. Then she pours <b>4 L</b> from B back into A. Now both dispensers hold the same amount. How much barley water was in each dispenser at first?',
+    { id: 'f', level: 2, type: 'blanks', prompt: 'Aunty Lily\'s drinks stall has two dispensers of barley water, A and B, with <b>30 L</b> altogether. She pours <b>half</b> of the barley water in A into B. Then she pours <b>4 L</b> from B back into A. Now both dispensers hold the same amount. How much barley water was in each dispenser at first?',
       art: svg('0 0 340 214', panel(340, 214,
         dispenser(84, 132, 'A', .5) + dispenser(256, 132, 'B', .5) +
         curveArrow({ x: 100, y: 66 }, { x: 240, y: 66 }, 30, { label: '① half of A', r: 2, col: '#7b61ff', lout: 13 }) +

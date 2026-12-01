@@ -33,7 +33,7 @@ const t08 = {
   img: { src: 'img/p3/t08-banner.webp', alt: 'Residents and two schoolchildren putting up a low green fence round a stepped vegetable garden at the foot of HDB flats, with a measuring tape along one edge' },
   explore: {
     setup: 'The residents\' committee is fencing a stair-shaped garden plot under Wei Ming\'s block. The plot is <b>9 m</b> long along the bottom and <b>6 m</b> tall on the left, with three equal steps. How much fencing goes all the way round?',
-    img: { src: 'img/p3/t08-explore.webp', alt: 'Wei Ming kneeling beside a stepped garden bed holding the end of a measuring tape, while Leo the lion holds the tape case' },
+    img: { src: 'img/p3/t08-explore.webp', alt: 'Wei Ming kneeling beside a stepped garden bed holding the end of a measuring tape, while Leo the lion cub holds the tape case' },
     art: () => shape(STAIRS, { lab: [[0, '9 m'], [7, '6 m']], dash: [[[9, 2], [9, 6]], [[0, 6], [9, 6]]], label: 'A garden plot shaped like three steps, 9 m along the bottom and 6 m up the left side, with dashed lines showing the steps slid out to make a 9 m by 6 m rectangle' }),
     steps: [
       { who: 'weiming', mood: 'think', text: 'There are 8 sides and I only know 2 of them. Do I need to measure every step?' },
@@ -110,7 +110,7 @@ const t09 = {
   img: { src: 'img/p3/t09-banner.webp', alt: 'Aisyah and her father laying wood-pattern vinyl planks in their HDB living room, with the furniture pushed aside and a small storeroom door in the corner' },
   explore: {
     setup: 'Aisyah\'s family is laying new vinyl in their living room. The room is <b>10 m by 6 m</b>, but a <b>3 m by 2 m</b> storeroom takes up one corner. How much floor needs vinyl?',
-    img: { src: 'img/p3/t09-explore.webp', alt: 'Aisyah sitting on the floor of an empty living room drawing a floor plan on squared paper, with Leo the lion pointing at one corner' },
+    img: { src: 'img/p3/t09-explore.webp', alt: 'Aisyah sitting on the floor of an empty living room drawing a floor plan on squared paper, with Leo the lion cub pointing at one corner' },
     art: () => rects([[0, 0, 10, 6, PEACH], [7, 4, 3, 2, '#e4e8f0', 'store']], { lab: [[[0, 0], [10, 0], '10 m'], [[0, 6], [0, 0], '6 m'], [[7, 6], [10, 6], '3 m', 1], [[7, 6], [7, 4], '2 m', -1]], label: 'A 10 m by 6 m living room with a 3 m by 2 m storeroom in its top right corner' }),
     steps: [
       { who: 'aisyah', mood: 'think', text: 'It\'s not a rectangle any more. How do I find its area?' },

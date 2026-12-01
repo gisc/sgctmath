@@ -68,7 +68,9 @@ function topicLink(t) {
 }
 
 // The all-levels index: pick any level and any topic to start from.
-const topicLabel = t => (t.feature ? (FEAT_LABEL[t.n] || t.n) + ': ' : 'Topic ' + t.n + ': ') + t.title.replace(/^(Method|Investigation): /, '');
+// A feature page shows its kind in the kicker, so the heading drops a repeated "Maths Story:" / "Method:" prefix.
+const bareTitle = s => String(s).replace(/^(Maths Story|Maths in Life|Method|Investigation): /, '');
+const topicLabel = t => (t.feature ? (FEAT_LABEL[t.n] || t.n) + ': ' : 'Topic ' + t.n + ': ') + bareTitle(t.title);
 function renderIndex() {
   document.title = 'SG Maths Thinkers · Primary 1 to Secondary 1';
   const ready = Object.values(LEVELS).map(L => ({ L, topics: allTopics.filter(t => t.level === L.key && TOPICS[t.id]) }));
@@ -201,7 +203,7 @@ function renderTopic(id) {
   <section class="topic-hero" style="background:linear-gradient(135deg, ${u.color}, ${shade(u.color)})">
     <div>
       <div class="kicker">${label}</div>
-      <h1>${t.title || meta.title}</h1>
+      <h1>${bareTitle(t.title || meta.title)}</h1>
       <p>${fmt(t.intro)}</p>
       <div class="chips">${(t.skills || []).map(s => `<span class="chip">${s}</span>`).join('')}</div>
     </div>
@@ -275,7 +277,7 @@ function renderTypesPage(t, meta, label, prev, next) {
   <section class="topic-hero sec" style="background:linear-gradient(135deg, ${u.color}, ${shade(u.color)})">
     <div>
       <div class="kicker">${label} ${beyond}</div>
-      <h1>${t.title || meta.title}</h1>
+      <h1>${bareTitle(t.title || meta.title)}</h1>
       <p>${fmt(t.intro)}</p>
       <div class="chips">${(t.skills || []).map(x => `<span class="chip">${x}</span>`).join('')}</div>
     </div>

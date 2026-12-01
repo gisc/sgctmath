@@ -108,7 +108,7 @@ const s1t01 = {
       hint: 'If P is between A and B, then PA + PB = AB = 10, which is too small. So P is outside. Try each side.',
       solution: ['Between A and B, PA + PB = 10, never 14.', 'P left of A: (−6 − <i>p</i>) + (4 − <i>p</i>) = 14, so −2 − 2<i>p</i> = 14 and <i>p</i> = −8.', 'P right of B: (<i>p</i> + 6) + (<i>p</i> − 4) = 14, so 2<i>p</i> + 2 = 14 and <i>p</i> = 6.', 'Answer: <b>−8 or 6</b>'] },
   ],
-  adult: '<b>Syllabus link.</b> MOE G3 Secondary 1, Numbers and their Operations: negative numbers, integers and rational numbers on the number line. Folding and cutting a number line is not in the syllabus; it is a good way to practise the idea that a midpoint is the average of its two ends, and to get used to answers with more than one value ("check every case").',
+  adult: '<b>Syllabus link.</b> MOE G3 Secondary 1, Numbers and their Operations: negative numbers, integers and rational numbers on the number line. Folding and cutting a number line is not in the syllabus; it is a good way to practise the idea that a midpoint is the average of its two ends, and to get used to answers with more than one value ("check every case"). <b>Earlier levels:</b> negative numbers on a number line first appear in P6 Topic 1, Numbers Below Zero.',
 };
 
 

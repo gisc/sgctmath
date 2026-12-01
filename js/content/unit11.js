@@ -216,7 +216,7 @@ const classroom = () => svg('0 0 340 300', panel(340, 300, `
 /* ===================== Topic 25 ===================== */
 const t25 = {
   id: 't25',
-  title: 'Overlapping Groups: Venn Diagrams',
+  title: 'Two and Three Overlapping Groups',
   intro: 'When some people belong to two or three groups at once, simply adding up the groups counts them more than once! Learn to sort everyone into a Venn diagram, fill it from the middle outwards, and count each person exactly once.',
   skills: ['Venn diagrams', 'Counting without double-counting', 'Working from the middle'],
   art: () => svg('0 0 360 220', panel(360, 220, `

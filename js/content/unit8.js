@@ -247,7 +247,7 @@ const t22 = {
         tbl(['', 'Jar A', 'Jar B', 'Jar C'], [['Start', '50', '50', '50'], ['A→B&nbsp;12', '38', '62', '50'], ['B→C&nbsp;7', '38', '55', '57'], ['C→A&nbsp;10', H('48'), H('55'), H('47')]], '', true),
         'Jar B has the most (55) and Jar C has the fewest (47).', 'Difference: 55 − 47 = <b>8 pieces</b>. Supposing a different starting number changes every jar by the same amount, so the answer stays the same.'] },
     { id: 'f', level: 2, type: 'blanks', prompt: 'Farah, her brother and her sister save up for a family trip. Her brother saves <b>half</b> as much as Farah. Her sister saves <b>3 times</b> as much as Farah. On average, the three of them save <b>$30</b> each. How much does her sister save?',
-      template: '$ {0}', blanks: [{ answer: 60 }],
+      template: '${0}', blanks: [{ answer: 60 }],
       hint: 'Suppose her brother saves $1 (so there are no halves). Find what the others save and their average. How many times bigger is the real average?',
       solution: ['Suppose her brother saves $1. Then Farah saves $2 and her sister saves 3 × $2 = $6.', 'Total: $1 + $2 + $6 = $9. Average: $9 ÷ 3 = $3.', 'The real average is $30, which is 10 times as much as $3.', 'So everything is 10 times as much: her sister saves 10 × $6 = <b>$60</b>.', 'Check: $10 + $20 + $60 = $90, and $90 ÷ 3 = $30 ✓'] },
     { id: 'g', level: 3, type: 'mcq', prompt: 'Before Chinese New Year, a shop <b>raises</b> the price of a tin of pineapple tarts by [[f:1/5]]. After the festival, the shop <b>lowers</b> the new price by [[f:1/5]]. Compared with the original price, the final price is…',

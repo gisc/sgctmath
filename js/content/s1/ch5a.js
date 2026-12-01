@@ -67,7 +67,7 @@ const s1t19 = {
     { id: 'd', level: 2, exam: true, type: 'mcq', prompt: 'A row of four squares has one more square above it. Where can the sixth square go so that the shape is a cube net?', options: ['Anywhere below the row', 'Only directly below the square that has a square above it', 'Anywhere above the row', 'At the end of the row'], answer: 0,
       hint: 'Above-and-below on the same side fails; a row of five fails.', solution: ['Any square below the row gives a 1-4-1 net (6 of the 11 nets). Above: two on the same side fail. At the end: a row of 5 fails.'] },
   ],
-  adult: '<b>Syllabus link.</b> Nets of cubes are met in primary school (P6). The book returns to them with harder reasoning: spotting non-nets and opposite faces without cutting paper. An answer key was checked by folding every net in software.',
+  adult: '<b>Syllabus link.</b> Nets of solids are met in primary school (P4 in the 2021 syllabus). The book returns to them with harder reasoning: spotting non-nets and opposite faces without cutting paper. An answer key was checked by folding every net in software.',
 };
 
 const L = (pts, label, o = {}) => () => segLine(pts, { label, ...o });

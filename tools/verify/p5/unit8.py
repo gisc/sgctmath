@@ -34,7 +34,7 @@ print('--- p5S3')
 both = lambda g, cond: [(x, y) for x in range(1, 200) for y in range(1, 200) if cond(x, y)]
 chk('explore', both(0, lambda d, h: h-1 == d+1 and h+1 == 2*(d-1)), [(5, 7)])
 chk('a', [b-a for a in range(1, 50) for b in range(1, 50) if b-2 == a+2][:1], [4])
-chk('b', [n for n in range(50) if 36+n == 3*(8+n)], [6])
+chk('b', [n for n in range(50) if 39+n == 3*(11+n)], [3])
 chk('c', both(0, lambda h, d: d-2 == h+2 and d+2 == 3*(h-2)), [(6, 10)])
 chk('d', both(0, lambda s, f: f-s == 24 and f == 4*s), [(8, 32)])
 chk('e', both(0, lambda a, b: a == 3*b and a-20 == b+20), [(60, 20)])

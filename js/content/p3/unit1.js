@@ -187,7 +187,7 @@ const L1 = {
   img: { src: 'img/p3/l1-banner.webp', alt: 'Children at a science centre looking at a row of light bulbs, some lit and some off, as a guide explains' },
   explore: {
     setup: 'At the Science Centre, Wei Ming sees a row of <b>4</b> light bulbs. A sign says: "Each bulb is worth a number: <b>8, 4, 2, 1</b>. Add the bulbs that are ON." Which number do the bulbs show?',
-    img: { src: 'img/p3/l1-explore.webp', alt: 'Wei Ming pressing buttons on a panel to switch on a row of four bulbs, three lit and one off, while Leo the lion claps' },
+    img: { src: 'img/p3/l1-explore.webp', alt: 'Wei Ming pressing buttons on a panel to switch on a row of four bulbs, three lit and one off, while Leo the lion cub claps' },
     art: () => bulbs('1101', { label: 'Four bulbs worth 8, 4, 2 and 1: the 8, 4 and 1 bulbs are on, the 2 bulb is off' }),
     steps: [
       { who: 'weiming', mood: 'think', text: 'The 8, 4 and 1 bulbs are on. 8 + 4 + 1 = <b>13</b>!' },

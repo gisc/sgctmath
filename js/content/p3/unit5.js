@@ -86,7 +86,7 @@ const t10 = {
   img: { src: 'img/p3/t10-banner.webp', alt: 'Pupils in a classroom games corner placing round cards into circles on a large mat shaped like a star and a triangle, while their teacher smiles' },
   explore: {
     setup: 'For the class games corner, Arjun puts the number cards <b>1 to 7</b> into the circles of this Y shape. Each line of 3 circles must add up to <b>12</b>. Which card goes in the middle?',
-    img: { src: 'img/p3/t10-explore.webp', alt: 'Arjun kneeling on the classroom floor placing a round card into a Y-shaped pattern of circles on a mat, with Leo the lion pointing at the middle circle' },
+    img: { src: 'img/p3/t10-explore.webp', alt: 'Arjun kneeling on the classroom floor placing a round card into a Y-shaped pattern of circles on a mat, with Leo the lion cub pointing at the middle circle' },
     art: () => numShape(Y.nodes, Y.lines, ['?', '', '', '', '', '', ''], { label: 'A Y shape of 7 circles: a middle circle with three arms of 2 circles each. The middle circle is marked with a question mark' }),
     steps: [
       { who: 'arjun', mood: 'think', text: 'There are so many ways to place 7 cards. Where do I start?' },
@@ -161,7 +161,7 @@ const t11 = {
   img: { src: 'img/p3/t11-banner.webp', alt: 'A busy school canteen at recess, with pupils queueing at a drinks stall for chocolate malt, pink rose milk and soya milk' },
   explore: {
     setup: 'At recess, Arjun, Chloe and Wei Ming each buy a different drink: <b>Milo</b>, <b>bandung</b> or <b>soya milk</b>.<br>• Chloe\'s drink is not soya milk.<br>• Arjun sits with the bandung drinker.<br>• Wei Ming walked to the canteen with the bandung drinker.<br>• Arjun doesn\'t like soya milk.<br>Who bought which drink?',
-    img: { src: 'img/p3/t11-explore.webp', alt: 'Arjun with a chocolate malt drink, Chloe with a pink rose milk drink and Wei Ming with a soya milk drink at a canteen table, while Leo the lion holds a clipboard with a blank grid' },
+    img: { src: 'img/p3/t11-explore.webp', alt: 'Arjun with a chocolate malt drink, Chloe with a pink rose milk drink and Wei Ming with a soya milk drink at a canteen table, while Leo the lion cub holds a clipboard with a blank grid' },
     art: () => tickTable(['Arjun', 'Chloe', 'Wei Ming'], ['Milo', 'bandung', 'soya'], [['y', 'n', 'n'], ['n', 'y', 'n'], ['n', 'n', 'y']], { label: 'A reasoning table with Arjun, Chloe and Wei Ming down the side and Milo, bandung and soya across the top. Arjun: Milo ticked. Chloe: bandung ticked. Wei Ming: soya ticked. All other boxes crossed' }),
     steps: [
       { who: 'chloe', mood: 'think', text: 'Four clues, three drinks… my head is spinning.' },
@@ -195,10 +195,10 @@ const t11 = {
       options: ['Wei Ming', 'Aisyah', 'Arjun', 'Chloe'], answer: [0],
       hint: 'The last clue means Wei Ming is not in Choir. What is left for him?',
       solution: ['Wei Ming: not Chess, Robotics or Choir → <b>Wushu</b>.', 'Choir: not Aisyah, Arjun or Wei Ming → Chloe.', 'Aisyah: not Choir or Chess → Robotics. Arjun: Chess.'] },
-    { id: 'e', level: 2, type: 'blanks', prompt: 'Chloe, Arjun and Wei Ming are 8, 9 and 10 years old, one age each.<br>• Chloe is older than Arjun.<br>• Wei Ming is not the oldest.<br>• Arjun is not the youngest.<br>How old is Wei Ming?',
+    { id: 'e', level: 2, type: 'blanks', prompt: 'Chloe\'s three cousins, Mei Ling, Ravi and Hafiz, are 8, 9 and 10 years old, one age each.<br>• Mei Ling is older than Ravi.<br>• Hafiz is not the oldest.<br>• Ravi is not the youngest.<br>How old is Hafiz?',
       template: '{0} years old', blanks: [{ answer: 8 }],
-      hint: 'Arjun is not the youngest, but Chloe is older than him.',
-      solution: ['Arjun is not 8, and Chloe is older, so Arjun is 9 and Chloe is 10.', 'Wei Ming is <b>8</b>.'] },
+      hint: 'Ravi is not the youngest, but Mei Ling is older than him.',
+      solution: ['Ravi is not 8, and Mei Ling is older, so Ravi is 9 and Mei Ling is 10.', 'Hafiz is <b>8</b>.'] },
     { id: 'f', level: 2, type: 'mcq', prompt: 'Mr Tan, Mrs Lim and Ms Kumar teach Maths, English and Science, one subject each.<br>• Mr Tan and the Maths teacher are neighbours.<br>• Mrs Lim is older than the English teacher.<br>• The English teacher is older than Mr Tan.<br>Who teaches <b>English</b>?',
       options: ['Mr Tan', 'Mrs Lim', 'Ms Kumar'], answer: [2],
       hint: 'Which teachers can\'t be the English teacher?',
@@ -228,7 +228,7 @@ const t12 = {
   img: { src: 'img/p3/t12-banner.webp', alt: 'Three pupils hopping along a winding path of colourful round stepping stones of different sizes in a school garden, with a rain tree and HDB flats behind' },
   explore: {
     setup: 'Leo writes a number train on the whiteboard: <b>3, 8, 4, 10, 5, 12, ?, ?</b>. The numbers go up and down. What comes next?',
-    img: { src: 'img/p3/t12-explore.webp', alt: 'Leo the lion holding a marker at a whiteboard with a row of four empty boxes, while Wei Ming scratches his head at his desk' },
+    img: { src: 'img/p3/t12-explore.webp', alt: 'Leo the lion cub holding a marker at a whiteboard with a row of four empty boxes, while Wei Ming scratches his head at his desk' },
     art: () => seq([3, 8, 4, 10, 5, 12, '?', '?'], { label: 'The number train 3, 8, 4, 10, 5, 12 followed by two blank boxes' }),
     steps: [
       { who: 'weiming', mood: 'think', text: '3 to 8 is +5, 8 to 4 is −4, 4 to 10 is +6… The jumps don\'t follow a rule.' },
@@ -353,7 +353,7 @@ const L2 = {
   img: { src: 'img/p3/l2-banner.webp', alt: 'A school concert, with pupils in animal costumes playing violins and a choir singing on stage while families clap in the audience' },
   explore: {
     setup: 'Chloe wants her brother to come to her school concert on Saturday. She says, "Answer my three questions with only <b>yes</b> or <b>no</b>, and honestly."<br>Q1: "Will you answer my next two questions honestly?" "Yes."<br>Q2: "If my third question is <i>Will you come to my concert?</i>, will your answer to it be the <b>same</b> as your answer to <b>this</b> question?"<br>Q3: "Will you come to my concert?"',
-    img: { src: 'img/p3/l2-explore.webp', alt: 'Chloe grinning and holding up her fingers as she asks her brother questions in their living room; he sits on the sofa looking puzzled, and Leo the lion winks' },
+    img: { src: 'img/p3/l2-explore.webp', alt: 'Chloe grinning and holding up her fingers as she asks her brother questions in their living room; he sits on the sofa looking puzzled, and Leo the lion cub winks' },
     steps: [
       { who: 'weiming', mood: 'think', text: 'What happens if her brother says YES to question 2?' },
       { who: 'leo', mood: 'teach', text: 'Then his answer to Q3 is the <b>same</b> as his answer to Q2, which was yes. So Q3 is <b>yes</b>.' },

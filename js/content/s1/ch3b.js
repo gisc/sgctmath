@@ -23,9 +23,9 @@ const s1t13 = {
         tip: '"20% off" means you pay 80%. "40% above cost" means 140% of cost. Percentages of different things cannot be added: 40% − 20% is not 20%.',
       },
       practice: [
-        { id: '1a', level: 1, type: 'blanks', prompt: 'A shirt is marked at $90 and sold at 30% off. The shop still makes a 5% profit. Find the cost price.', template: '$ {0}', blanks: [{ answer: 60 }],
+        { id: '1a', level: 1, type: 'blanks', prompt: 'A shirt is marked at $90 and sold at 30% off. The shop still makes a 5% profit. Find the cost price.', template: '${0}', blanks: [{ answer: 60 }],
           hint: 'Selling price = 0.7 × 90 = 63 = 1.05 × cost.', solution: ['1.05' + X + ' = 63, so ' + X + ' = <b>60</b>.'] },
-        { id: '1b', level: 2, type: 'blanks', prompt: 'A cap costs the shop $50. After a 10% discount on its marked price, the shop still makes an 8% profit. Find the marked price.', template: '$ {0}', blanks: [{ answer: 60 }],
+        { id: '1b', level: 2, type: 'blanks', prompt: 'A cap costs the shop $50. After a 10% discount on its marked price, the shop still makes an 8% profit. Find the marked price.', template: '${0}', blanks: [{ answer: 60 }],
           hint: '0.9 × marked price = 1.08 × 50.', solution: ['0.9' + X + ' = 54, so ' + X + ' = <b>60</b>.'] },
       ],
     },
@@ -103,13 +103,13 @@ const s1t13 = {
     },
   ],
   practice: [
-    { id: 'a', level: 1, type: 'blanks', prompt: 'After a 25% discount, a pair of shoes costs $60. What was the original price?', template: '$ {0}', blanks: [{ answer: 80 }],
+    { id: 'a', level: 1, type: 'blanks', prompt: 'After a 25% discount, a pair of shoes costs $60. What was the original price?', template: '${0}', blanks: [{ answer: 80 }],
       hint: '0.75' + X + ' = 60.', solution: [X + ' = <b>80</b>'] },
     { id: 'b', level: 1, type: 'blanks', prompt: 'Three consecutive even numbers add up to 78. What is the smallest?', template: '{0}', blanks: [{ answer: 24 }],
       hint: X + ' + (' + X + ' + 2) + (' + X + ' + 4) = 78.', solution: ['3' + X + ' + 6 = 78, so ' + X + ' = <b>24</b>.'] },
     { id: 'c', level: 2, type: 'blanks', prompt: 'In a two-digit number, the tens digit is 2 more than the ones digit. The number is 7 times the sum of its digits. Find the number.', template: '{0}', blanks: [{ answer: 42 }],
       hint: 'Ones digit ' + X + ': the number is 10(' + X + ' + 2) + ' + X + '.', solution: ['11' + X + ' + 20 = 7(2' + X + ' + 2) = 14' + X + ' + 14.', X + ' = 2, number = <b>42</b>. Check 42 = 7 × 6 ✓'] },
-    { id: 'd', level: 1, type: 'blanks', prompt: 'Money in a savings plan earns 2% simple interest a year. After 3 years the total is $1060. How much was put in?', template: '$ {0}', blanks: [{ answer: 1000 }],
+    { id: 'd', level: 1, type: 'blanks', prompt: 'Money in a savings plan earns 2% simple interest a year. After 3 years the total is $1060. How much was put in?', template: '${0}', blanks: [{ answer: 1000 }],
       hint: 'Total = ' + X + ' + 3 × 0.02' + X + '.', solution: ['1.06' + X + ' = 1060, so ' + X + ' = <b>1000</b>.'] },
     { id: 'e', level: 2, type: 'blanks', prompt: 'A train 200 m long takes 60 seconds to cross a 1000 m bridge completely, from its front reaching the bridge to its back leaving it. Find its speed.', template: '{0} m/s', blanks: [{ answer: 20 }],
       hint: 'The front travels 1000 + 200 m.', solution: ['60' + X + ' = 1200, so ' + X + ' = <b>20</b> m/s.'] },
@@ -120,7 +120,7 @@ const s1t13 = {
     { id: 'h', level: 2, exam: true, type: 'blanks', prompt: 'A school concert sells 50 tickets for $480. Adult tickets cost $12 and student tickets $8. How many adult tickets were sold?', template: '{0}', blanks: [{ answer: 20 }],
       hint: '12' + X + ' + 8(50 − ' + X + ') = 480.', solution: ['4' + X + ' + 400 = 480, so ' + X + ' = <b>20</b>.'] },
   ],
-  adult: '<b>Syllabus link.</b> MOE G3 Secondary 1: formulating and solving linear equations in real-world contexts, including percentage and rate problems.',
+  adult: '<b>Syllabus link.</b> MOE G3 Secondary 1: formulating and solving linear equations in real-world contexts, including percentage and rate problems. <b>Earlier levels:</b> chickens-and-rabbits puzzles were solved by supposition in P4 (Topic 21) and with a simple equation in P5 (Topic 21); journeys and shared work appeared in P3–P6 too. Here one method, the linear equation, handles them all.',
 };
 
 export default { s1t13 };

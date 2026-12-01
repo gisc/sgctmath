@@ -109,7 +109,7 @@ const s1t17 = {
     { id: 'h', level: 3, exam: true, type: 'blanks', prompt: 'The integer solutions of ' + X + ' &gt; ' + A + ', ' + X + ' ≤ 2 are exactly 1 and 2. Which values can ' + A + ' take?', template: '{0}', blanks: [{ kind: 'ineq', answer: '0<=a<1' }],
       hint: '1 in, 0 out.', solution: ['<b>0 ≤ ' + A + ' &lt; 1</b> (at ' + A + ' = 0, ' + X + ' &gt; 0 leaves out 0 ✓).'] },
   ],
-  adult: '<b>Syllabus link.</b> Simple linear inequalities are MOE G3 <b>Secondary 2</b>; pairs of inequalities (simultaneous) are Secondary 3. Inequalities with parameters go beyond both and use number lines heavily.',
+  adult: '<b>Syllabus link.</b> Simple linear inequalities are MOE G3 <b>Secondary 2</b>; pairs of inequalities (simultaneous) are Secondary 3. Inequalities with parameters go beyond both and use number lines heavily. <b>Earlier levels:</b> P6 Topic 5, Simple Inequalities, previewed the idea using positive multipliers only.',
 };
 
 const s1t18 = {
@@ -131,7 +131,7 @@ const s1t18 = {
         tip: 'Key words: at least / not less than → ≥; at most / not more than / not exceeding → ≤; more than → &gt;; less than → &lt;.',
       },
       practice: [
-        { id: '1a', level: 2, type: 'blanks', prompt: 'For a learning journey, 200 people need seats. A school hires 6 buses: big ones (45 seats, $300) and small ones (25 seats, $200). It can spend at most $1600. How many plans are there, and what does the cheapest cost?', template: '{0} plans, cheapest $ {1}', blanks: [{ answer: 2, label: 'plans' }, { answer: 1500, label: 'cheapest' }],
+        { id: '1a', level: 2, type: 'blanks', prompt: 'For a learning journey, 200 people need seats. A school hires 6 buses: big ones (45 seats, $300) and small ones (25 seats, $200). It can spend at most $1600. How many plans are there, and what does the cheapest cost?', template: '{0} plans, cheapest ${1}', blanks: [{ answer: 2, label: 'plans' }, { answer: 1500, label: 'cheapest' }],
           hint: 'Big buses <i>b</i>: 45<i>b</i> + 25(6 − <i>b</i>) ≥ 200 and 300<i>b</i> + 200(6 − <i>b</i>) ≤ 1600.', solution: ['20<i>b</i> ≥ 50 gives <i>b</i> ≥ 2.5; 100<i>b</i> ≤ 400 gives <i>b</i> ≤ 4.', '<i>b</i> = 3 or 4: <b>2</b> plans. Cheapest: 3 big, 3 small = <b>$1500</b>.'] },
       ],
     },

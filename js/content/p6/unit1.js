@@ -59,7 +59,7 @@ const t01 = {
       solution: ['−4.2, ' + N(2, 5) + ' and −15 are all less than 0, so they are negative.', '+8 and 3.5 are positive.', '0 is <b>neither</b> positive nor negative.', 'Answer: <b>−4.2, ' + N(2, 5) + ' and −15</b>'] },
     { id: 'b', level: 1, type: 'blanks', prompt: 'At a supermarket in Toa Payoh, the frozen-food freezer is at <b>−18 °C</b> and the drinks chiller is at <b>4 °C</b>. How many degrees warmer is the chiller than the freezer?',
       art: numberLine(-20, 8, { step: 4, points: [{ v: -18, label: '−18', color: '#4aa8ff' }, { v: 4, label: '4', color: '#3dbb6b' }] }),
-      template: 'The chiller is {0} °C warmer.', blanks: [{ answer: 22 }],
+      template: 'The chiller is {0}°C warmer.', blanks: [{ answer: 22 }],
       hint: 'Count the steps from −18 up to 0, then from 0 up to 4.',
       solution: ['From −18 °C up to 0 °C is 18 degrees.', 'From 0 °C up to 4 °C is 4 more degrees.', '18 + 4 = <b>22 °C</b>'] },
     { id: 'c', level: 1, type: 'compare', prompt: 'Compare the numbers. Choose &lt;, = or &gt;.',

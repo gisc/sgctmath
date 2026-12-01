@@ -288,15 +288,15 @@ const L1 = {
   skills: ['Money in, money out', 'Count each trade', 'Check with a table'],
   img: { src: 'img/p2/l1-banner.webp', alt: 'A busy weekend flea market under striped awnings: an old uncle shows a boy a wooden toy beside toy robots, and families browse old books, bowls and bicycles.' },
   explore: {
-    setup: 'At a weekend flea market, Uncle Ravi <b>buys</b> an old toy robot for <b>$30</b> and <b>sells</b> it for <b>$35</b>. Then he wants it back, so he <b>buys</b> it again for <b>$40</b> and finally <b>sells</b> it for <b>$45</b>. Uncle says he earned $15. Auntie says he only earned $5. Who is right?',
-    img: { src: 'img/p2/l1-explore.webp', alt: 'At a flea-market stall Uncle Ravi proudly holds up an old toy robot while Auntie frowns over the notes in her hand and a boy looks up, puzzled.' },
+    setup: 'At a weekend flea market, Uncle Ravi <b>buys</b> an old toy robot for <b>$30</b> and <b>sells</b> it for <b>$35</b>. Then he wants it back, so he <b>buys</b> it again for <b>$40</b> and finally <b>sells</b> it for <b>$45</b>. Uncle says he earned $15. Aunty says he only earned $5. Who is right?',
+    img: { src: 'img/p2/l1-explore.webp', alt: 'At a flea-market stall Uncle Ravi proudly holds up an old toy robot while Aunty frowns over the notes in her hand and a boy looks up, puzzled.' },
     art: () => trades([['buy', 30], ['sell', 35], ['buy', 40], ['sell', 45]], { label: 'Uncle buys for $30, sells for $35, buys for $40, sells for $45' }),
     steps: [
-      { who: 'arjun', mood: 'think', text: 'Uncle thinks: $45 − $30 = $15. Auntie thinks the first $5 was lost when he paid $40.' },
+      { who: 'arjun', mood: 'think', text: 'Uncle thinks: $45 − $30 = $15. Aunty thinks the first $5 was lost when he paid $40.' },
       { who: 'leo', mood: 'teach', text: 'Let\'s count the money. Money <b>out</b>: $30 + $40 = <b>$70</b>. Money <b>in</b>: $35 + $45 = <b>$80</b>.' },
       { who: 'aisyah', text: '$80 − $70 = <b>$10</b>. So they are both wrong!' },
       { who: 'leo', mood: 'teach', text: 'Another way: the first trade earned $35 − $30 = $5. The second trade earned $45 − $40 = $5. Altogether <b>$10</b>.' },
-      { who: 'chloe', mood: 'happy', text: 'Uncle forgot he paid $40, not $30, the second time. Auntie forgot the second $5!' },
+      { who: 'chloe', mood: 'happy', text: 'Uncle forgot he paid $40, not $30, the second time. Aunty forgot the second $5!' },
     ],
   },
   keys: [

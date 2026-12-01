@@ -139,7 +139,7 @@ function speech(x, y, w, text, c = '#fff', fs = 14) {
   return `<rect x="${x}" y="${y}" width="${w}" height="30" rx="12" fill="${c}" ${S} stroke-width="2.4"/><text x="${x + w / 2}" y="${y + 20}" text-anchor="middle" ${NF} font-size="${fs}" fill="${INK}">${text}</text>`;
 }
 // Who-said-what table
-const says = rows => tbl(null, rows.map(([w, t]) => [w, `<span style="display:block;text-align:left">“${t}”</span>`]));
+const says = rows => tbl(null, rows.map(([w, t]) => [w, `<span style="display:block;text-align:left">"${t}"</span>`]));
 // Logic grid as an HTML table; marks: {'row|col': '✓' or '✗'}
 function lgrid(rows, cols, marks = {}) {
   const soft = { 'pineapple tarts': 'pine&shy;apple<br>tarts', murukku: 'muru&shy;kku', 'chicken rice': 'chicken<br>rice' };

@@ -160,7 +160,7 @@ const s1t06 = {
     { id: 'h', level: 3, exam: true, type: 'blanks', prompt: 'A number is written as 21<sub><i>b</i></sub> in base <i>b</i> and equals 15 in base 10. Find <i>b</i>.', template: '<i>b</i> = {0}', blanks: [{ answer: 7 }],
       hint: '21<sub><i>b</i></sub> = 2<i>b</i> + 1.', solution: ['2<i>b</i> + 1 = 15, so <i>b</i> = <b>7</b>.'] },
   ],
-  adult: '<b>Syllabus link.</b> Flowcharts link to Computing; number bases are <b>not</b> in the MOE G3 Mathematics syllabus but are part of O-Level Computing. They show that place value is an idea, not just a feature of base 10.',
+  adult: '<b>Syllabus link.</b> Flowcharts link to Computing; number bases are <b>not</b> in the MOE G3 Mathematics syllabus but are part of O-Level Computing. They show that place value is an idea, not just a feature of base 10. <b>Earlier levels:</b> binary (base 2) was introduced in the P3 page Counting with Only 0 and 1.',
 };
 
 export default { s1t05, s1t06 };

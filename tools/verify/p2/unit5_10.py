@@ -110,7 +110,7 @@ sols = ways([8, 7, 6, 5, 4, 3, 2, 1], 0); chk('t14 h', min(s.count('-') for s in
 v = [2 / 2 + 2 - 2, 2 * 2 / 2 / 2, 2 + 2 - 2 * 2, 2 - 2 / 2 + 2]; chk('t14 i', [i for i, x in enumerate(v) if x == 1], [0, 1])
 # ---- t15
 chk('t15 explore', [14 + 3, 11 + 5], [17, 16])
-chk('t15', [25, 24, 16, 9 + 4, 11, 15 - 9, 14, 4 + 3 * 5, 4 * 5 - 1], [20 + 5, 28 - 4, 8 * 2, 13, 9 + 2, 6, 16 - 2, 19, 19])
+chk('t15', [18, 24, 48, 9 + 4, 11, 15 - 9, 14, 4 + 3 * 5, 4 * 5 - 1], [15 + 3, 28 - 4, 24 * 2, 13, 9 + 2, 6, 16 - 2, 19, 19])
 # ---- t16: shapes, brute force small values
 R = range(0, 40)
 chk('t16 explore', [(s, t, c) for s in R for t in R for c in R if 5 * s == 25 and s * t == 15 and s + c + t == 15], [(5, 3, 7)])
@@ -151,13 +151,13 @@ def find(f, hi=200): return [x for x in range(1, hi) if f(x)]
 chk('t21 explore', [(a, 3 * a) for a in find(lambda a: a + 3 * a == 24)], [(6, 18)])
 chk('t21', [find(lambda c: 3 * c == 15)[0], 4 * find(lambda r: 5 * r == 20)[0], find(lambda d: 6 * d == 30)[0], 2 * find(lambda a: 4 * a == 40)[0],
             2 * find(lambda c: 3 * c == 36)[0], 2 * find(lambda a: 4 * a == 80)[0], find(lambda w: 4 * w - 6 == w + 6)[0], 2 * 3 * find(lambda r: 4 * r == 12)[0],
-            find(lambda a: 5 * a == 45)[0] + 5],
-    [5, 16, 5, 20, 24, 40, 4, 18, 14])
+            find(lambda a: 5 * a == 40)[0] + 5],
+    [5, 16, 5, 20, 24, 40, 4, 18, 13])
 chk('t22 explore', [(w, 4 * w) for w in find(lambda w: 4 * w - w == 9)], [(3, 12)])
 chk('t22', [find(lambda p: 2 * p - p == 3)[0], find(lambda a: 4 * a - a == 15)[0], 5 * find(lambda b: 5 * b - b == 8)[0], 4 * find(lambda b: 3 * b - b == 16)[0],
-            4 * find(lambda c: 4 * c - c == 27)[0], 4 * find(lambda p: 3 * p - p == 4)[0], 2 * find(lambda b: 2 * b - 10 == b + 10)[0], find(lambda a: 5 * a - 12 == a)[0],
+            4 * find(lambda c: 4 * c - c == 24)[0], 4 * find(lambda p: 3 * p - p == 4)[0], 2 * find(lambda b: 2 * b - 10 == b + 10)[0], find(lambda a: 5 * a - 12 == a)[0],
             3 * find(lambda b: 3 * b - (b + 6) == 10)[0]],
-    [3, 5, 10, 32, 36, 8, 40, 3, 24])
+    [3, 5, 10, 32, 32, 8, 40, 3, 24])
 # ---- S3: degrees
 def degs(edges):
     d = {}

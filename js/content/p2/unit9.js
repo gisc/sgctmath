@@ -25,7 +25,7 @@ const t23 = {
   skills: ['Start from the end', 'Halve ↔ double', 'Undo in reverse order'],
   img: { src: 'img/p2/t23-banner.webp', alt: 'A night market under string lights: an auntie sells trays of colourful kueh while a little girl points and her father holds a takeaway box, with satay grilling nearby.' },
   explore: {
-    setup: 'At the pasar malam, Auntie sells <b>half</b> of her kueh in the first hour. In the second hour she sells <b>half</b> of what is left. Now she has <b>4</b> kueh. How many did she start with?',
+    setup: 'At the pasar malam, Aunty sells <b>half</b> of her kueh in the first hour. In the second hour she sells <b>half</b> of what is left. Now she has <b>4</b> kueh. How many did she start with?',
     img: { src: 'img/p2/t23-explore.webp', alt: 'At the pasar malam a smiling grandmother stands behind a tray with only four kueh left, while Chloe and Arjun look at them; bundles of rice dumplings sit nearby.' },
     art: () => flow([['sells half', '× 2'], ['sells half', '× 2']], 4, { label: 'Flow chart: a number, sell half, sell half again, gives 4; undo by doubling twice' }),
     steps: [

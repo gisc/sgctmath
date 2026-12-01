@@ -178,14 +178,14 @@ assert det(1, 2, 2, 4) == 0
 chk('s1E3/2a', [lin(det(k, 3, 2, 6), k)])
 chk('s1E3/a', [det(1, 1, 1, -1)]); chk('s1E3/b', [cramer(5, 2, 11, 3, -2, 13)])
 opts = [(2, 1, 4, 2), (1, -1, 3, -3), (3, 1, 1, 3), (1, 2, 2, 4)]; chk('s1E3/c', [i for i, o in enumerate(opts) if det(*o) != 0][0])
-chk('s1E3/d', [lin(det(3, -1, 6, m), m)])
+chk('s1E3/d', [lin(det(2, 4, 1, m), m)])
 # s1E4
 hc = [(X_, Y_, 100 - X_ - Y_) for X_ in range(0, 21) for Y_ in range(0, 34) if 100 - X_ - Y_ >= 0 and 15 * X_ + 9 * Y_ + (100 - X_ - Y_) == 300]
 assert hc == [(0, 25, 75), (4, 18, 78), (8, 11, 81), (12, 4, 84)]
 sw = [(X_, Y_, 10 - X_ - Y_) for X_ in range(1, 11) for Y_ in range(1, 11) if 10 - X_ - Y_ >= 1 and 60 * X_ + 30 * Y_ + 10 * (10 - X_ - Y_) == 300]
 assert len(sw) == 1; chk('s1E4/1a', [sw[0][0]])
 assert len([(X_, Y_) for X_ in range(1, 14) for Y_ in range(1, 9) if 3 * X_ + 5 * Y_ == 40]) == 2
-chk('s1E4/2a', [len([(X_, Y_) for X_ in range(1, 8) for Y_ in range(1, 8) if X_ + 2 * Y_ == 7])])
+chk('s1E4/2a', [len([(X_, Y_) for X_ in range(1, 11) for Y_ in range(1, 11) if X_ + 3 * Y_ == 10])])
 chk('s1E4/a', [len([(X_, Y_) for X_ in range(1, 20) for Y_ in range(1, 20) if 2 * X_ + 3 * Y_ == 20])])
 chk('s1E4/b', [next(Y_ for Y_ in range(12) if 20 * (11 - Y_) + 50 * Y_ == 310)])
 chk('s1E4/c', [len([(X_, Y_) for X_ in range(1, 11) for Y_ in range(1, 6) if 50 * X_ + 100 * Y_ == 500])])
