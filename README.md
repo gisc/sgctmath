@@ -1,7 +1,7 @@
 # SG Maths Thinkers · Primary 1 to Secondary 1
 
 Free, interactive maths-thinking practice for pupils from Primary 1 to Secondary 1 in Singapore.
-**Live site:** https://gisc.github.io/sgctmath/
+**Live site:** https://gisc.github.io/sgctmath/ (the home page lists every level; pick any level and jump straight to any topic)
 
 - 🔍 **Let's Explore**: worked examples revealed one step at a time
 - 💡 **Remember**: the key ideas in a few sentences
@@ -19,7 +19,7 @@ Questions and stories are **original** and set in everyday Singapore life (kopit
 
 **Secondary 1** (`#/s1`): complete. 6 chapters, 37 pages (24 topics, 7 method pages, 5 investigations and a Challenge Space), 428 questions including 6 self-check proofs, following the Sec 1 problem-solving workbook's sequence: real numbers (number lines, comparing, clever calculation, absolute value, new definitions, flowcharts and number bases, square and cube roots), algebraic expressions and patterns, linear and simultaneous equations, linear inequalities, geometry basics (cube nets, segments, angles, parallel lines, Euler's formula) and the coordinate plane. Each topic is split into question types: a worked example revealed step by step with a "why" note beside each step, then follow-ups, then Topic Practice ending in an Exam Style band. Pages beyond the Sec 1 syllabus carry a tag ("Sec 2 topic", "Beyond Sec 1").
 
-**Primary 4** (`#/`): all 13 units are complete, with 28 topics and about 280 practice questions.
+**Primary 4** (`#/p4`): all 13 units are complete, with 28 topics and about 280 practice questions.
 
 **Primary 5** (`#/p5`): complete. 13 units, 34 pages (26 topics, 4 Maths Stories, 3 Maths in Life pages and a Challenge Zone), 298 questions, following the P5 workbook's topic sequence: number sense, factors and primes, area and surface area, logical thinking, journey graphs, drawing diagrams, supposition, equations, counting routes, colouring maps, overlapping, the worst case and the pigeonhole principle.
 

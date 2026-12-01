@@ -14,12 +14,12 @@ import * as A from './art.js';
 const main = document.getElementById('main');
 document.getElementById('brandLogo').innerHTML = A.leoFace('happy');
 
-// Levels: P4 lives at #/ (its original links keep working), P1 at #/p1, P2 at #/p2, P3 at #/p3, P5 at #/p5, P6 at #/p6.
+// Levels: #/ is the all-levels index; each level has its own home (#/p1 … #/p6, #/s1). Topic links (#/t/id) work from anywhere.
 const LEVELS = {
   p1: { key: 'p1', label: 'Primary 1', home: '#/p1', parts: P1_PARTS, units: P1_UNITS },
   p2: { key: 'p2', label: 'Primary 2', home: '#/p2', parts: P2_PARTS, units: P2_UNITS },
   p3: { key: 'p3', label: 'Primary 3', home: '#/p3', parts: P3_PARTS, units: P3_UNITS },
-  p4: { key: 'p4', label: 'Primary 4', home: '#/', parts: PARTS, units: UNITS },
+  p4: { key: 'p4', label: 'Primary 4', home: '#/p4', parts: PARTS, units: UNITS },
   p5: { key: 'p5', label: 'Primary 5', home: '#/p5', parts: P5_PARTS, units: P5_UNITS },
   p6: { key: 'p6', label: 'Primary 6', home: '#/p6', parts: P6_PARTS, units: P6_UNITS },
   s1: { key: 's1', label: 'Secondary 1', home: '#/s1', parts: S1_PARTS, units: S1_UNITS, sec: true },
@@ -28,14 +28,12 @@ const allTopics = Object.values(LEVELS).flatMap(L => L.units.flatMap(u => u.topi
 let current = LEVELS.p4;
 function setLevel(L) {
   current = L;
-  document.querySelector('.brand-text small').textContent = L.label;
-  document.querySelector('.brand').setAttribute('href', L.home);
-  const homeLink = document.querySelector('.topnav a');
-  homeLink.setAttribute('href', L.home);
-  document.body.dataset.level = L.key;
+  document.querySelector('.brand-text small').textContent = L ? L.label : 'P1 to Sec 1';
+  document.querySelector('.topnav a').setAttribute('href', '#/');
+  document.body.dataset.level = L ? L.key : 'all';
 }
 const levelSwitch = () => `<nav class="level-switch" aria-label="Choose a level">${Object.values(LEVELS).map(L =>
-  `<a href="${L.home}" class="${L === current ? 'on' : ''}" ${L === current ? 'aria-current="page"' : ''}>${L.label}</a>`).join('')}</nav>`;
+  `<a href="${L.home}" class="${L === current ? 'on' : ''}" ${L === current ? 'aria-current="page"' : ''}>${L.label}</a>`).join('')}<a href="#/">All levels</a></nav>`;
 const starStr = n => `${'★'.repeat(n)}<span class="off">${'★'.repeat(3 - n)}</span>`;
 
 function route() {
@@ -50,8 +48,9 @@ function route() {
   else if (page === 'p5') { setLevel(LEVELS.p5); renderHome(); }
   else if (page === 'p6') { setLevel(LEVELS.p6); renderHome(); }
   else if (page === 's1') { setLevel(LEVELS.s1); renderHome(); }
-  else { setLevel(LEVELS.p4); renderHome(); }
-  const here = page === 'progress' || page === 'about' ? '#/' + page : (page === 't' ? null : current.home);
+  else if (page === 'p4') { setLevel(LEVELS.p4); renderHome(); }
+  else { setLevel(null); renderIndex(); }
+  const here = page === 'progress' || page === 'about' ? '#/' + page : (page === 't' ? null : '#/');
   document.querySelectorAll('.topnav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === here));
   main.focus({ preventScroll: true });
   if (!location.hash.includes('#q-')) window.scrollTo({ top: 0 });
@@ -66,6 +65,39 @@ function topicLink(t) {
   if (!ready) return `<li><span class="soon">${num}<span>${t.title}</span><em>Coming soon</em></span></li>`;
   const sc = topicScore(TOPICS[t.id]);
   return `<li><a href="#/t/${t.id}">${num}<span>${t.title}</span><span class="stars" aria-label="${sc.stars} of 3 stars">${starStr(sc.stars)}</span></a></li>`;
+}
+
+// The all-levels index: pick any level and any topic to start from.
+const topicLabel = t => (t.feature ? (FEAT_LABEL[t.n] || t.n) + ': ' : 'Topic ' + t.n + ': ') + t.title.replace(/^(Method|Investigation): /, '');
+function renderIndex() {
+  document.title = 'SG Maths Thinkers · Primary 1 to Secondary 1';
+  const ready = Object.values(LEVELS).map(L => ({ L, topics: allTopics.filter(t => t.level === L.key && TOPICS[t.id]) }));
+  const opts = L => ready.find(r => r.L === L).topics.map(t => `<option value="${t.id}">${(t.unit.kicker || 'Unit ' + t.unit.id) + ' · ' + topicLabel(t)}</option>`).join('');
+  main.innerHTML = `
+  <section class="hero hero-index">
+    <div>
+      <h1>Choose where to <span>start.</span></h1>
+      <p>Maths-thinking practice from <b>Primary 1</b> to <b>Secondary 1</b>, set around Singapore. Pick any level, then jump straight to any topic: you do not have to begin at Topic 1.</p>
+      <form class="picker" id="picker">
+        <label>Level <select id="pkLevel">${Object.values(LEVELS).map(L => `<option value="${L.key}">${L.label}</option>`).join('')}</select></label>
+        <label>Topic <select id="pkTopic">${opts(LEVELS.p1)}</select></label>
+        <button class="btn coral" type="submit">Start here →</button>
+      </form>
+      <a class="btn alt" href="#/about">For parents &amp; teachers</a>
+    </div>
+    <div class="hero-art">${A.heroScene()}</div>
+  </section>
+  <div class="level-grid">${ready.map(({ L, topics }) => {
+    const stars = topics.reduce((s, t) => s + topicScore(TOPICS[t.id]).stars, 0);
+    return `<details class="level-card" data-level="${L.key}">
+      <summary><span class="lc-name">${L.label}</span><span class="lc-meta">${topics.length} pages · ${stars}/${topics.length * 3} ★</span><a class="btn small" href="${L.home}">Open</a></summary>
+      ${L.units.map(u => `<section class="unit">
+        <div class="unit-top" style="background:${u.color}">${A.UNIT_ICONS[u.icon] ? A.UNIT_ICONS[u.icon]() : ''}<div><small>${u.kicker || 'Unit ' + u.id}</small><h3>${u.title}</h3></div></div>
+        <ol>${u.topics.map(t => topicLink({ ...t, unit: u })).join('')}</ol></section>`).join('')}
+    </details>`; }).join('')}</div>`;
+  const lv = main.querySelector('#pkLevel'), tp = main.querySelector('#pkTopic');
+  lv.addEventListener('change', () => { tp.innerHTML = opts(LEVELS[lv.value]); });
+  main.querySelector('#picker').addEventListener('submit', e => { e.preventDefault(); if (tp.value) location.hash = '#/t/' + tp.value; });
 }
 
 function renderHome() {
@@ -155,7 +187,7 @@ const WHO = {
 function renderTopic(id) {
   const t = TOPICS[id];
   const meta = allTopics.find(x => x.id === id);
-  if (!t || !meta) { main.innerHTML = `<div class="card"><h2>That page isn't ready yet</h2><p><a href="#/">Back to home</a></p></div>`; return; }
+  if (!t || !meta) { main.innerHTML = `<div class="card"><h2>That page isn't ready yet</h2><p><a href="#/">Back to all levels</a></p></div>`; return; }
   document.title = `${meta.title} · SG Maths Thinkers`;
   const u = meta.unit;
   const ready = allTopics.filter(x => x.level === meta.level && TOPICS[x.id]);
