@@ -132,7 +132,7 @@ const t13 = {
     { title: '÷ and × are partners', text: '48 ÷ 3 = 16 means 16 × 3 = 48.' },
     { title: 'Missing number first', text: '□ ÷ 5 = 7 → □ = 7 × 5 = 35.' },
     { title: 'Missing divisor', text: '40 ÷ □ = 8 → □ × 8 = 40 → □ = 5.' },
-    { title: 'Try and check', text: 'List the times-table answers in the right range.' },
+    { title: 'Try and check', text: 'List the times-table answers in the right range. A <b>remainder</b> is always smaller than the number you divide by.' },
   ],
   practice: [
     { id: 'a', level: 1, type: 'blanks', prompt: 'Find the missing number.',
