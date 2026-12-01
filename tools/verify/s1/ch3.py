@@ -179,6 +179,7 @@ chk('s1E3/2a', [lin(det(k, 3, 2, 6), k)])
 chk('s1E3/a', [det(1, 1, 1, -1)]); chk('s1E3/b', [cramer(5, 2, 11, 3, -2, 13)])
 opts = [(2, 1, 4, 2), (1, -1, 3, -3), (3, 1, 1, 3), (1, 2, 2, 4)]; chk('s1E3/c', [i for i, o in enumerate(opts) if det(*o) != 0][0])
 chk('s1E3/d', [lin(det(2, 4, 1, m), m)])
+r_, g_ = cramer(3, 2, 420, 2, 3, 430); chk('s1E3/e', [r_, g_])
 # s1E4
 hc = [(X_, Y_, 100 - X_ - Y_) for X_ in range(0, 21) for Y_ in range(0, 34) if 100 - X_ - Y_ >= 0 and 15 * X_ + 9 * Y_ + (100 - X_ - Y_) == 300]
 assert hc == [(0, 25, 75), (4, 18, 78), (8, 11, 81), (12, 4, 84)]

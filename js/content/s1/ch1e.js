@@ -93,7 +93,7 @@ const s1E1 = {
     {
       label: 'Task 1', title: 'Fold and record', icon: '📄', idea: 'Find the rule',
       master: {
-        prompt: 'Wei Ming folds a sheet of A4 paper in half again and again. Fill in the table and find a rule for the thickness after <i>n</i> folds.',
+        prompt: 'Chloe folds a sheet of A4 paper in half again and again. Fill in the table and find a rule for the thickness after <i>n</i> folds.',
         steps: [
           { why: 'Each fold doubles the number of layers.', text: table(['Folds <i>n</i>', '0', '1', '2', '3', '4', '5'], [['Layers', '1', '2', '4', '8', '16', '32'], ['Thickness (mm)', '0.1', '0.2', '0.4', '0.8', '1.6', '3.2']]) },
           { why: 'Write the pattern with a power.', text: 'Layers after <i>n</i> folds = 2<sup><i>n</i></sup>. Thickness = <b>0.1 × 2<sup><i>n</i></sup> mm</b>.' },
@@ -108,7 +108,7 @@ const s1E1 = {
     {
       label: 'Task 2', title: 'Taller than…', icon: '🏙', idea: 'Compare with powers of 2',
       master: {
-        prompt: 'After how many folds would the paper be taller than (1) Wei Ming, about 1.6 m? (2) the towers of Marina Bay Sands, about 200 m?',
+        prompt: 'After how many folds would the paper be taller than (1) Chloe, about 1.6 m? (2) the towers of Marina Bay Sands, about 200 m?',
         steps: [
           { why: 'Change metres to millimetres.', text: '1.6 m = 1600 mm. We need 0.1 × 2<sup><i>n</i></sup> &gt; 1600, that is 2<sup><i>n</i></sup> &gt; 16 000.' },
           { why: 'Powers of 2: 2<sup>13</sup> = 8192, 2<sup>14</sup> = 16 384.', text: '(1) <b>14 folds</b> (1638.4 mm).' },

@@ -341,7 +341,7 @@ function renderTypesPage(t, meta, label, prev, next) {
   }
   update();
 }
-const S1_HERO = '';
+const S1_HERO = 'Wei Ming, Aisyah, Arjun and Chloe sit round a library table with paper cubes, a cut-out net, set squares and open sketchbooks, HDB blocks outside the window';
 
 // AI illustration: { src, alt, w, h }
 const HERO1_ALT = 'Leo the lion cub sits on a picnic mat in a park near HDB blocks with Wei Ming, Aisyah, Chloe and Arjun, among towers of coloured blocks, shapes and a toy balance.';

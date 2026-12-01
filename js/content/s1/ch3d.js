@@ -299,6 +299,8 @@ const s1E3 = {
       hint: 'Find <i>D</i> for each.', solution: ['Only the third has <i>D</i> = 9 − 1 = 8 ≠ 0. The others have <i>D</i> = 0.'] },
     { id: 'd', level: 2, exam: true, type: 'blanks', prompt: 'For the pair 2' + X + ' + 4' + Y + ' = 3, ' + X + ' + <i>m</i>' + Y + ' = 7 to have no solution, what is <i>m</i>?', template: '<i>m</i> = {0}', blanks: [{ answer: 2, signed: true }],
       hint: '<i>D</i> = 2<i>m</i> − 4 = 0.', solution: ['<i>m</i> = 2; then the second equation doubled reads 2' + X + ' + 4' + Y + ' = 14, not 3 ✓'] },
+    { id: 'e', level: 2, type: 'blanks', prompt: 'At Uncle Lim\'s fruit stall, the red basket holds 3 red apples and 2 green apples and costs $4.20. The blue basket holds 2 red apples and 3 green apples and costs $4.30. Use determinants to find the price of each kind of apple.', template: 'Red apple: {0} cents &nbsp; Green apple: {1} cents', blanks: [{ answer: 80 }, { answer: 90 }],
+      hint: 'Work in cents: 3<i>r</i> + 2<i>g</i> = 420, 2<i>r</i> + 3<i>g</i> = 430. <i>D</i> = 9 − 4 = 5.', solution: ['<i>D</i><sub><i>r</i></sub> = 1260 − 860 = 400, so <i>r</i> = <b>80</b>.', '<i>D</i><sub><i>g</i></sub> = 1290 − 840 = 450, so <i>g</i> = <b>90</b>.', 'Check: 240 + 180 = 420 ✓ and 160 + 270 = 430 ✓'] },
   ],
   adult: '<b>Beyond Sec 1.</b> Determinants and matrices belong to pre-university Further Mathematics. Here they appear only as an investigation, using the "box of four numbers" from Topic 5.',
 };
@@ -306,7 +308,7 @@ const s1E3 = {
 const s1E4 = {
   id: 's1E4',
   title: 'Investigation: The Hundred Chickens Problem',
-  intro: 'About 1500 years ago, Zhang Qiujian asked: with 100 coins, buy exactly 100 birds. Roosters cost 5 coins, hens 3 coins, and 3 chicks cost 1 coin. How many of each? There are three unknowns but only two equations, and still only a few answers.',
+  intro: 'At a kampong house on Pulau Ubin, Aisyah and Arjun watch roosters, hens and chicks pecking in the yard. Arjun remembers a very old puzzle. About 1500 years ago, Zhang Qiujian asked: with 100 coins, buy exactly 100 birds. Roosters cost 5 coins, hens 3 coins, and 3 chicks cost 1 coin. How many of each? There are three unknowns but only two equations, and still only a few answers.',
   skills: ['Three unknowns, two equations', 'Whole-number answers', 'Listing every case'],
   beyond: 'Beyond Sec 1',
   practiceTitle: 'Try It Yourself',
