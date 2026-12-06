@@ -5,7 +5,9 @@ import ch1d from './ch1d.js';
 const RAW = { ...ch1a, ...ch1b, ...ch1c, ...ch1d };
 
 // Pictures (AI-generated, no text). Chapter banners go on each chapter's topic and method pages; investigations and the Challenge have their own scenes.
-const BANNER = {};
+const BANNER = {
+  ch1: 'Four Sec 2 Scouts lash long bamboo poles into a triangular A-frame on a field, one holding a pole steady and one measuring with a tape, a pavilion and palm trees behind',
+};
 const CHAPTER = {
   ch1: ['s2t01', 's2t02', 's2t03', 's2M1', 's2M2', 's2M3'],
 };

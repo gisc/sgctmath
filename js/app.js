@@ -438,7 +438,7 @@ function mountHook(t, update) {
   if (h.build) main.querySelector('#buildShow').onclick = () => { ins.forEach((inp, i) => { inp.value = h.build.rows[i].show || h.build.rows[i].answer; }); check(); };
   if (h.decide) main.querySelector('#hookQ').append(renderQuestion(h.decide, '★', t.id, update));
 }
-const S2_HERO = '';
+const S2_HERO = 'Four Sec 2 pupils at a D&T workshop bench fit triangular acrylic panels into a bamboo frame, with sketchbooks of triangles and a set square, HDB blocks outside the window';
 const S1_HERO = 'Wei Ming, Aisyah, Arjun and Chloe sit round a library table with paper cubes, a cut-out net, set squares and open sketchbooks, HDB blocks outside the window';
 
 // AI illustration: { src, alt, w, h }
