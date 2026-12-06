@@ -17,7 +17,8 @@ const SH = { a: '#cdeffd', b: '#ffe2a8', c: '#e8e3ff', d: '#ffd6d1', e: '#d7f5df
 //   lab:   { A: 'n' | 'ne' | 'e' | … | [dx, dy] } label direction (default: away from the middle)
 //   hide:  'XY'                                 points to draw without a dot or label
 //   extra: (P) => svg                           anything else, P maps a maths point to pixels
-export function geo({ P, segs = '', dash = '', fills = [], circles = [], right = [], ticks = [], arcs = [], lens = [], lab = {}, hide = '', dots = true, extra = null, scale = 34, pad = 30, maxw = 360, label = 'Geometry figure' }) {
+//   under: (P) => svg                           the same, drawn first (behind everything)
+export function geo({ P, segs = '', dash = '', fills = [], circles = [], right = [], ticks = [], arcs = [], lens = [], lab = {}, hide = '', dots = true, extra = null, under = null, scale = 34, pad = 30, maxw = 360, label = 'Geometry figure' }) {
   const names = Object.keys(P), pts = Object.values(P);
   const rad = c => c.r ?? Math.hypot(P[c.through][0] - P[c.c][0], P[c.through][1] - P[c.c][1]);
   const ext = circles.flatMap(c => { const [x, y] = P[c.c], r = rad(c); return [[x - r, y - r], [x + r, y + r]]; });
@@ -29,7 +30,7 @@ export function geo({ P, segs = '', dash = '', fills = [], circles = [], right =
   const f = v => (+v).toFixed(1);
   const pairs = s => (s.match(/[A-Z][₀-₉′']*/g) ? s.split(/\s+/).filter(Boolean) : []);
   const split2 = s => s.match(/[A-Z][₀-₉′'a-z]*/g);
-  let g = '';
+  let g = under ? under(px) : '';
   circles.forEach(c => { const [x, y] = px(P[c.c]); g += `<circle cx="${f(x)}" cy="${f(y)}" r="${f(rad(c) * scale)}" fill="${c.fill ? SH[c.fill] || c.fill : 'none'}" stroke="${c.color || INK}" stroke-width="${c.dash ? 2.2 : 2.6}"${c.dash ? ' stroke-dasharray="7 5"' : ''}/>`; });
   fills.forEach(([poly, c]) => { g += `<polygon points="${split2(poly).map(n => Q(n).map(f).join(',')).join(' ')}" fill="${SH[c] || c}" stroke="none"/>`; });
   const seg = (s, d) => { const [a, b] = split2(s); const [x1, y1] = Q(a), [x2, y2] = Q(b); return `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${d ? '#d6453a' : INK}" stroke-width="${d ? 2.2 : 2.6}" stroke-linecap="round"${d ? ' stroke-dasharray="7 5"' : ''}/>`; };
@@ -154,4 +155,14 @@ export function arcPath(px, O, r, a0, a1, { sector = false, fill = 'none', strok
   const pts = []; for (let i = 0; i <= n; i++) pts.push(px(onCircle(O, r, a0 + (a1 - a0) * i / n)));
   if (sector) { pts.unshift(px(O)); pts.push(px(O)); }
   return `<polyline points="${pts.map(p => p.join(',')).join(' ')}" fill="${fill}" stroke="${stroke}" stroke-width="${w}"${dash ? ' stroke-dasharray="6 5"' : ''} stroke-linejoin="round"/>`;
+}
+
+// A figure on squared paper: grid of unit squares from (0, 0) to (w, h), then a normal geo() figure on top.
+export function gridGeo(w, h, o) {
+  const P = { ...o.P, Y0: [0, 0], Y1: [w, h] };
+  const under = px => { let g = ''; const f = v => (+v).toFixed(1);
+    for (let x = 0; x <= w; x++) { const [a, b] = px([x, 0]), [, d] = px([x, h]); g += `<line x1="${f(a)}" y1="${f(b)}" x2="${f(a)}" y2="${f(d)}" stroke="#d5deea" stroke-width="1.3"/>`; }
+    for (let y = 0; y <= h; y++) { const [a, b] = px([0, y]), [c] = px([w, y]); g += `<line x1="${f(a)}" y1="${f(b)}" x2="${f(c)}" y2="${f(b)}" stroke="#d5deea" stroke-width="1.3"/>`; }
+    return g; };
+  return geo({ scale: 40, ...o, P, hide: (o.hide || '') + ' Y0 Y1', under });
 }
