@@ -15,6 +15,7 @@ const RAW = { ...ch1a, ...ch1b, ...ch1c, ...ch1d, ...ch2a, ...ch2b, ...ch2c, ...
 const BANNER = {
   ch1: 'Four Sec 2 Scouts lash long bamboo poles into a triangular A-frame on a field, one holding a pole steady and one measuring with a tape, a pavilion and palm trees behind',
   ch2: 'Four Sec 2 classmates bend wire into triangle frames on an art-room table and pin them on a Racial Harmony Day board decorated with ketupat, rangoli and lanterns',
+  ch3: 'Four Sec 2 classmates arrange coloured algebra tiles into a rectangle at a Maths Week booth in the school hall while friends gather to watch',
 };
 const CHAPTER = {
   ch1: ['s2t01', 's2t02', 's2t03', 's2M1', 's2M2', 's2M3'],
@@ -23,6 +24,8 @@ const CHAPTER = {
 };
 const SCENE = {
   s2E1: ['e1', 'A teacher in 1840 writes a letter by candlelight beside a sketch of a triangle with two angle bisectors drawn in red'],
+  s2E2: ['e2', 'Coloured wooden blocks stacked like a staircase on a sunny desk, with paper strips, a ruler and a notebook of rectangles'],
+  s2E3: ['e3', 'Two classmates in the school library: one writes a factorised expression on a mini whiteboard, the other holds up a padlock card beside a laptop login screen'],
 };
 for (const [ch, ids] of Object.entries(CHAPTER)) for (const id of ids) if (BANNER[ch] && RAW[id] && !RAW[id].img) RAW[id].img = { src: `img/s2/${ch}.webp`, alt: BANNER[ch] };
 for (const [id, [f, alt]] of Object.entries(SCENE)) if (RAW[id] && !RAW[id].img) RAW[id].img = { src: `img/s2/${f}.webp`, alt };
