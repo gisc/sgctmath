@@ -149,3 +149,9 @@ export function plane({ x0 = -5, x1 = 5, y0 = -5, y1 = 5, s = 28, sx = s, sy = s
 export const dist = (A, B) => Math.hypot(B[0] - A[0], B[1] - A[1]);
 export const onCircle = (O, r, deg) => [O[0] + r * Math.cos(deg * Math.PI / 180), O[1] + r * Math.sin(deg * Math.PI / 180)];
 export const rot = (Pt, O, deg) => { const a = deg * Math.PI / 180, x = Pt[0] - O[0], y = Pt[1] - O[1]; return [O[0] + x * Math.cos(a) - y * Math.sin(a), O[1] + x * Math.sin(a) + y * Math.cos(a)]; };
+// An arc (or a sector when `sector` is true) for geo's extra: px maps maths points to pixels; angles in degrees, anticlockwise from a0 to a1.
+export function arcPath(px, O, r, a0, a1, { sector = false, fill = 'none', stroke = '#1f2a44', w = 2, dash = false, n = 48 } = {}) {
+  const pts = []; for (let i = 0; i <= n; i++) pts.push(px(onCircle(O, r, a0 + (a1 - a0) * i / n)));
+  if (sector) { pts.unshift(px(O)); pts.push(px(O)); }
+  return `<polyline points="${pts.map(p => p.join(',')).join(' ')}" fill="${fill}" stroke="${stroke}" stroke-width="${w}"${dash ? ' stroke-dasharray="6 5"' : ''} stroke-linejoin="round"/>`;
+}
