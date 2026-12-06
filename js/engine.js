@@ -49,6 +49,10 @@ export function answerShow(b) {
 // A factorised answer must be a product: once every bracket is removed, no + or − is left (a leading minus is fine).
 function isProduct(v) {
   let t = v.replace(/\s+/g, '').replace(/−/g, '-'), prev;
+  // Unwrap brackets that enclose the whole answer, so (x^2+5x+6) is not taken for a product.
+  const wraps = s => { if (s[0] !== '(' || s[s.length - 1] !== ')') return false; let d = 0; for (let i = 0; i < s.length; i++) { d += s[i] === '(' ? 1 : s[i] === ')' ? -1 : 0; if (d === 0 && i < s.length - 1) return false; } return true; };
+  while (wraps(t)) t = t.slice(1, -1);
+  v = t;
   do { prev = t; t = t.replace(/\([^()]*\)/g, '#'); } while (t !== prev);
   return /\(/.test(v) && !/[+-]/.test(t.replace(/^-/, '').replace(/\^-/g, '^'));
 }
