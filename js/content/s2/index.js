@@ -13,7 +13,8 @@ import ch4a from './ch4a.js';
 import ch4b from './ch4b.js';
 import ch5a from './ch5a.js';
 import ch5b from './ch5b.js';
-const RAW = { ...ch1a, ...ch1b, ...ch1c, ...ch1d, ...ch2a, ...ch2b, ...ch2c, ...ch3a, ...ch3b, ...ch3c, ...ch3d, ...ch4a, ...ch4b, ...ch5a, ...ch5b };
+import ch6 from './ch6.js';
+const RAW = { ...ch1a, ...ch1b, ...ch1c, ...ch1d, ...ch2a, ...ch2b, ...ch2c, ...ch3a, ...ch3b, ...ch3c, ...ch3d, ...ch4a, ...ch4b, ...ch5a, ...ch5b, ...ch6 };
 
 // Pictures (AI-generated, no text). Chapter banners go on each chapter's topic and method pages; investigations and the Challenge have their own scenes.
 const BANNER = {
@@ -22,6 +23,7 @@ const BANNER = {
   ch3: 'Four Sec 2 classmates arrange coloured algebra tiles into a rectangle at a Maths Week booth in the school hall while friends gather to watch',
   ch4: 'Four Sec 2 classmates run a Charity Day stall selling printed T-shirts in the school foyer, one counting cash into a tin and one writing in a notebook',
   ch5: 'Four Sec 2 classmates at an orienteering session in a park study a map with two marked routes, one holding a compass, trees and a lake behind',
+  ch6: 'Four Sec 2 classmates measure a large right-angled triangle chalked on the school court with a measuring tape, one holding a set square at the corner',
 };
 const CHAPTER = {
   ch1: ['s2t01', 's2t02', 's2t03', 's2M1', 's2M2', 's2M3'],
@@ -29,6 +31,7 @@ const CHAPTER = {
   ch3: ['s2t06', 's2t07', 's2t08', 's2t09', 's2t10', 's2M4', 's2M5'],
   ch4: ['s2t11', 's2t12', 's2t13'],
   ch5: ['s2t14', 's2t15'],
+  ch6: ['s2t16', 's2t17'],
 };
 const SCENE = {
   s2E1: ['e1', 'A teacher in 1840 writes a letter by candlelight beside a sketch of a triangle with two angle bisectors drawn in red'],
