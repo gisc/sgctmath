@@ -1,6 +1,6 @@
-# SG Maths Thinkers · Primary 1 to Secondary 1
+# SG Maths Thinkers · Primary 1 to Secondary 3
 
-Free, interactive maths-thinking practice for pupils from Primary 1 to Secondary 1 in Singapore.
+Free, interactive maths-thinking practice for pupils from Primary 1 to Secondary 3 in Singapore.
 **Live site:** https://gisc.github.io/sgctmath/ (the home page lists every level; pick any level and jump straight to any topic)
 
 - 🔍 **Let's Explore**: worked examples revealed one step at a time
@@ -18,6 +18,8 @@ Questions and stories are **original** and set in everyday Singapore life (kopit
 **Primary 3** (`#/p3`): complete. 12 units, 34 pages (26 topics, 3 Maths Stories, 4 Maths in Life pages and a Challenge Zone), 306 questions, following the P3 workbook's topic sequence: decimals and fractions, units of area and volume, grouping to calculate, perimeters and areas, magic shapes, table reasoning, patterns and calendars, meeting and catching up, model drawing, age problems, repeating patterns, intervals, working backwards, passing the ball, one-stroke routes, counting shapes, making numbers and overlapping groups.
 
 **Secondary 1** (`#/s1`): complete. 6 chapters, 37 pages (24 topics, 7 method pages, 5 investigations and a Challenge Space), 428 questions including 6 self-check proofs, following the Sec 1 problem-solving workbook's sequence: real numbers (number lines, comparing, clever calculation, absolute value, new definitions, flowcharts and number bases, square and cube roots), algebraic expressions and patterns, linear and simultaneous equations, linear inequalities, geometry basics (cube nets, segments, angles, parallel lines, Euler's formula) and the coordinate plane. Each topic is split into question types: a worked example revealed step by step with a "why" note beside each step, then follow-ups, then Topic Practice ending in an Exam Style band. Pages beyond the Sec 1 syllabus carry a tag ("Sec 2 topic", "Beyond Sec 1").
+
+**Secondary 3** (`#/s3`): in progress. 8 chapters planned (37 pages: 25 topics, 6 method pages, 5 investigations and a Challenge Space), following the Sec 3 problem-solving workbook's sequence: quadratic equations, quadratic functions, inverse proportion graphs, rotation, circles, similarity, trigonometry and new-style problems. Ready now: Chapter 1, Quadratic Equations (the discriminant, sum and product of roots, quadratic equations in real life). Every topic opens with a real Singapore puzzle to try before the method, has explorers to drag, and includes 21st Century Competencies tasks. Topics from Additional Mathematics or beyond O-level carry a tag ("A-Math topic", "Beyond O-level").
 
 **Primary 4** (`#/p4`): all 13 units are complete, with 28 topics and about 280 practice questions.
 
@@ -40,6 +42,7 @@ A plain static site, with no build step.
 python3 -m http.server   # then open http://localhost:8000
 node tests.mjs           # checks every answer key against the site's own checker
 for f in tools/verify/*.py tools/verify/p3/*.py tools/verify/p5/*.py tools/verify/p6/*.py; do python3 $f | tail -1; done   # independent recomputation
+for f in tools/verify/s3/ch*.py; do PYTHONDONTWRITEBYTECODE=1 python3 $f | tail -1; done   # Sec 3 (needs sympy)
 ```
 Content lives in `js/content/unitN.js` (P4), `js/content/p1/unitN.js` (P1), `js/content/p2/unitN.js` (P2), `js/content/p3/unitN.js` (P3), `js/content/p5/unitN.js` (P5), `js/content/p6/unitN.js` (P6) and `js/content/s1/` (Sec 1). SVG drawings (Leo and the maths diagrams) are in `js/art.js` and the unit files; AI illustrations are in `img/p1/`, `img/p2/`, `img/p3/`, `img/p4/`, `img/p5/`, `img/p6/` and `img/s1/`. The old P4 SVG scenes are kept in `img/p4/svg-backup/`. See `AUTHORING.md` before adding content.
 

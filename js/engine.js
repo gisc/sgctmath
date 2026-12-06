@@ -1,4 +1,4 @@
-import { fmt, parseNum, sameNum, norm, parseSet, sameSet, parsePair, parseIneq, sameIneq, showIneq, parseExpr, sameExpr } from './format.js';
+import { fmt, parseNum, parseVal, sameNum, norm, parseSet, sameSet, parsePair, parseIneq, sameIneq, showIneq, parseExpr, sameExpr } from './format.js';
 import { getQ, setQ } from './store.js';
 import { leoFace } from './art.js';
 
@@ -36,18 +36,21 @@ export function unreducedPair(q, resp) {
 export function answerText(b) {
   if (b.kind === 'set') return [].concat(b.answer).map(String).join(' or ');
   if (b.kind === 'pair') return `(${b.answer[0]}, ${b.answer[1]})`;
-  if (b.kind === 'ineq' || b.kind === 'expr') return [].concat(b.answer)[0];
+  if (b.kind === 'ineq' || b.kind === 'expr' || b.kind === 'exact') return [].concat(b.answer)[0];
   return [].concat(b.answer)[0];
 }
 export function answerShow(b) {
   const t = String(answerText(b));
   if (b.show) return b.show;
   if (b.kind === 'ineq') return showIneq(parseIneq(t));
+  if (b.kind === 'exact') return t.replace(/sqrt/g, '√').replace(/pi/g, 'π').replace(/-/g, '−').replace(/\*/g, '×');
   return t.replace(/-/g, '−').replace(/\*/g, '×');
 }
 export function checkBlank(b, val) {
-  if (b.kind === 'set') return sameSet(parseSet(val), [].concat(b.answer).map(a => typeof a === 'number' ? a : parseNum(a)));
-  if (b.kind === 'pair') { const p = parsePair(val); return !!p && sameNum(p[0], parseNum(b.answer[0])) && sameNum(p[1], parseNum(b.answer[1])); }
+  if (b.kind === 'set') return sameSet(parseSet(val), [].concat(b.answer).map(a => typeof a === 'number' ? a : parseVal(a)));
+  if (b.kind === 'pair') { const p = parsePair(val); return !!p && sameNum(p[0], parseVal(b.answer[0])) && sameNum(p[1], parseVal(b.answer[1])); }
+  // exact: a number that may be typed with surds or π (2√3, 2sqrt3, 3pi, (1+√5)/2); no letters allowed
+  if (b.kind === 'exact') { const v = parseVal(val); return isFinite(v) && [].concat(b.answer).some(a => sameNum(v, typeof a === 'number' ? a : parseVal(a))); }
   if (b.kind === 'ineq') return [].concat(b.answer).some(a => sameIneq(parseIneq(val), parseIneq(a)));
   if (b.kind === 'expr') {
     if (b.simplified && /[()]/.test(String(val))) return false;
@@ -146,7 +149,7 @@ export function renderQuestion(q, n, topicId, onChange) {
     body.append(h('textarea', { class: 'proof-box', rows: '5', 'aria-label': 'Write your working or proof here', placeholder: 'Write your argument here first. Then reveal the model answer and tick off what you covered.' }));
   } else if (q.type === 'blanks') {
     body.append(h('div', { class: 'blanks' }, renderTemplate(q.template, q.blanks)));
-    const HELP = { set: 'For more than one answer, type them all, e.g. <code>3 or -5</code>.', pair: 'Type a pair like <code>(2, -1)</code>.', ineq: 'Type an inequality like <code>m &lt; 2</code> or <code>-1 &lt;= x &lt; 3</code> (use &lt;= for ≤).', expr: 'Type an expression like <code>3x - 4</code> or <code>a^2 + 2ab</code>.' };
+    const HELP = { exact: 'Type square roots and π like <code>2√3</code>, <code>2sqrt3</code>, <code>(1+sqrt5)/2</code> or <code>3pi</code>.', set: 'For more than one answer, type them all, e.g. <code>3 or -5</code>.', pair: 'Type a pair like <code>(2, -1)</code>.', ineq: 'Type an inequality like <code>m &lt; 2</code> or <code>-1 &lt;= x &lt; 3</code> (use &lt;= for ≤).', expr: 'Type an expression like <code>3x - 4</code> or <code>a^2 + 2ab</code>.' };
     const kinds = [...new Set(q.blanks.map(b => b.kind).filter(k => HELP[k]))];
     if (kinds.length) body.append(h('p', { class: 'q-sub fmt-help' }, '<small>' + kinds.map(k => HELP[k]).join(' ') + '</small>'));
     body.querySelectorAll('.blank').forEach(i => {

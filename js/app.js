@@ -6,6 +6,7 @@ import { PARTS as P1_PARTS, UNITS as P1_UNITS } from './content/p1/catalog.js';
 import { PARTS as P2_PARTS, UNITS as P2_UNITS } from './content/p2/catalog.js';
 import { PARTS as S1_PARTS, UNITS as S1_UNITS } from './content/s1/catalog.js';
 import { PARTS as S2_PARTS, UNITS as S2_UNITS } from './content/s2/catalog.js';
+import { PARTS as S3_PARTS, UNITS as S3_UNITS } from './content/s3/catalog.js';
 import { TOPICS } from './content/index.js';
 import { fmt } from './format.js';
 import { renderQuestion, renderTemplate, checkBlank } from './engine.js';
@@ -26,12 +27,13 @@ const LEVELS = {
   p6: { key: 'p6', label: 'Primary 6', home: '#/p6', parts: P6_PARTS, units: P6_UNITS },
   s1: { key: 's1', label: 'Secondary 1', home: '#/s1', parts: S1_PARTS, units: S1_UNITS, sec: true },
   s2: { key: 's2', label: 'Secondary 2', home: '#/s2', parts: S2_PARTS, units: S2_UNITS, sec: true },
+  s3: { key: 's3', label: 'Secondary 3', home: '#/s3', parts: S3_PARTS, units: S3_UNITS, sec: true },
 };
 const allTopics = Object.values(LEVELS).flatMap(L => L.units.flatMap(u => u.topics.map(t => ({ ...t, unit: u, level: L.key }))));
 let current = LEVELS.p4;
 function setLevel(L) {
   current = L;
-  document.querySelector('.brand-text small').textContent = L ? L.label : 'P1 to Sec 2';
+  document.querySelector('.brand-text small').textContent = L ? L.label : 'P1 to Sec 3';
   document.querySelector('.topnav a').setAttribute('href', '#/');
   document.body.dataset.level = L ? L.key : 'all';
 }
@@ -52,6 +54,7 @@ function route() {
   else if (page === 'p6') { setLevel(LEVELS.p6); renderHome(); }
   else if (page === 's1') { setLevel(LEVELS.s1); renderHome(); }
   else if (page === 's2') { setLevel(LEVELS.s2); renderHome(); }
+  else if (page === 's3') { setLevel(LEVELS.s3); renderHome(); }
   else if (page === 'p4') { setLevel(LEVELS.p4); renderHome(); }
   else { setLevel(null); renderIndex(); }
   const here = page === 'progress' || page === 'about' ? '#/' + page : (page === 't' ? null : '#/');
@@ -76,14 +79,14 @@ function topicLink(t) {
 const bareTitle = s => String(s).replace(/^(Maths Story|Maths in Life|Method|Investigation): /, '');
 const topicLabel = t => (t.feature ? (FEAT_LABEL[t.n] || t.n) + ': ' : 'Topic ' + t.n + ': ') + bareTitle(t.title);
 function renderIndex() {
-  document.title = 'SG Maths Thinkers · Primary 1 to Secondary 2';
+  document.title = 'SG Maths Thinkers · Primary 1 to Secondary 3';
   const ready = Object.values(LEVELS).map(L => ({ L, topics: allTopics.filter(t => t.level === L.key && TOPICS[t.id]) }));
   const opts = L => ready.find(r => r.L === L).topics.map(t => `<option value="${t.id}">${(t.unit.kicker || 'Unit ' + t.unit.id) + ' · ' + topicLabel(t)}</option>`).join('');
   main.innerHTML = `
   <section class="hero hero-index">
     <div>
       <h1>Choose where to <span>start.</span></h1>
-      <p>Maths-thinking practice from <b>Primary 1</b> to <b>Secondary 2</b>, set around Singapore. Pick any level, then jump straight to any topic: you do not have to begin at Topic 1.</p>
+      <p>Maths-thinking practice from <b>Primary 1</b> to <b>Secondary 3</b>, set around Singapore. Pick any level, then jump straight to any topic: you do not have to begin at Topic 1.</p>
       <form class="picker" id="picker">
         <label>Level <select id="pkLevel">${Object.values(LEVELS).map(L => `<option value="${L.key}">${L.label}</option>`).join('')}</select></label>
         <label>Topic <select id="pkTopic">${opts(LEVELS.p1)}</select></label>
@@ -110,7 +113,16 @@ function renderHome() {
   const L = current;
   document.title = `SG Maths Thinkers · ${L.label}`;
   const first = allTopics.find(t => t.level === L.key && TOPICS[t.id]);
-  const hero = L.key === 's2' ? `
+  const hero = L.key === 's3' ? `
+  <section class="hero hero-s3">
+    <div>
+      <h1>Secondary 3: <span>see why it works.</span></h1>
+      <p>Wei Ming, Aisyah, Arjun and Chloe are in Sec 3 now, and Leo still drops by. Each topic opens with a real puzzle, asks you to <b>try first</b>, then breaks the ideas into <b>question types</b>: a worked example, an explorer to play with, and follow-ups. Pages marked <b>A-Math topic</b>, <b>Sec 4 topic</b> or <b>Beyond O-level</b> go further than this year's Mathematics syllabus.</p>
+      ${first ? `<a class="btn coral" href="#/t/${first.id}">Start with Topic ${first.n} →</a>` : ''}
+      <a class="btn alt" href="#/about" style="margin-left:6px">For parents &amp; teachers</a>
+    </div>
+    <div class="hero-art hero-photo">${S3_HERO ? `<img src="img/s3/hero.webp" width="1200" height="675" alt="${S3_HERO}">` : ''}<div class="hero-leo float">${A.svg('-80 -70 160 200', A.leo({ pose: 'wave', mood: 'happy' }), 'Leo the lion cub')}</div></div>
+  </section>` : L.key === 's2' ? `
   <section class="hero hero-s2">
     <div>
       <h1>Secondary 2: <span>prove it, then use it.</span></h1>
@@ -439,6 +451,7 @@ function mountHook(t, update) {
   if (h.decide) main.querySelector('#hookQ').append(renderQuestion(h.decide, '★', t.id, update));
 }
 const S2_HERO = 'Four Sec 2 pupils at a D&T workshop bench fit triangular acrylic panels into a bamboo frame, with sketchbooks of triangles and a set square, HDB blocks outside the window';
+const S3_HERO = '';
 const S1_HERO = 'Wei Ming, Aisyah, Arjun and Chloe sit round a library table with paper cubes, a cut-out net, set squares and open sketchbooks, HDB blocks outside the window';
 
 // AI illustration: { src, alt, w, h }
@@ -478,7 +491,7 @@ function renderAbout() {
   document.title = 'For Parents & Teachers · SG Maths Thinkers';
   main.innerHTML = `<div class="card">
   <h1>For parents &amp; teachers</h1>
-  <p><b>SG Maths Thinkers</b> is free, interactive enrichment practice for pupils from <b>Primary 1</b> to <b>Secondary 2</b>. Each level's topic sequence follows a popular maths-thinking workbook, but every explanation, question and story here is <b>original</b> and set in everyday Singapore life. Secondary 1 and Secondary 2 follow problem-solving workbooks organised by question types, with worked examples, exam-style practice and self-check proofs. The scene illustrations at every level, from Primary 1 to Secondary 2, are AI-generated; Leo the lion cub and all maths diagrams are hand-drawn, and every diagram is drawn to match the numbers in its question.</p>
+  <p><b>SG Maths Thinkers</b> is free, interactive enrichment practice for pupils from <b>Primary 1</b> to <b>Secondary 3</b>. Each level's topic sequence follows a popular maths-thinking workbook, but every explanation, question and story here is <b>original</b> and set in everyday Singapore life. The secondary levels follow problem-solving workbooks organised by question types, with worked examples, exam-style practice and self-check proofs; Secondary 2 and Secondary 3 also open each topic with a real puzzle to try before any method, and mark topics that go beyond the syllabus. The scene illustrations at every level, from Primary 1 to Secondary 2, are AI-generated; Leo the lion cub and all maths diagrams are hand-drawn, and every diagram is drawn to match the numbers in its question.</p>
   <h3>How it works</h3>
   <ul>
     <li><b>Let's Explore</b>: a short worked example, revealed one step at a time, so children think before they see the next step.</li>

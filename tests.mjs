@@ -52,7 +52,10 @@ const pc = [[{ answer: 0.625 }, '.625', true], [{ answer: 0.625 }, '5/8', true],
 pc.push([{ kind: 'set', answer: [3, 5] }, '5 or 3', true], [{ kind: 'set', answer: [3, 5] }, '3', false], [{ kind: 'set', answer: [-0.5, 4] }, 'x=-1/2, x=4', true],
   [{ kind: 'pair', answer: [2, -1] }, '(2, −1)', true], [{ kind: 'pair', answer: [2, -1] }, '(-1, 2)', false],
   [{ kind: 'ineq', answer: 'm<2' }, '2>m', true], [{ kind: 'ineq', answer: 'm<2' }, 'm<=2', false], [{ kind: 'ineq', answer: '-1<=x<3' }, '-1 ≤ x < 3', true],
-  [{ kind: 'expr', answer: '3x-4' }, '-(4-3x)', true], [{ kind: 'expr', answer: '3x-4', simplified: true }, '-(4-3x)', false], [{ kind: 'expr', answer: '3x-4' }, '3x+4', false]);
+  [{ kind: 'expr', answer: '3x-4' }, '-(4-3x)', true], [{ kind: 'expr', answer: '3x-4', simplified: true }, '-(4-3x)', false], [{ kind: 'expr', answer: '3x-4' }, '3x+4', false],
+  [{ kind: 'exact', answer: '2√6' }, '2sqrt6', true], [{ kind: 'exact', answer: '2√6' }, '√24', true], [{ kind: 'exact', answer: '2√6' }, '4.9', false], [{ kind: 'exact', answer: '2√6' }, '2x', false],
+  [{ kind: 'exact', answer: '2-√3' }, '2 − √3', true], [{ kind: 'exact', answer: '3π' }, '3pi', true], [{ kind: 'set', answer: ['1+√2', '1-√2'] }, '1-sqrt2 or 1+sqrt2', true],
+  [{ kind: 'pair', answer: ['√3', 1] }, '(sqrt3, 1)', true], [{ kind: 'ineq', answer: 'k>-9/4' }, 'k > -2.25', true]);
 for (const [b, v, exp] of pc) if (checkBlank(b, v) !== exp) { bad++; console.log('PARSER FAIL', b, v); }
 console.log(`${n} questions checked, ${bad} problems`);
 process.exit(bad ? 1 : 0);
