@@ -57,7 +57,7 @@ const s2t02 = {
       head: 'Now say it with the area formula',
       intro: 'Let the height of A above BC be <i>h</i> m. Type each area; a tick appears when your expression matches.',
       rows: [{ label: 'A plot whose base on BC is <i>x</i> m:', answer: 'xh/2', show: 'xh/2' }, { label: 'The whole plot ABC:', answer: '6h', show: '6h' }],
-      after: '<b>Same height:</b> every plot reaches up to A, so area = ' + F(1, 2) + '<i>x h</i> grows in step with the base <i>x</i>. Equal areas need equal bases: <b>4 m, 4 m and 4 m</b>, so the fences meet BC 4 m and 8 m from B.<br>Equal angles at A would give the middle plot more area than it should, as Chloe suspected.',
+      after: '<b>Same height:</b> every plot reaches up to A, so area = ' + F(1, 2) + '<i>x h</i> grows in step with the base <i>x</i>. Equal areas need equal bases: <b>4 m, 4 m and 4 m</b>, so the fences meet BC 4 m and 8 m from B.<br>Equal angles at A do not give equal areas: here they would give plots of about 16.5 m², 16.0 m² and 21.4 m², so Chloe was right to be unsure.',
     },
     decide: { id: 'hook', level: 1, type: 'blanks', prompt: 'The whole plot has an area of 54 m². With the fences 4 m and 8 m from B, how much area does each class get?', template: '{0} m²', blanks: [{ answer: 18 }],
       hint: 'Each plot has a third of the base, and the same height.', solution: ['Each base is 4 m, a third of 12 m, so each area is a third of 54 m² = <b>18 m²</b>.'] },
