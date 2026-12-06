@@ -129,9 +129,11 @@ const t23 = {
   title: 'Page Number Problems',
   intro: 'How many digits does it take to number every page of a book? Instead of counting one by one, split the pages into groups, count each group, and <b>add</b>. That is the <b>addition principle</b>!',
   skills: ['Splitting into cases', 'Place value', 'Working backwards'],
+  img: { src: 'img/p4/t23-banner.webp', alt: 'Rows of letterboxes at an HDB void deck' },
   art: t23art,
   explore: {
     setup: 'At an HDB block in Punggol, the void deck has <b>128</b> new letterboxes, numbered 1 to 128. Uncle Hassan from the Residents\' Committee will number them with digit stickers, one sticker for each digit. So letterbox 7 needs 1 sticker, and letterbox 25 needs 2 stickers.',
+    img: { src: 'img/p4/t23-explore.webp', alt: 'Uncle Hassan sticking labels on the letterboxes while Arjun and Aisyah watch' },
     art: exploreArt,
     steps: [
       { who: 'arjun', mood: 'think', text: 'How many stickers must Uncle Hassan buy? Do we have to write 1, 2, 3, … all the way to 128 and count every digit?' },

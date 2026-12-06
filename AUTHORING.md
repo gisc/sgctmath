@@ -139,3 +139,9 @@ Same as P2 (section 11), with these differences.
 - **Getting pictures out of Canva:** downloads from `export-download.canva.com` are blocked in the workspace. The reliable route is the desktop browser pane: open the export URL, run a script in the page that draws the PNG on a canvas, saves it as a 1200-px WebP download, then copy it from Downloads into the connected WDY folder and stage it. Export links expire after a few hours, so export again (one page at a time is fine) if a link returns 403.
 - **Painting out text:** use OpenCV inpainting (`cv2.inpaint`, Telea) for small marks on plain or patterned areas, and a feathered patch copied from just beside the mark for larger areas such as the corner sparkle watermark. Keep the untouched originals in a scratch folder so each fix starts clean.
 
+
+## 13. Primary 4 illustrations (added 2026-12-06)
+P4 now matches the other levels: each topic has an AI `img` banner and `explore.img` scene in `img/p4/` (plus `img/p4/hero.webp`), made with the same Canva pipeline as section 12.
+- The old SVGs are backed up in `img/p4/svg-backup/` (see its README). Banner `art()` code is kept as a fallback.
+- Explore SVGs that carry maths (menus, prices, number cards, diagrams, the relay board, the attendance clues) still show next to the story as `explore.art`. Purely decorative scenes were renamed `explore.svgArt` and no longer render.
+- Downloads from `export-download.canva.com` are blocked both in the cloud workspace and in the device shell. Export the pages as one PDF and have a Remote Control session on Gi's PC save it into the WDY folder, then extract the page images with PyMuPDF.

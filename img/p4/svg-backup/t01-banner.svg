@@ -1,0 +1,26 @@
+<svg viewBox="0 0 360 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A 1-litre bottle of bandung shared among 4 cups and among 3 cups" ><title>A 1-litre bottle of bandung shared among 4 cups and among 3 cups</title>
+    <rect width="360" height="210" rx="20" fill="#fff0f5"/>
+    <g transform="translate(24 50)"><path d="M14 0 h20 v14 q14 8 14 26 v66 q0 10 -10 10 h-32 q-10 0 -10 -10 v-66 q0 -18 14 -26z" fill="#fff" stroke="#23304a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M3 50 h42 v56 q0 7 -7 7 h-28 q-7 0 -7 -7z" fill="#ff8fb1"/><path d="M14 0 h20 v14 q14 8 14 26 v66 q0 10 -10 10 h-32 q-10 0 -10 -10 v-66 q0 -18 14 -26z" fill="none" stroke="#23304a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="12" y="-8" width="24" height="10" rx="3" fill="#0f9d94" stroke="#23304a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="6" y="62" width="36" height="22" rx="5" fill="#fff"/><text x="24" y="78" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="14" fill="#23304a">1 L</text></g>
+    <text x="100" y="40" font-family="Baloo 2, sans-serif" font-weight="800" font-size="17" fill="#23304a">4 friends</text>
+    <defs><clipPath id="cup1"><path d="M98 52 h40 l-5 56 h-30z"/></clipPath></defs><path d="M98 52 h40 l-5 56 h-30z" fill="#fff"/>
+    <rect x="96" y="80" width="44" height="30" fill="#ff8fb1" clip-path="url(#cup1)"/>
+    <path d="M98 52 h40 l-5 56 h-30z" fill="none" stroke="#23304a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><defs><clipPath id="cup2"><path d="M148 52 h40 l-5 56 h-30z"/></clipPath></defs><path d="M148 52 h40 l-5 56 h-30z" fill="#fff"/>
+    <rect x="146" y="80" width="44" height="30" fill="#ff8fb1" clip-path="url(#cup2)"/>
+    <path d="M148 52 h40 l-5 56 h-30z" fill="none" stroke="#23304a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><defs><clipPath id="cup3"><path d="M198 52 h40 l-5 56 h-30z"/></clipPath></defs><path d="M198 52 h40 l-5 56 h-30z" fill="#fff"/>
+    <rect x="196" y="80" width="44" height="30" fill="#ff8fb1" clip-path="url(#cup3)"/>
+    <path d="M198 52 h40 l-5 56 h-30z" fill="none" stroke="#23304a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><defs><clipPath id="cup4"><path d="M248 52 h40 l-5 56 h-30z"/></clipPath></defs><path d="M248 52 h40 l-5 56 h-30z" fill="#fff"/>
+    <rect x="246" y="80" width="44" height="30" fill="#ff8fb1" clip-path="url(#cup4)"/>
+    <path d="M248 52 h40 l-5 56 h-30z" fill="none" stroke="#23304a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="100" y="135" font-family="Nunito, sans-serif" font-weight="800" font-size="15" fill="#0f7a73">0.25 L each ✓ stops</text>
+    <text x="100" y="158" font-family="Baloo 2, sans-serif" font-weight="800" font-size="17" fill="#23304a">3 friends</text>
+    <defs><clipPath id="cup5"><path d="M98 165 h34 l-5 34 h-24z"/></clipPath></defs><path d="M98 165 h34 l-5 34 h-24z" fill="#fff"/>
+    <rect x="96" y="176.56" width="38" height="24.44" fill="#ff8fb1" clip-path="url(#cup5)"/>
+    <path d="M98 165 h34 l-5 34 h-24z" fill="none" stroke="#23304a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><defs><clipPath id="cup6"><path d="M148 165 h34 l-5 34 h-24z"/></clipPath></defs><path d="M148 165 h34 l-5 34 h-24z" fill="#fff"/>
+    <rect x="146" y="176.56" width="38" height="24.44" fill="#ff8fb1" clip-path="url(#cup6)"/>
+    <path d="M148 165 h34 l-5 34 h-24z" fill="none" stroke="#23304a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><defs><clipPath id="cup7"><path d="M198 165 h34 l-5 34 h-24z"/></clipPath></defs><path d="M198 165 h34 l-5 34 h-24z" fill="#fff"/>
+    <rect x="196" y="176.56" width="38" height="24.44" fill="#ff8fb1" clip-path="url(#cup7)"/>
+    <path d="M198 165 h34 l-5 34 h-24z" fill="none" stroke="#23304a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="262" y="190" font-family="Nunito, sans-serif" font-weight="800" font-size="15" fill="#d6453a">0.333… L ∞</text></svg>

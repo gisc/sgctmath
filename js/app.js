@@ -161,14 +161,14 @@ function renderHome() {
     </div>
     <div class="hero-art hero-photo"><img src="img/p5/hero.webp" width="1200" height="676" alt="Four pupils in school uniform solving number puzzles at a round stone table in an HDB void deck"><div class="hero-leo float">${A.svg('-80 -70 160 200', A.leo({ pose: 'wave', mood: 'happy' }), 'Leo the lion cub')}</div></div>
   </section>` : `
-  <section class="hero">
+  <section class="hero hero-p4">
     <div>
       <h1>Think like a <span>maths detective!</span></h1>
       <p>Join Leo the lion cub and friends for puzzles set around Singapore: hawker centres, the MRT and more. Every question checks your answer straight away, gives hints, and shows you how to solve it.</p>
       <a class="btn coral" href="#/t/${first.id}">Start with Topic 1 →</a>
       <a class="btn alt" href="#/about" style="margin-left:6px">For parents &amp; teachers</a>
     </div>
-    <div class="hero-art">${A.heroScene()}</div>
+    <div class="hero-art hero-photo"><img src="img/p4/hero.webp" width="1200" height="675" alt="${HERO4_ALT}"><div class="hero-leo float">${A.svg('-80 -70 160 200', A.leo({ pose: 'wave', mood: 'happy' }), 'Leo the lion cub')}</div></div>
   </section>`;
   main.innerHTML = `${levelSwitch()}${hero}
   ${L.parts.map(p => `
@@ -344,6 +344,7 @@ function renderTypesPage(t, meta, label, prev, next) {
 const S1_HERO = 'Wei Ming, Aisyah, Arjun and Chloe sit round a library table with paper cubes, a cut-out net, set squares and open sketchbooks, HDB blocks outside the window';
 
 // AI illustration: { src, alt, w, h }
+const HERO4_ALT = 'Wei Ming, Aisyah, Arjun and Chloe solving maths puzzles together at a picnic table under a tree near HDB blocks';
 const HERO1_ALT = 'Leo the lion cub sits on a picnic mat in a park near HDB blocks with Wei Ming, Aisyah, Chloe and Arjun, among towers of coloured blocks, shapes and a toy balance.';
 const HERO2_ALT = 'Leo the lion cub builds a tower of coloured blocks with Wei Ming, Aisyah, Arjun and Chloe in a school courtyard beside a dragon playground.';
 const HERO3_ALT = 'Four pupils in school uniform playing hopscotch on a grid of coloured shapes in a park beside HDB flats';
