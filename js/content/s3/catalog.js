@@ -64,7 +64,7 @@ export const UNITS = [
       { id: 's3M4', n: 'Method', title: 'Method: The A and 8 Shapes', feature: true },
       { id: 's3M5', n: 'Method', title: 'Method: Shared Angles and Three Equal Angles', feature: true },
       { id: 's3M6', n: 'Method', title: 'Method: Hand-in-Hand Figures', feature: true },
-      { id: 's3E3', n: 'Explore', title: 'Investigation: The Midpoint Quadrilateral', feature: true },
+      { id: 's3E3', n: 'Explore', title: 'Investigation: The Remarkable Quadrilateral', feature: true },
     ] },
   { id: 10, part: 'C7', kicker: 'Chapter 7', title: 'Question Types', chapter: 'Trigonometry', icon: 'geometry', color: '#e0564a',
     topics: [

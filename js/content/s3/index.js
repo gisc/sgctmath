@@ -16,7 +16,14 @@ import ch5b from './ch5b.js';
 import ch5c from './ch5c.js';
 import ch5d from './ch5d.js';
 import ch5e from './ch5e.js';
-const RAW = { ...ch1a, ...ch1b, ...ch1c, ...ch2a, ...ch2b, ...ch2c, ...ch2d, ...ch2e, ...ch3a, ...ch3b, ...ch3c, ...ch3d, ...ch4, ...ch5a, ...ch5b, ...ch5c, ...ch5d, ...ch5e };
+import ch6a from './ch6a.js';
+import ch6b from './ch6b.js';
+import ch6c from './ch6c.js';
+import ch6d from './ch6d.js';
+import ch6e from './ch6e.js';
+import ch6f from './ch6f.js';
+import ch6g from './ch6g.js';
+const RAW = { ...ch1a, ...ch1b, ...ch1c, ...ch2a, ...ch2b, ...ch2c, ...ch2d, ...ch2e, ...ch3a, ...ch3b, ...ch3c, ...ch3d, ...ch4, ...ch5a, ...ch5b, ...ch5c, ...ch5d, ...ch5e, ...ch6a, ...ch6b, ...ch6c, ...ch6d, ...ch6e, ...ch6f, ...ch6g };
 
 // Pictures (AI-generated, no text). Chapter banners go on each chapter's topic and method pages; investigations and the Challenge have their own scenes.
 const BANNER = {};
@@ -26,6 +33,7 @@ const CHAPTER = {
   ch3: ['s3t08', 's3t09', 's3t10', 's3M1'],
   ch4: ['s3M2', 's3M3'],
   ch5: ['s3t11', 's3t12', 's3t13', 's3t14'],
+  ch6: ['s3t15', 's3t16', 's3t17', 's3M4', 's3M5', 's3M6'],
 };
 const SCENE = {};
 for (const [ch, ids] of Object.entries(CHAPTER)) for (const id of ids) if (BANNER[ch] && RAW[id] && !RAW[id].img) RAW[id].img = { src: `img/s3/${ch}.webp`, alt: BANNER[ch] };
