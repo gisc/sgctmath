@@ -29,7 +29,7 @@ const s3t06 = {
       slider: { min: -2, max: 5, step: 1, value: 2, label: 'Moved right by', unit: '' },
       view: h => ({
         svg: plane({ x0: -3, x1: 14, y0: -1, y1: 10, s: 24, xt: 2, yt: 2, curves: [{ f: jump(0), from: 0, to: 8, color: '#9aa3c7', dash: true }, { f: jump(h), from: h, to: h + 8, color: '#4b4fc9' }], pts: [{ x: 4 + h, y: 8, label: `(${sg(4 + h)}, 8)`, d: 'n', color: '#ff6b5b' }], grid: false, drag: { min: -2, max: 5 }, maxw: 460, label: 'The jump curve slid along the x-axis' }),
-        readout: `Moved ${sg(h)} to the right: <i>y</i> = −0.5(<i>x</i> − ${h < 0 ? '(' + sg(h) + ')' : h})² + 4(<i>x</i> − ${h < 0 ? '(' + sg(h) + ')' : h}). Top at (<b>${sg(4 + h)}</b>, 8).`,
+        readout: `Moved ${h < 0 ? sg(-h) + ' to the left' : h + ' to the right'}: <i>y</i> = −0.5(<i>x</i> − ${h < 0 ? '(' + sg(h) + ')' : h})² + 4(<i>x</i> − ${h < 0 ? '(' + sg(h) + ')' : h}). Top at (<b>${sg(4 + h)}</b>, 8).`,
         note: h === 3 ? 'Each new point at <i>x</i> has the height the old jump had at <i>x</i> − 3. That is why <i>x</i> is replaced by <i>x</i> − 3.' : h < 0 ? 'Moving left: <i>x</i> − (−2) = <i>x</i> + 2.' : '',
       }),
     },

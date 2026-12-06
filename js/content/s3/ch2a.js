@@ -42,7 +42,7 @@ const s3t04 = {
         const h = bv / 0.5, k = 1 + bv * bv;
         return {
           svg: plane({ x0: -9, x1: 9, y0: -1, y1: 6, sx: 22, sy: 26, xt: 2, curves: [{ f: x => -0.25 * x * x + bv * x + 1, color: '#4b4fc9' }], lines: [{ x: h, color: '#7b61ff', text: 'x = ' + sg(h) }], pts: [{ x: 0, y: 1, label: '(0, 1)', d: 'w' }, { x: h, y: k, color: '#ff6b5b', label: 'top', d: 'n' }], maxw: 440, label: `Graph of y = −0.25x² + ${bv}x + 1` }),
-          readout: `Axis of symmetry: <i>x</i> = −[[f:b/2a]] = −${sg(bv)} ÷ (2 × −0.25) = <b>${sg(h)}</b>. The top is ${h > 0 ? 'in front of' : h < 0 ? 'behind' : 'right above'} the launcher.`.replace('[[f:b/2a]]', 'b/(2a)'),
+          readout: `Axis of symmetry: <i>x</i> = −[[f:b/2a]] = −${bv < 0 ? '(' + sg(bv) + ')' : sg(bv)} ÷ (2 × (−0.25)) = <b>${sg(h)}</b>. The top is ${h > 0 ? 'in front of' : h < 0 ? 'behind' : 'right above'} the launcher.`.replace('[[f:b/2a]]', 'b/(2a)'),
           note: bv === 2 ? 'b = 2 puts the top 4 m in front, as in the video: with a &lt; 0, a <b>positive</b> b moves the top to the right.' : bv === 0 ? 'b = 0: the top is on the y-axis. The sign of b tells you which side of the y-axis the top is on.' : '',
         };
       },

@@ -6,6 +6,7 @@ const X = '<i>x</i>', Y = '<i>y</i>', M = '<i>m</i>', K = '<i>k</i>', Tt = '<i>t
 const num = v => { const n = parseNum(v); return typeof n === 'number' ? n : NaN; };
 const r2 = v => Math.round(v * 100) / 100;
 const sg = v => (v < 0 ? '−' + r2(-v) : String(r2(v)));
+const pr = v => (v < 0 ? '(' + sg(v) + ')' : sg(v));
 
 const s3t05 = {
   id: 's3t05',
@@ -101,7 +102,7 @@ const s3t05 = {
           const y = x * x - x - 6;
           return {
             svg: plane({ x0: -4.5, x1: 5.5, y0: -8.5, y1: 15, sx: 30, sy: 9, xt: 1, yt: 5, curves: [{ f: v => v * v - v - 6, color: '#4b4fc9' }], pts: [{ x, y, color: y < 0 ? '#3dbb6b' : '#ff6b5b', label: sg(y), d: x > 2 ? 'w' : 'e' }], lines: [{ x, color: y < 0 ? '#3dbb6b' : '#ff6b5b' }], grid: false, drag: { min: -4, max: 5 }, maxw: 400, label: 'Graph of y = x² − x − 6 with the chosen x marked' }),
-            readout: `${sg(x)}² − ${sg(x)} − 6 = <b>${sg(y)}</b>: ` + (y < 0 ? 'negative ✓' : y === 0 ? 'zero, so "&lt; 0" fails' : 'positive ✗'),
+            readout: `${pr(x)}² − ${pr(x)} − 6 = <b>${sg(y)}</b>: ` + (y < 0 ? 'negative ✓' : y === 0 ? 'zero, so "&lt; 0" fails' : 'positive ✗'),
             note: y === 0 ? 'A root: the boundary of the answer, not part of it (the inequality is strict).' : '',
           };
         },
