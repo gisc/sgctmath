@@ -21,10 +21,10 @@ const s3E2 = {
           { why: '∠CED is an exterior angle of triangle ADE.', text: '∠CED = ∠CAD + ∠ADE > ∠CAD.' },
           { why: 'So:', text: '<b>∠CBD > ∠CAD</b>: pass to Wei Ming.' },
         ],
-        tip: 'Every point on the same arc sees CD at the same angle. Points inside the circle see it at a bigger angle, and points outside at a smaller one.',
+        tip: 'Every point on the same arc sees CD at the same angle. On that side of CD, points inside the circle see it at a bigger angle, and points outside at a smaller one. (On the other side of CD the comparison is with the other arc.)',
       },
       practice: [
-        { id: '1a', level: 1, type: 'mcq', prompt: 'Sailors use a "danger angle". Hidden rocks lie inside a circle through two lighthouses A and B. From any point C on the far arc, ∠ACB is the danger angle. A ship P is safely outside the circle. How does ∠APB compare with the danger angle?', options: ['∠APB < ∠ACB', '∠APB = ∠ACB', '∠APB > ∠ACB', 'It depends on where P is'], answer: 0,
+        { id: '1a', level: 1, type: 'mcq', prompt: 'Sailors use a "danger angle". Hidden rocks lie inside a circle through two lighthouses A and B. From any point C on the major arc AB, ∠ACB is the danger angle. A ship P is outside the circle, on the same side of AB as that major arc (the open sea). How does ∠APB compare with the danger angle?', options: ['∠APB < ∠ACB', '∠APB = ∠ACB', '∠APB > ∠ACB', 'It depends on where P is'], answer: 0,
           hint: 'Use the same argument as Task 1, with AP meeting the circle at D.', solution: ['∠ADB = ∠ACB (same arc), and ∠ADB is an exterior angle of triangle BDP, so ∠ADB > ∠APB.', '<b>∠APB < ∠ACB</b>: as long as the measured angle stays below the danger angle, the ship is outside the circle.'] },
       ],
     },
