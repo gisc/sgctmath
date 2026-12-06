@@ -33,7 +33,8 @@ import ch8b from './ch8b.js';
 import ch8c from './ch8c.js';
 import ch8d from './ch8d.js';
 import ch8e from './ch8e.js';
-const RAW = { ...ch1a, ...ch1b, ...ch1c, ...ch2a, ...ch2b, ...ch2c, ...ch2d, ...ch2e, ...ch3a, ...ch3b, ...ch3c, ...ch3d, ...ch4, ...ch5a, ...ch5b, ...ch5c, ...ch5d, ...ch5e, ...ch6a, ...ch6b, ...ch6c, ...ch6d, ...ch6e, ...ch6f, ...ch6g, ...ch7a, ...ch7b, ...ch7c, ...ch7d, ...ch7e, ...ch8a, ...ch8b, ...ch8c, ...ch8d, ...ch8e };
+import cz from './cz.js';
+const RAW = { ...ch1a, ...ch1b, ...ch1c, ...ch2a, ...ch2b, ...ch2c, ...ch2d, ...ch2e, ...ch3a, ...ch3b, ...ch3c, ...ch3d, ...ch4, ...ch5a, ...ch5b, ...ch5c, ...ch5d, ...ch5e, ...ch6a, ...ch6b, ...ch6c, ...ch6d, ...ch6e, ...ch6f, ...ch6g, ...ch7a, ...ch7b, ...ch7c, ...ch7d, ...ch7e, ...ch8a, ...ch8b, ...ch8c, ...ch8d, ...ch8e, ...cz };
 
 // Pictures (AI-generated, no text). Chapter banners go on each chapter's topic and method pages; investigations and the Challenge have their own scenes.
 const BANNER = {};
