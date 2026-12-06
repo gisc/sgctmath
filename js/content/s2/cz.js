@@ -1,0 +1,39 @@
+// S2 Challenge Space — a closing set of hard problems in the spirit of the book's final pages. Original content.
+import { frac } from '../../format.js';
+
+const F = (a, b) => frac(a, b);
+const R = s => `√${s}`;
+
+const s2CZ = {
+  id: 's2CZ',
+  title: 'Challenge Space',
+  beyond: 'Beyond Sec 2',
+  intro: 'The book closes with a handful of hard problems. Here is our own set in the same spirit: making a product as large as possible, counting divisors, surd identities, inequalities by expanding, and a few problems that join this year\'s topics together. Take your time: a clear argument is worth more than a quick answer.',
+  skills: ['Balancing to maximise', 'Surd identities', 'Joining topics'],
+  practiceTitle: 'The Challenge Set',
+  lead: { text: '<b>How to use this page.</b> The proofs carry no stars: write your argument first, then reveal the model answer and tick off the checklist. The answer questions are scored as usual. Work with a friend if you like: explaining your idea out loud is half of solving it.' },
+  types: [],
+  practice: [
+    { id: 'a', level: 3, type: 'blanks', prompt: 'Positive whole numbers A, B, C, D satisfy A + B + C + D ≤ 251, C ≤ 60 and D ≤ 54. What is the largest possible value of the product ABCD?', template: '{0}', blanks: [{ answer: 15202080 }],
+      hint: 'For a fixed sum, a product is largest when the numbers are as equal as possible. Here equal shares (about 63) would break the limits on C and D.', solution: ['Use the whole 251. Equal shares would be about 63, more than C and D may be, so push C and D to their limits: C = 60, D = 54.', 'Then A + B = 137; as equal as possible: A = 68, B = 69.', 'ABCD = 68 × 69 × 60 × 54 = <b>15 202 080</b>. (Lowering C or D to raise A or B only moves the numbers further apart.)'] },
+    { id: 'b', level: 3, think: 'team', type: 'blanks', prompt: 'Put the numbers 1 to 9, each once, as the powers <i>a</i><sub>1</sub>, …, <i>a</i><sub>9</sub> in <i>n</i> = 1<sup><i>a</i><sub>1</sub></sup> × 2<sup><i>a</i><sub>2</sub></sup> × 3<sup><i>a</i><sub>3</sub></sup> × … × 9<sup><i>a</i><sub>9</sub></sup>. How many factors (divisors) can <i>n</i> have at most? (Share the work: try a few arrangements each, then compare.)', template: '{0}', blanks: [{ answer: 70380 }],
+      hint: 'Write <i>n</i> = 2<sup><i>p</i></sup> × 3<sup><i>q</i></sup> × 5<sup><i>a</i><sub>5</sub></sup> × 7<sup><i>a</i><sub>7</sub></sup> with <i>p</i> = <i>a</i><sub>2</sub> + 2<i>a</i><sub>4</sub> + <i>a</i><sub>6</sub> + 3<i>a</i><sub>8</sub> and <i>q</i> = <i>a</i><sub>3</sub> + <i>a</i><sub>6</sub> + 2<i>a</i><sub>9</sub>. The number of factors is (<i>p</i> + 1)(<i>q</i> + 1)(<i>a</i><sub>5</sub> + 1)(<i>a</i><sub>7</sub> + 1). Keep the four brackets balanced.', solution: ['The power 1<sup><i>a</i><sub>1</sub></sup> does nothing, so give it the 1.', 'The brackets for 5 and 7 grow by only 1 per unit, while 8 and 9 multiply their powers by 3 and 2. The best balance (checked by swapping any two powers) is <i>a</i><sub>7</sub> = 9, <i>a</i><sub>5</sub> = 8, <i>a</i><sub>9</sub> = 7, <i>a</i><sub>8</sub> = 6, <i>a</i><sub>6</sub> = 5, <i>a</i><sub>4</sub> = 4, <i>a</i><sub>3</sub> = 3, <i>a</i><sub>2</sub> = 2.', 'Then <i>p</i> = 2 + 8 + 5 + 18 = 33 and <i>q</i> = 3 + 5 + 14 = 22, so the count is 34 × 23 × 9 × 10 = <b>70 380</b>. (A computer search over all 362 880 arrangements confirms it.)'] },
+    { id: 'c', level: 3, type: 'proof', prompt: 'For <i>a</i> &gt; <i>b</i> &gt; 0, show that ' + F('<i>a</i> − <i>b</i>', R('<i>a</i>') + ' + ' + R('<i>b</i>')) + ' = ' + R('<i>a</i>') + ' − ' + R('<i>b</i>') + '. Then use it to show that, for <i>n</i> &gt; <i>m</i> &gt; 0, 1 − ' + F('<i>m</i>', R('<i>n</i>(<i>n</i> − <i>m</i>)') + ' + <i>n</i>') + ' = ' + F(R('<i>n</i> − <i>m</i>'), R('<i>n</i>')) + '.',
+      hint: '<i>a</i> − <i>b</i> = (' + R('<i>a</i>') + ')<sup>2</sup> − (' + R('<i>b</i>') + ')<sup>2</sup>. For the second part, take out ' + R('<i>n</i>') + ' from the bottom.',
+      solution: ['(' + R('<i>a</i>') + ' − ' + R('<i>b</i>') + ')(' + R('<i>a</i>') + ' + ' + R('<i>b</i>') + ') = <i>a</i> − <i>b</i>, and ' + R('<i>a</i>') + ' + ' + R('<i>b</i>') + ' &gt; 0, so dividing gives the identity.', R('<i>n</i>(<i>n</i> − <i>m</i>)') + ' + <i>n</i> = ' + R('<i>n</i>') + '(' + R('<i>n</i> − <i>m</i>') + ' + ' + R('<i>n</i>') + '), and <i>m</i> = <i>n</i> − (<i>n</i> − <i>m</i>).', 'By the identity with <i>a</i> = <i>n</i>, <i>b</i> = <i>n</i> − <i>m</i>: ' + F('<i>m</i>', R('<i>n</i> − <i>m</i>') + ' + ' + R('<i>n</i>')) + ' = ' + R('<i>n</i>') + ' − ' + R('<i>n</i> − <i>m</i>') + '.', 'So 1 − ' + F(R('<i>n</i>') + ' − ' + R('<i>n</i> − <i>m</i>'), R('<i>n</i>')) + ' = ' + F(R('<i>n</i> − <i>m</i>'), R('<i>n</i>')) + '.'],
+      checklist: ['I used the difference of two squares with square roots.', 'I said why I may divide (the bottom is positive).', 'I rewrote the second expression so the first identity applies, naming <i>a</i> and <i>b</i>.'] },
+    { id: 'd', level: 2, type: 'proof', prompt: 'For <i>n</i> &gt; <i>a</i> &gt; 0 and <i>b</i> &gt; 0, show that (<i>n</i> − <i>a</i>)(<i>n</i> − <i>b</i>) &gt; (<i>n</i> − <i>a</i> − <i>b</i>)<i>n</i>.',
+      hint: 'Expand both sides and subtract.',
+      solution: ['Left − right = (<i>n</i><sup>2</sup> − <i>an</i> − <i>bn</i> + <i>ab</i>) − (<i>n</i><sup>2</sup> − <i>an</i> − <i>bn</i>) = <i>ab</i>.', '<i>ab</i> &gt; 0, so the left side is larger.'],
+      checklist: ['I expanded both sides fully.', 'I compared by subtracting, not by "looking".', 'I used the signs of <i>a</i> and <i>b</i> to finish.'] },
+    { id: 'e', level: 3, type: 'blanks', prompt: 'Work out ' + F(1, '1 + ' + R(2)) + ' + ' + F(1, R(2) + ' + ' + R(3)) + ' + ' + F(1, R(3) + ' + ' + R(4)) + ' + … + ' + F(1, R(99) + ' + ' + R(100)) + '.', template: '{0}', blanks: [{ answer: 9 }],
+      hint: 'Use part c backwards: ' + F(1, R('<i>k</i>') + ' + ' + R('<i>k</i> + 1')) + ' = ' + R('<i>k</i> + 1') + ' − ' + R('<i>k</i>') + '.', solution: ['Each term is ' + R('<i>k</i> + 1') + ' − ' + R('<i>k</i>') + ', so the sum telescopes to ' + R(100) + ' − 1 = <b>9</b>.'] },
+    { id: 'f', level: 3, type: 'blanks', prompt: 'The lines <i>y</i> = <i>kx</i> + 2 and <i>y</i> = −<i>x</i> + 5 meet in the first quadrant. Find the range of <i>k</i>.', template: '{0}', blanks: [{ kind: 'ineq', answer: 'k>-2/5' }],
+      hint: 'The meeting point has <i>x</i> = ' + F(3, '<i>k</i> + 1') + '. Both coordinates must be positive.', solution: ['<i>x</i> = ' + F(3, '<i>k</i> + 1') + ' &gt; 0 needs <i>k</i> &gt; −1.', '<i>y</i> = 5 − <i>x</i> &gt; 0 needs <i>x</i> &lt; 5, so <i>k</i> + 1 &gt; ' + F(3, 5) + '.', '<b><i>k</i> &gt; −' + F(2, 5) + '</b>. (On a graph: the line through (0, 2) must pass above the point (5, 0).)'] },
+    { id: 'g', level: 3, type: 'blanks', prompt: 'How many right-angled triangles with whole-number sides have one of the two shorter sides equal to 12?', template: '{0}', blanks: [{ answer: 4 }],
+      hint: 'If the other sides are <i>b</i> and <i>c</i>, then <i>c</i><sup>2</sup> − <i>b</i><sup>2</sup> = 144, so (<i>c</i> − <i>b</i>)(<i>c</i> + <i>b</i>) = 144.', solution: ['<i>c</i> − <i>b</i> and <i>c</i> + <i>b</i> are both even (same parity, product even) with <i>c</i> − <i>b</i> &lt; <i>c</i> + <i>b</i>: 2 × 72, 4 × 36, 6 × 24, 8 × 18.', 'These give (<i>b</i>, <i>c</i>) = (35, 37), (16, 20), (9, 15), (5, 13): <b>4</b> triangles.'] },
+  ],
+  adult: '<b>Syllabus link.</b> These problems go beyond the Sec 2 syllabus. They reward persistence and careful reasoning rather than new content.<br><b>How this page works.</b> Proofs are self-checked against a model answer and a checklist; answer questions are scored.<br><b>21st Century Competencies.</b> Sharing the search for a best arrangement as a team, and communicating a proof clearly.',
+};
+
+export default { s2CZ };
