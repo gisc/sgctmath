@@ -46,6 +46,16 @@ export function answerShow(b) {
   if (b.kind === 'exact') return t.replace(/sqrt/g, '√').replace(/pi/g, 'π').replace(/-/g, '−').replace(/\*/g, '×');
   return t.replace(/-/g, '−').replace(/\*/g, '×');
 }
+// A factorised answer must be a product: once every bracket is removed, no + or − is left (a leading minus is fine).
+function isProduct(v) {
+  let t = v.replace(/\s+/g, '').replace(/−/g, '-'), prev;
+  // Unwrap brackets that enclose the whole answer, so (x^2+5x+6) is not taken for a product.
+  const wraps = s => { if (s[0] !== '(' || s[s.length - 1] !== ')') return false; let d = 0; for (let i = 0; i < s.length; i++) { d += s[i] === '(' ? 1 : s[i] === ')' ? -1 : 0; if (d === 0 && i < s.length - 1) return false; } return true; };
+  while (wraps(t)) t = t.slice(1, -1);
+  v = t;
+  do { prev = t; t = t.replace(/\([^()]*\)/g, '#'); } while (t !== prev);
+  return /\(/.test(v) && !/[+-]/.test(t.replace(/^-/, '').replace(/\^-/g, '^'));
+}
 export function checkBlank(b, val) {
   if (b.kind === 'set') return sameSet(parseSet(val), [].concat(b.answer).map(a => typeof a === 'number' ? a : parseVal(a)));
   if (b.kind === 'pair') { const p = parsePair(val); return !!p && sameNum(p[0], parseVal(b.answer[0])) && sameNum(p[1], parseVal(b.answer[1])); }
@@ -54,6 +64,7 @@ export function checkBlank(b, val) {
   if (b.kind === 'ineq') return [].concat(b.answer).some(a => sameIneq(parseIneq(val), parseIneq(a)));
   if (b.kind === 'expr') {
     if (b.simplified && /[()]/.test(String(val))) return false;
+    if (b.factored && !isProduct(String(val))) return false;
     return [].concat(b.answer).some(a => sameExpr(String(val), String(a)));
   }
   const answers = Array.isArray(b.answer) ? b.answer : [b.answer];
