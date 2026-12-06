@@ -1,6 +1,8 @@
 import ch1a from './ch1a.js';
 import ch1b from './ch1b.js';
-const RAW = { ...ch1a, ...ch1b };
+import ch1c from './ch1c.js';
+import ch1d from './ch1d.js';
+const RAW = { ...ch1a, ...ch1b, ...ch1c, ...ch1d };
 
 // Pictures (AI-generated, no text). Chapter banners go on each chapter's topic and method pages; investigations and the Challenge have their own scenes.
 const BANNER = {};

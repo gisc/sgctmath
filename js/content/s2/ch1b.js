@@ -132,7 +132,7 @@ const s2t02 = {
       },
       explorer: {
         title: 'Slide O along the base',
-        intro: 'In △ABC, AB = AC = 10 and BC = 12, so the height from A is 8. O moves along BC; OM and ON are its distances to AB and AC. Watch their sum.',
+        intro: 'The same idea, used on another triangle: in △ABC, AB = AC = 10 and BC = 12, so the height from A is 8. O moves along BC; OM and ON are its distances to AB and AC. Watch their sum.',
         slider: { min: 0, max: 12, step: 1, value: 3, label: 'BO', unit: '' },
         view: x => {
           const O = [x, 0], M = foot(O, I3.A, I3.B), N = foot(O, I3.A, I3.C), om = Math.hypot(O[0] - M[0], O[1] - M[1]), on = Math.hypot(O[0] - N[0], O[1] - N[1]);
@@ -145,7 +145,7 @@ const s2t02 = {
       },
       practice: [
         { id: '3a', level: 1, type: 'blanks', prompt: 'In △ABC, AB = 4 cm and BC = 10 cm. AD is the height to BC and CE is the height to AB. Find AD : CE in simplest form.', template: 'AD : CE = {0} : {1}', blanks: [{ answer: 2, size: 'sm' }, { answer: 5, size: 'sm' }],
-          art: () => { const B = [0, 0], C = [10, 0], A = [4 * Math.cos(70 * Math.PI / 180), 4 * Math.sin(70 * Math.PI / 180)]; return geo({ P: { A, B, C, D: foot(A, B, C), E: foot(C, A, B) }, segs: 'AB BC CA', dash: 'AD CE', right: ['ADC', 'CEB'], scale: 30, maxw: 320, lab: { D: 's', E: 'w' }, label: 'Triangle ABC with heights AD to BC and CE to AB' }); },
+          art: () => { const B = [0, 0], C = [10, 0], A = [4 * Math.cos(75 * Math.PI / 180), 4 * Math.sin(75 * Math.PI / 180)]; return geo({ P: { A, B, C, D: foot(A, B, C), E: foot(C, A, B) }, segs: 'AB BC CA', dash: 'AD CE', right: ['ADC', 'CEB'], scale: 30, maxw: 320, lab: { D: 's', E: 'w' }, label: 'Triangle ABC with heights AD to BC and CE to AB' }); },
           hint: 'Area = ' + F(1, 2) + ' × BC × AD = ' + F(1, 2) + ' × AB × CE.', solution: ['10 × AD = 4 × CE, so AD : CE = 4 : 10 = <b>2 : 5</b>.'] },
         { id: '3b', level: 2, type: 'blanks', prompt: 'Rectangle ABCD has AB = 6 cm and AD = 8 cm, so its diagonals are 10 cm and cross at O. P is any point on AB. PE ⊥ AC at E and PF ⊥ BD at F. Find PE + PF.', template: '{0} cm', blanks: [{ answer: 4.8 }],
           art: () => { const A = [0, 6], B = [0, 0], C = [8, 0], D = [8, 6], O = [4, 3], P = [0, 2.4]; return geo({ P: { A, B, C, D, O, P, E: foot(P, A, C), F: foot(P, B, D) }, segs: 'AB BC CD DA AC BD PO', dash: 'PE PF', right: ['PEC', 'PFD'], scale: 30, maxw: 300, lab: { O: 'e', E: 'n', F: 's' }, label: 'Rectangle ABCD with diagonals meeting at O; P on AB with perpendiculars PE to AC and PF to BD' }); },
