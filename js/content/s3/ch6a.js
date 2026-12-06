@@ -16,9 +16,9 @@ const s3t15 = {
   hook: {
     kicker: 'Start here',
     title: 'Where should the projector go?',
-    story: 'The class is setting up for a movie night in the classroom. With the projector <b>2 m</b> from the wall, the picture is <b>1.2 m</b> wide. The pull-down screen is <b>3 m</b> wide. Daniel wants the picture to fill the screen exactly.',
+    story: 'The class is setting up for a movie night in the classroom. With the projector <b>2 m</b> from the wall, the picture is <b>1.2 m</b> wide. The pull-down screen is <b>3 m</b> wide. Wei Ming wants the picture to fill the screen exactly.',
     talk: [
-      { who: 'daniel', mood: 'think', text: 'The screen is 1.8 m wider, so move back 1.8 m?' },
+      { who: 'weiming', mood: 'think', text: 'The screen is 1.8 m wider, so move back 1.8 m?' },
       { who: 'chloe', mood: 'think', text: 'The light spreads out from the lens in a triangle. Further back, a bigger triangle of the same shape.' },
       { who: 'arjun', mood: 'happy', text: 'Same shape means same ratio: width ÷ distance stays the same.' },
     ],
@@ -43,7 +43,7 @@ const s3t15 = {
     decide: { id: 'hook', level: 1, type: 'blanks', prompt: 'In the school hall, the projector can be at most 6 m from the screen. How wide is the picture then?', template: '{0} m', blanks: [{ answer: 3.6 }],
       hint: '0.6 × 6.', solution: ['<i>w</i> = 0.6 × 6 = <b>3.6 m</b>.'] },
     wrap: [
-      { who: 'daniel', mood: 'happy', text: 'Five metres, measured with the class tape. We taped a mark on the floor so the next class can set up quickly too.' },
+      { who: 'weiming', mood: 'happy', text: 'Five metres, measured with the class tape. We taped a mark on the floor so the next class can set up quickly too.' },
       { who: 'leo', mood: 'teach', text: 'Similar triangles: same shape, every length times the same <i>k</i>. Find a pair, write the ratio, and solve.' },
     ],
   },
