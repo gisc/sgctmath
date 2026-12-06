@@ -147,7 +147,7 @@ for h in [3, 6, 7.5]:
     assert abs(0.5 * 8 * h - 2 * 0.5 * 4 * h) < 1e-9
 A, B, C = (2, 6), (0, 0), (12, 0); Em = ((A[0] + C[0]) / 2, (A[1] + C[1]) / 2)
 ar = lambda P, Q, R: abs((Q[0] - P[0]) * (R[1] - P[1]) - (R[0] - P[0]) * (Q[1] - P[1])) / 2
-assert abs(ar(A, B, Em) - ar(Em, B, C)) < 1e-9; seen.add('s2t02/w1'); chk('s2t02/w2', [Fr(60, 13)])
+assert abs(ar(A, B, Em) - ar(Em, B, C)) < 1e-9; seen.add('s2t02/w1'); chk('s2t02/w2', ['60/13'])
 chk('s2t02/f', ['3 cm', '6 cm', '9 cm', '12 cm'].index(f'{2 * 2 * 15 // 10} cm'))
 D = Mid(B, C); E = Mid(A, C); r = area(E, D, C) / area(A, B, C); chk('s2t02/g', ['1 : 2', '2 : 3', '1 : 3', '1 : 4'].index(f'{r.numerator} : {r.denominator}'))
 
