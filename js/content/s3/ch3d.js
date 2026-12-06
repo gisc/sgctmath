@@ -52,6 +52,14 @@ const s3M1 = {
       ],
     },
   ],
+  practice: [
+    { id: 'a', level: 1, type: 'blanks', prompt: 'On a torn grid, M and N are on <i>y</i> = [[f:k/x]]. N is 2 units right of M and 4 units lower, and M has <i>x</i>-coordinate 1. Find ' + K + '.', template: K + ' = {0}', blanks: [{ answer: 6 }],
+      hint: 'Let M = (1, <i>n</i>), so N = (3, <i>n</i> − 4).', solution: ['<i>n</i> = 3(<i>n</i> − 4), so <i>n</i> = 6.', 'M = (1, 6): <b>' + K + ' = 6</b>. Check: N = (3, 2) and 3 × 2 = 6 ✓'] },
+    { id: 'b', level: 2, type: 'blanks', prompt: 'A(<i>a</i>, 6) and B(<i>a</i> + 3, 2) both lie on <i>y</i> = [[f:k/x]]. Find <i>a</i> and ' + K + '.', template: '<i>a</i> = {0}, ' + K + ' = {1}', blanks: [{ answer: 1.5, label: 'a' }, { answer: 9, label: 'k' }],
+      hint: 'Same product: 6<i>a</i> = 2(<i>a</i> + 3).', solution: ['6<i>a</i> = 2<i>a</i> + 6, so <b><i>a</i> = 1.5</b> and <b>' + K + ' = 9</b>. Check: B = (4.5, 2), 4.5 × 2 = 9 ✓'] },
+    { id: 'c', level: 2, exam: true, type: 'blanks', prompt: 'Rectangle OABC has A on the positive <i>y</i>-axis and C on the positive <i>x</i>-axis, and its area is 12. The curve <i>y</i> = [[f:k/x]] (' + X + ' &gt; 0) passes through the midpoint D of AB and through E on BC. Find ' + K + ' and [[f:CE/CB]].', template: K + ' = {0}; [[f:CE/CB]] = {1}', blanks: [{ answer: 6, label: 'k' }, { answer: 0.5, label: 'CE/CB' }],
+      hint: 'Let B = (<i>w</i>, <i>h</i>) with <i>wh</i> = 12. Then D = ([[f:w/2]], <i>h</i>) and E = (<i>w</i>, <i>e</i>).', solution: ['D on the curve: ' + K + ' = [[f:w/2]] · <i>h</i> = [[f:12/2]] = <b>6</b>.', 'E on the curve: <i>we</i> = 6 = [[f:wh/2]], so <i>e</i> = [[f:h/2]]: E is the midpoint of BC and [[f:CE/CB]] = <b>[[f:1/2]]</b>.'] },
+  ],
   adult: '<b>Syllabus link.</b> Uses O-level skills (coordinates, simultaneous and quadratic equations) on hyperbola problems that go beyond the syllabus.<br><b>Common mistakes.</b> Using too many letters, so the equations do not close up; forgetting the sign of <i>k</i> in quadrants II and IV; mixing up which way the "step" goes in a parallelogram.<br><b>Tip.</b> Write the check at the end: multiply the coordinates of each point.',
 };
 

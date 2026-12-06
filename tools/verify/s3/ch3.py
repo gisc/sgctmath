@@ -154,4 +154,9 @@ aa = [v for v in sp.solve((-1 - a)*(a - 1) + a, a) if v > 1][0]
 A = sp.Matrix([-1, aa]); B = sp.Matrix([-1 - aa, aa - 1]); O = sp.Matrix([0, 0])
 assert sp.simplify((O - A).dot(B - A)) == 0 and sp.simplify((O - A).norm() - (B - A).norm()) == 0 and sp.simplify(B[0]*B[1] - A[0]*A[1]) == 0
 chk('s3M1/2a', [str(-aa).replace('sqrt(5)', '√5').replace(' ', '')])
+nv = sp.solve(n - 3*(n - 4), n)[0]; chk('s3M1/a', [1*nv])
+av = sp.solve(6*a - 2*(a + 3), a)[0]; chk('s3M1/b', [av, 6*av])
+W, H, e = sp.symbols('W H e', positive=True)
+kv = (W/2*H).subs(H, 12/W); ev = sp.solve(W*e - kv, e)[0]
+chk('s3M1/c', [sp.simplify(kv), sp.simplify(ev/(12/W))])
 done(['s3t08', 's3t09', 's3t10', 's3M1'])
