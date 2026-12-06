@@ -19,7 +19,7 @@ const s3CZ = {
       hint: 'Think of nine houses at 1, 2, …, 9 on a road. Where should a meeting point be so the total walking distance is smallest?', solution: ['Pair the outside terms: |<i>x</i> − 1| + |<i>x</i> − 9| ≥ 8, with equality for 1 ≤ <i>x</i> ≤ 9; similarly 6, 4, 2, and |<i>x</i> − 5| ≥ 0.', 'All are equalities at <i>x</i> = 5 (the median), giving 8 + 6 + 4 + 2 = <b>20</b>.'] },
     { id: 'd', level: 3, type: 'blanks', prompt: 'Find the smallest value of |<i>x</i> − 1| + |<i>x</i> − 2| + … + |<i>x</i> − 10|.', template: '{0}', blanks: [{ answer: 25 }],
       hint: 'With an even number of houses, any point between the two middle ones is equally good.', solution: ['Pairs give at least 9 + 7 + 5 + 3 + 1 = 25.', 'Every <i>x</i> from 5 to 6 achieves it. Smallest value <b>25</b>.'] },
-    { id: 'e', level: 3, type: 'proof', prompt: 'Two circles with equal radii meet at A and B. A straight line through A meets the circles again at P and Q. Prove that BP = BQ.',
+    { id: 'e', level: 3, type: 'proof', prompt: 'Two circles with equal radii meet at A and B. A straight line through A meets the circles again at P and Q, with A between P and Q. Prove that BP = BQ.',
       hint: 'AB is a chord of both circles. Use AB = 2R sin(angle on the circumference) in each.',
       solution: ['By the sine rule in each circle (radius R), AB = 2R sin ∠APB = 2R sin ∠AQB, so sin ∠APB = sin ∠AQB.', 'With A between P and Q, these are two angles of triangle BPQ, so they cannot add up to 180°: they are equal.', 'Hence <b>BP = BQ</b>.'],
       checklist: ['I identified AB as a common chord of two equal circles.', 'I explained why the angles at P and Q are equal, not supplementary.', 'I concluded with an isosceles triangle.'] },
