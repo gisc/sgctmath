@@ -11,7 +11,9 @@ import ch3c from './ch3c.js';
 import ch3d from './ch3d.js';
 import ch4a from './ch4a.js';
 import ch4b from './ch4b.js';
-const RAW = { ...ch1a, ...ch1b, ...ch1c, ...ch1d, ...ch2a, ...ch2b, ...ch2c, ...ch3a, ...ch3b, ...ch3c, ...ch3d, ...ch4a, ...ch4b };
+import ch5a from './ch5a.js';
+import ch5b from './ch5b.js';
+const RAW = { ...ch1a, ...ch1b, ...ch1c, ...ch1d, ...ch2a, ...ch2b, ...ch2c, ...ch3a, ...ch3b, ...ch3c, ...ch3d, ...ch4a, ...ch4b, ...ch5a, ...ch5b };
 
 // Pictures (AI-generated, no text). Chapter banners go on each chapter's topic and method pages; investigations and the Challenge have their own scenes.
 const BANNER = {
@@ -19,18 +21,21 @@ const BANNER = {
   ch2: 'Four Sec 2 classmates bend wire into triangle frames on an art-room table and pin them on a Racial Harmony Day board decorated with ketupat, rangoli and lanterns',
   ch3: 'Four Sec 2 classmates arrange coloured algebra tiles into a rectangle at a Maths Week booth in the school hall while friends gather to watch',
   ch4: 'Four Sec 2 classmates run a Charity Day stall selling printed T-shirts in the school foyer, one counting cash into a tin and one writing in a notebook',
+  ch5: 'Four Sec 2 classmates at an orienteering session in a park study a map with two marked routes, one holding a compass, trees and a lake behind',
 };
 const CHAPTER = {
   ch1: ['s2t01', 's2t02', 's2t03', 's2M1', 's2M2', 's2M3'],
   ch2: ['s2t04', 's2t05'],
   ch3: ['s2t06', 's2t07', 's2t08', 's2t09', 's2t10', 's2M4', 's2M5'],
   ch4: ['s2t11', 's2t12', 's2t13'],
+  ch5: ['s2t14', 's2t15'],
 };
 const SCENE = {
   s2E1: ['e1', 'A teacher in 1840 writes a letter by candlelight beside a sketch of a triangle with two angle bisectors drawn in red'],
   s2E2: ['e2', 'Coloured wooden blocks stacked like a staircase on a sunny desk, with paper strips, a ruler and a notebook of rectangles'],
   s2E3: ['e3', 'Two classmates in the school library: one writes a factorised expression on a mini whiteboard, the other holds up a padlock card beside a laptop login screen'],
   s2E4: ['e4', 'A symmetrical paper cut-out pattern and a mirror on a classroom table, with number cards reading the same forwards and backwards'],
+  s2E5: ['e5', 'Four identical rectangular paper tiles arranged in a pinwheel inside a square frame on a desk, with a small square gap in the middle and a pencil beside it'],
 };
 for (const [ch, ids] of Object.entries(CHAPTER)) for (const id of ids) if (BANNER[ch] && RAW[id] && !RAW[id].img) RAW[id].img = { src: `img/s2/${ch}.webp`, alt: BANNER[ch] };
 for (const [id, [f, alt]] of Object.entries(SCENE)) if (RAW[id] && !RAW[id].img) RAW[id].img = { src: `img/s2/${f}.webp`, alt };
