@@ -5,6 +5,7 @@ import { PARTS as P3_PARTS, UNITS as P3_UNITS } from './content/p3/catalog.js';
 import { PARTS as P1_PARTS, UNITS as P1_UNITS } from './content/p1/catalog.js';
 import { PARTS as P2_PARTS, UNITS as P2_UNITS } from './content/p2/catalog.js';
 import { PARTS as S1_PARTS, UNITS as S1_UNITS } from './content/s1/catalog.js';
+import { PARTS as S2_PARTS, UNITS as S2_UNITS } from './content/s2/catalog.js';
 import { TOPICS } from './content/index.js';
 import { fmt } from './format.js';
 import { renderQuestion, renderTemplate, checkBlank } from './engine.js';
@@ -15,7 +16,7 @@ import * as A from './art.js';
 const main = document.getElementById('main');
 document.getElementById('brandLogo').innerHTML = A.leoFace('happy');
 
-// Levels: #/ is the all-levels index; each level has its own home (#/p1 … #/p6, #/s1). Topic links (#/t/id) work from anywhere.
+// Levels: #/ is the all-levels index; each level has its own home (#/p1 … #/p6, #/s1, #/s2). Topic links (#/t/id) work from anywhere.
 const LEVELS = {
   p1: { key: 'p1', label: 'Primary 1', home: '#/p1', parts: P1_PARTS, units: P1_UNITS },
   p2: { key: 'p2', label: 'Primary 2', home: '#/p2', parts: P2_PARTS, units: P2_UNITS },
@@ -24,12 +25,13 @@ const LEVELS = {
   p5: { key: 'p5', label: 'Primary 5', home: '#/p5', parts: P5_PARTS, units: P5_UNITS },
   p6: { key: 'p6', label: 'Primary 6', home: '#/p6', parts: P6_PARTS, units: P6_UNITS },
   s1: { key: 's1', label: 'Secondary 1', home: '#/s1', parts: S1_PARTS, units: S1_UNITS, sec: true },
+  s2: { key: 's2', label: 'Secondary 2', home: '#/s2', parts: S2_PARTS, units: S2_UNITS, sec: true },
 };
 const allTopics = Object.values(LEVELS).flatMap(L => L.units.flatMap(u => u.topics.map(t => ({ ...t, unit: u, level: L.key }))));
 let current = LEVELS.p4;
 function setLevel(L) {
   current = L;
-  document.querySelector('.brand-text small').textContent = L ? L.label : 'P1 to Sec 1';
+  document.querySelector('.brand-text small').textContent = L ? L.label : 'P1 to Sec 2';
   document.querySelector('.topnav a').setAttribute('href', '#/');
   document.body.dataset.level = L ? L.key : 'all';
 }
@@ -49,6 +51,7 @@ function route() {
   else if (page === 'p5') { setLevel(LEVELS.p5); renderHome(); }
   else if (page === 'p6') { setLevel(LEVELS.p6); renderHome(); }
   else if (page === 's1') { setLevel(LEVELS.s1); renderHome(); }
+  else if (page === 's2') { setLevel(LEVELS.s2); renderHome(); }
   else if (page === 'p4') { setLevel(LEVELS.p4); renderHome(); }
   else { setLevel(null); renderIndex(); }
   const here = page === 'progress' || page === 'about' ? '#/' + page : (page === 't' ? null : '#/');
@@ -73,14 +76,14 @@ function topicLink(t) {
 const bareTitle = s => String(s).replace(/^(Maths Story|Maths in Life|Method|Investigation): /, '');
 const topicLabel = t => (t.feature ? (FEAT_LABEL[t.n] || t.n) + ': ' : 'Topic ' + t.n + ': ') + bareTitle(t.title);
 function renderIndex() {
-  document.title = 'SG Maths Thinkers · Primary 1 to Secondary 1';
+  document.title = 'SG Maths Thinkers · Primary 1 to Secondary 2';
   const ready = Object.values(LEVELS).map(L => ({ L, topics: allTopics.filter(t => t.level === L.key && TOPICS[t.id]) }));
   const opts = L => ready.find(r => r.L === L).topics.map(t => `<option value="${t.id}">${(t.unit.kicker || 'Unit ' + t.unit.id) + ' · ' + topicLabel(t)}</option>`).join('');
   main.innerHTML = `
   <section class="hero hero-index">
     <div>
       <h1>Choose where to <span>start.</span></h1>
-      <p>Maths-thinking practice from <b>Primary 1</b> to <b>Secondary 1</b>, set around Singapore. Pick any level, then jump straight to any topic: you do not have to begin at Topic 1.</p>
+      <p>Maths-thinking practice from <b>Primary 1</b> to <b>Secondary 2</b>, set around Singapore. Pick any level, then jump straight to any topic: you do not have to begin at Topic 1.</p>
       <form class="picker" id="picker">
         <label>Level <select id="pkLevel">${Object.values(LEVELS).map(L => `<option value="${L.key}">${L.label}</option>`).join('')}</select></label>
         <label>Topic <select id="pkTopic">${opts(LEVELS.p1)}</select></label>
@@ -107,7 +110,16 @@ function renderHome() {
   const L = current;
   document.title = `SG Maths Thinkers · ${L.label}`;
   const first = allTopics.find(t => t.level === L.key && TOPICS[t.id]);
-  const hero = L.key === 's1' ? `
+  const hero = L.key === 's2' ? `
+  <section class="hero hero-s2">
+    <div>
+      <h1>Secondary 2: <span>prove it, then use it.</span></h1>
+      <p>Wei Ming, Aisyah, Arjun and Chloe are in Sec 2 now, and Leo still drops by. Each topic opens with a real puzzle, asks you to <b>try first</b>, then breaks the ideas into <b>question types</b>: a worked example, an explorer to play with, and follow-ups. Pages marked <b>Beyond Sec 2</b> or <b>Sec 3 topic</b> go further than this year's syllabus.</p>
+      ${first ? `<a class="btn coral" href="#/t/${first.id}">Start with Topic ${first.n} →</a>` : ''}
+      <a class="btn alt" href="#/about" style="margin-left:6px">For parents &amp; teachers</a>
+    </div>
+    <div class="hero-art hero-photo">${S2_HERO ? `<img src="img/s2/hero.webp" width="1200" height="675" alt="${S2_HERO}">` : ''}<div class="hero-leo float">${A.svg('-80 -70 160 200', A.leo({ pose: 'wave', mood: 'happy' }), 'Leo the lion cub')}</div></div>
+  </section>` : L.key === 's1' ? `
   <section class="hero hero-s1">
     <div>
       <h1>Secondary 1: <span>think it through.</span></h1>
@@ -272,7 +284,7 @@ function renderTopic(id) {
 function renderTypesPage(t, meta, label, prev, next) {
   const u = meta.unit, L = LEVELS[meta.level];
   const navName = x => x.feature ? x.title : 'Topic ' + x.n + (x === next ? ': ' + x.title : '');
-  const beyond = t.beyond ? `<span class="beyond" title="This goes further than the MOE Secondary 1 syllabus">${t.beyond}</span>` : '';
+  const beyond = t.beyond ? `<span class="beyond" title="This goes further than the MOE ${L.label} syllabus">${t.beyond}</span>` : '';
   main.innerHTML = `
   <div class="crumbs"><a href="${L.home}">${L.label}</a> › ${u.chapter ? u.chapter + ' › ' : ''}${u.title}</div>
   <section class="topic-hero sec" style="background:linear-gradient(135deg, ${u.color}, ${shade(u.color)})">
@@ -390,13 +402,13 @@ function hookHTML(h) {
       <div class="try-first" id="hookTry"></div>
       <div class="hook-rest" hidden>
         <div id="hookEx"></div>
-        <div class="build">
-          <div class="tf-head">🔤 Now say it in algebra</div>
+        ${h.build ? `<div class="build">
+          <div class="tf-head">🔤 ${h.build.head || 'Now say it in algebra'}</div>
           <p>${fmt(h.build.intro)}</p>
           ${h.build.rows.map((r, i) => `<div class="build-row"><span>${fmt(r.label)}</span><input class="blank wide" data-b="${i}" inputmode="text" autocomplete="off" aria-label="${r.label.replace(/<[^>]+>/g, '')}"><span class="build-ok" data-ok="${i}" aria-live="polite"></span></div>`).join('')}
           <div class="step-controls"><button class="btn alt small" id="buildShow">Show me the expressions</button></div>
-        </div>
-        <div class="hook-eq" hidden>${fmt(h.build.after)}</div>
+        </div>` : ''}
+        <div class="hook-eq" hidden>${fmt(h.build ? h.build.after : h.after || '')}</div>
         <div class="hook-decide" hidden><div class="tf-head">✅ Back to the real decision</div><div class="qlist" id="hookQ"></div>
           ${h.wrap ? `<div class="steps hook-wrap">${h.wrap.map(stepHTML).join('')}</div>` : ''}</div>
       </div>
@@ -406,7 +418,7 @@ function hookHTML(h) {
 const stepHTML = st => `<div class="step"><div class="who">${WHO[st.who] ? WHO[st.who](st.mood) : ''}</div><div class="bubble">${fmt(st.text)}</div></div>`;
 function mountHook(t, update) {
   const h = t.hook, rest = main.querySelector('.hook-rest');
-  mountTry(main.querySelector('#hookTry'), h.try, () => { rest.hidden = false; });
+  mountTry(main.querySelector('#hookTry'), h.try, () => { rest.hidden = false; if (!h.build) finish(); });
   if (h.explorer) mountExplorer(main.querySelector('#hookEx'), h.explorer);
   const ins = [...main.querySelectorAll('.build [data-b]')];
   const finish = () => {
@@ -423,9 +435,10 @@ function mountHook(t, update) {
     if (oks.every(Boolean)) finish();
   };
   ins.forEach(i => i.addEventListener('input', check));
-  main.querySelector('#buildShow').onclick = () => { ins.forEach((inp, i) => { inp.value = h.build.rows[i].show || h.build.rows[i].answer; }); check(); };
+  if (h.build) main.querySelector('#buildShow').onclick = () => { ins.forEach((inp, i) => { inp.value = h.build.rows[i].show || h.build.rows[i].answer; }); check(); };
   if (h.decide) main.querySelector('#hookQ').append(renderQuestion(h.decide, '★', t.id, update));
 }
+const S2_HERO = 'Four Sec 2 pupils at a D&T workshop bench fit triangular acrylic panels into a bamboo frame, with sketchbooks of triangles and a set square, HDB blocks outside the window';
 const S1_HERO = 'Wei Ming, Aisyah, Arjun and Chloe sit round a library table with paper cubes, a cut-out net, set squares and open sketchbooks, HDB blocks outside the window';
 
 // AI illustration: { src, alt, w, h }
@@ -465,7 +478,7 @@ function renderAbout() {
   document.title = 'For Parents & Teachers · SG Maths Thinkers';
   main.innerHTML = `<div class="card">
   <h1>For parents &amp; teachers</h1>
-  <p><b>SG Maths Thinkers</b> is free, interactive enrichment practice for pupils from <b>Primary 1</b> to <b>Secondary 1</b>. Each level's topic sequence follows a popular maths-thinking workbook, but every explanation, question and story here is <b>original</b> and set in everyday Singapore life. Secondary 1 follows a problem-solving workbook organised by question types, with worked examples, exam-style practice and self-check proofs. The scene illustrations at every level, from Primary 1 to Secondary 1, are AI-generated; Leo the lion cub and all maths diagrams are hand-drawn, and every diagram is drawn to match the numbers in its question.</p>
+  <p><b>SG Maths Thinkers</b> is free, interactive enrichment practice for pupils from <b>Primary 1</b> to <b>Secondary 2</b>. Each level's topic sequence follows a popular maths-thinking workbook, but every explanation, question and story here is <b>original</b> and set in everyday Singapore life. Secondary 1 and Secondary 2 follow problem-solving workbooks organised by question types, with worked examples, exam-style practice and self-check proofs. The scene illustrations at every level, from Primary 1 to Secondary 2, are AI-generated; Leo the lion cub and all maths diagrams are hand-drawn, and every diagram is drawn to match the numbers in its question.</p>
   <h3>How it works</h3>
   <ul>
     <li><b>Let's Explore</b>: a short worked example, revealed one step at a time, so children think before they see the next step.</li>

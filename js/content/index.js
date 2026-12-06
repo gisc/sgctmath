@@ -19,4 +19,5 @@ import { TOPICS as P3 } from './p3/index.js';
 import { TOPICS as P1 } from './p1/index.js';
 import { TOPICS as P2 } from './p2/index.js';
 import { TOPICS as S1 } from './s1/index.js';
-export const TOPICS = { ...unit1, ...unit2, ...unit3, ...unit4, ...unit4b, ...unit5, ...unit6, ...unit6b, ...unit7, ...unit8, ...unit9, ...unit10, ...unit11, ...unit12, ...unit13, ...P1, ...P2, ...P3, ...P5, ...P6, ...S1 };
+import { TOPICS as S2 } from './s2/index.js';
+export const TOPICS = { ...unit1, ...unit2, ...unit3, ...unit4, ...unit4b, ...unit5, ...unit6, ...unit6b, ...unit7, ...unit8, ...unit9, ...unit10, ...unit11, ...unit12, ...unit13, ...P1, ...P2, ...P3, ...P5, ...P6, ...S1, ...S2 };
