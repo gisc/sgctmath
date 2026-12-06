@@ -203,7 +203,7 @@ const t24 = {
       { who: 'leo', text: 'Let\'s draw a <b>tree diagram</b> so we don\'t miss any. First a main: 3 branches. From <b>each</b> main, a drink: 2 more branches. Then count the ends.',
         art: () => treeArt(EX_MAINS, EX_DRINKS, { label: 'Tree diagram: 3 mains, each branching into 2 drinks, making 6 lunch sets' }) },
       { who: 'aisyah', text: 'Every main has the <b>same</b> 2 drinks, so there are 3 lots of 2: <b>3 × 2 = 6</b> sets. This is the <b>multiplication principle</b>: when a job is done in steps, multiply the number of choices at each step.' },
-      { who: 'chloe', text: 'Now let\'s take a photo in a row with the Supertrees behind us! In how many different orders can the <b>4</b> of us stand? Draw a <b>slot</b> for each place and write the choices under it:',
+      { who: 'chloe', text: 'Trays returned! Now let\'s take a photo in a row with the Supertrees behind us! In how many different orders can the <b>4</b> of us stand? Draw a <b>slot</b> for each place and write the choices under it:',
         art: () => slotArt([{ t: '1st', n: 4 }, { t: '2nd', n: 3 }, { t: '3rd', n: 2 }, { t: '4th', n: 1 }], { total: 24, label: 'Four slots with 4, 3, 2 and 1 choices: 4 × 3 × 2 × 1 = 24' }) + '<small>Any of the 4 can stand first. Then 3 are left, then 2, then 1.</small>' },
       { who: 'arjun', mood: 'think', text: 'But Aisyah and I want to stand <b>next to each other</b>. How many orders now?' },
       { who: 'leo', text: '<b>Glue</b> Aisyah and Arjun into one block! Now there are only <b>3</b> "things" to line up: the block, Wei Ming and Chloe. That is 3 × 2 × 1 = 6 ways. Inside the block they can stand Aisyah–Arjun or Arjun–Aisyah: <b>2</b> ways. So 6 × 2 = <b>12</b> orders.',

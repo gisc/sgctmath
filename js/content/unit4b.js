@@ -148,7 +148,7 @@ const t12 = {
     ${leo({ x: 284, y: 112, s: .6, pose: 'point' })}
     <text x="286" y="30" text-anchor="middle" ${HEAD} font-size="19" fill="#d6453a">Find the</text><text x="286" y="52" text-anchor="middle" ${HEAD} font-size="19" fill="#d6453a">missing digits!</text>`, 'A multiplication with missing digits, a magnifying glass and Leo pointing'),
   explore: {
-    setup: 'Wei Ming was doing his homework at the kopitiam when a cup of kopi tipped over! Three digits in one multiplication are now hidden under the stain. Each lettered box hides one digit.',
+    setup: 'Wei Ming was doing his homework at the kopitiam when a cup of kopi tipped over! The stall auntie brings a cloth, and Wei Ming thanks her and helps to wipe the table. He decides to rescue his work instead of giving up. Three digits in one multiplication are now hidden under the stain. Each lettered box hides one digit.',
     img: { src: 'img/p4/t12-explore.webp', alt: 'Wei Ming looking dismayed at spilt kopi on his homework while an auntie brings a cloth' },
     art: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#fff1dc"/>
       <rect x="0" y="0" width="340" height="56" rx="20" fill="#ffd8a8"/><path d="M0 40 h340" stroke="#0f9d94" stroke-width="10" stroke-dasharray="26 14"/>

@@ -391,7 +391,7 @@ const t11 = {
     ${detHat(70, 200, .9)}
     <text x="250" y="206" text-anchor="middle" ${HF} font-size="18" fill="${INK}">Who did it?</text>`, 'A magnifying glass and a logic grid with ticks and crosses'),
   explore: {
-    setup: 'After the class party, the last piece of kueh lapis has disappeared! One of four classmates ate it. Each of them says one sentence. Mr Rahman knows that <b>exactly one</b> of the four is lying. Chloe and Arjun put on their detective hats.',
+    setup: 'After the class party, the last piece of kueh lapis has disappeared! One of four classmates ate it. Each of them says one sentence. Mr Rahman knows that <b>exactly one</b> of the four is lying. Mr Rahman hopes the one who ate it will simply own up. Meanwhile, Chloe and Arjun put on their detective hats.',
     img: { src: 'img/p4/t11-explore.webp', alt: 'Chloe and Arjun in detective hats inspecting an empty plate of crumbs after the class party' },
     svgArt: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#fff0f5"/>
       <rect x="0" y="0" width="340" height="70" rx="20" fill="#ffd8e6"/>
