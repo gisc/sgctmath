@@ -72,7 +72,7 @@ const s3t24 = {
           hint: '∠DAB = ∠B and ∠EAC = ∠C.', solution: ['∠B + ∠C = 48°.', '∠DAE = 132° − 48° = <b>84°</b>.'] },
         { id: '1b', level: 2, type: 'blanks', prompt: 'In triangle ABC, ∠C = 90°, AC = 6 and BC = 8. It is folded along DE (D on AB, E on BC) so that B lands on the midpoint of AC. Find BE.', template: 'BE = {0}', blanks: [{ answer: '73/16' }],
           hint: 'BE = B′E = <i>x</i>, CE = 8 − <i>x</i>, CB′ = 3.', solution: ['<i>x</i>² = 3² + (8 − <i>x</i>)² → 16<i>x</i> = 73.', 'BE = <b>[[f:73/16]]</b>.'] },
-        { id: '1c', level: 3, type: 'blanks', prompt: 'In triangle ABC, ∠A = 22°, D is the midpoint of AB and E is on AC. Triangle ADE is folded along DE to A′DE, and then A′B = A′D. Find ∠A′EC.', template: '{0}°', blanks: [{ answer: 16 }],
+        { id: '1c', level: 3, type: 'blanks', prompt: 'In triangle ABC, ∠A = 22°, D is the midpoint of AB and E is on AC. Triangle ADE is folded along DE to A′DE, with A′ on the same side of AB as C, and then A′B = A′D. Find ∠A′EC.', template: '{0}°', blanks: [{ answer: 16 }],
           hint: 'A′D = AD = DB = A′B, so triangle A′DB is equilateral.', solution: ['∠A′DB = 60°, so ∠ADA′ = 120° and ∠ADE = 60°.', '∠AED = 180° − 22° − 60° = 98° = ∠A′ED, and ∠DEC = 82°.', '∠A′EC = 98° − 82° = <b>16°</b>.'] },
       ],
     },
