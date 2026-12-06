@@ -74,7 +74,7 @@ def lop(s):
     c, b, a = sorted(s); return len(set(s)) == 3 and tri(a, b, c) and a - b > b - c
 chk('s2t01/g', [i for i, s in enumerate(sets) if lop(s)])
 chk('s2t01/h', 0)
-chk('s2t01/w1', 0 if not tri(5, 8, 13) else 1)
+chk('s2t01/w1', [i for i, d in enumerate([450, 1180, 1250, 1400]) if 880 - 316 < d < 880 + 316][0])
 chk('s2t01/w2', [sum(1 for s in itertools.combinations([3, 4, 6, 9], 3) if tri(*s))])
 av = [v for v in [1, 2, 3, 4] if tri(v, v, 8 - 2 * v)]; assert len(av) == 1; chk('s2t01/i', [1, 2, 3, 4].index(av[0]))
 dv = [v for v in [1, 3, 11, 12] if all(2 * s < 11 + v for s in [2, 6, 2, 1, v])]; assert len(dv) == 1; chk('s2t01/j', [1, 3, 11, 12].index(dv[0]))
@@ -142,7 +142,12 @@ chk('s2t02/c', [scaled(24, (A, B, C), (A, D, Fq)) - scaled(24, (A, B, C), (C, E,
 D = Mid(A, C); E = L(B, C, Fr(1, 3)); O = meet(A, E, B, D); r = area(B, O, E) / area(O, E, C, D)
 chk('s2t02/d', [r.numerator, r.denominator])
 F2 = L(C, A, 2); D = L(A, B, 3); E = L(B, C, 4); chk('s2t02/e', [2 * area(D, E, F2) / area(A, B, C)])
-chk('s2t02/w1', 0); chk('s2t02/w2', [Fr(60, 13)])
+# w1 (create, self-check): areas with a shared height are in the ratio of the bases
+for h in [3, 6, 7.5]:
+    assert abs(0.5 * 8 * h - 2 * 0.5 * 4 * h) < 1e-9
+A, B, C = (2, 6), (0, 0), (12, 0); Em = ((A[0] + C[0]) / 2, (A[1] + C[1]) / 2)
+ar = lambda P, Q, R: abs((Q[0] - P[0]) * (R[1] - P[1]) - (R[0] - P[0]) * (Q[1] - P[1])) / 2
+assert abs(ar(A, B, Em) - ar(Em, B, C)) < 1e-9; seen.add('s2t02/w1'); chk('s2t02/w2', [Fr(60, 13)])
 chk('s2t02/f', ['3 cm', '6 cm', '9 cm', '12 cm'].index(f'{2 * 2 * 15 // 10} cm'))
 D = Mid(B, C); E = Mid(A, C); r = area(E, D, C) / area(A, B, C); chk('s2t02/g', ['1 : 2', '2 : 3', '1 : 3', '1 : 4'].index(f'{r.numerator} : {r.denominator}'))
 
