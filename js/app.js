@@ -451,7 +451,7 @@ function mountHook(t, update) {
   if (h.decide) main.querySelector('#hookQ').append(renderQuestion(h.decide, '★', t.id, update));
 }
 const S2_HERO = 'Four Sec 2 pupils at a D&T workshop bench fit triangular acrylic panels into a bamboo frame, with sketchbooks of triangles and a set square, HDB blocks outside the window';
-const S3_HERO = '';
+const S3_HERO = 'Four Sec 3 pupils in a school courtyard: one draws a chalk circle with a string compass, one measures a chalk triangle, one looks at an HDB block through binoculars and one takes notes';
 const S1_HERO = 'Wei Ming, Aisyah, Arjun and Chloe sit round a library table with paper cubes, a cut-out net, set squares and open sketchbooks, HDB blocks outside the window';
 
 // AI illustration: { src, alt, w, h }
