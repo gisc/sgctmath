@@ -1,5 +1,5 @@
 // S3 Chapter 6 · Investigation: the remarkable quadrilateral (Ptolemy's theorem). Original content.
-import { geo, onCircle, table } from './draw.js';
+import { geo, onCircle, table, meet } from './draw.js';
 
 const Q = (degs, r = 3) => degs.map(d => onCircle([0, 0], r, d));
 
@@ -33,7 +33,7 @@ const s3E3 = {
       label: 'Task 2', title: 'Prove it', icon: '✍', idea: 'Split a diagonal',
       master: {
         prompt: 'ABCD is a quadrilateral with its corners on a circle. Prove that AB × CD + AD × BC = AC × BD. (Hint from Ptolemy: choose E on BD with ∠BAE = ∠CAD.)',
-        art: () => { const [A, D, C, B] = Q([100, 20, -60, 210]); return geo({ P: { A, B, C, D, O: [0, 0], E: [0.35, -0.55] }, circles: [{ c: 'O', r: 3 }], segs: 'AB BC CD DA AC BD AE', dash: 'AE', hide: 'O', dots: true, lab: { E: 'sw' }, scale: 34, label: 'Cyclic quadrilateral ABCD with diagonals; E on BD with AE drawn' }); },
+        art: () => { const [A, D, C, B] = Q([100, 20, -60, 210]), an = (P, R) => Math.atan2(R[1] - P[1], R[0] - P[0]), t = an(A, B) + an(A, D) - an(A, C), E = meet(A, [A[0] + Math.cos(t), A[1] + Math.sin(t)], B, D); return geo({ P: { A, B, C, D, O: [0, 0], E }, circles: [{ c: 'O', r: 3 }], segs: 'AB BC CD DA AC BD AE', dash: 'AE', hide: 'O', dots: true, lab: { E: 'sw' }, scale: 34, label: 'Cyclic quadrilateral ABCD with diagonals; E on BD with AE drawn' }); },
         steps: [
           { why: '∠ABE = ∠ACD (same arc AD) and ∠BAE = ∠CAD.', text: 'Triangle ABE ∼ triangle ACD, so [[f:AB/AC]] = [[f:BE/CD]]: <b>AB × CD = AC × BE</b>.' },
           { why: 'Add ∠EAC to both: ∠BAC = ∠EAD. Also ∠ACB = ∠ADE (same arc AB).', text: 'Triangle ABC ∼ triangle AED, so [[f:AC/AD]] = [[f:BC/ED]]: <b>AD × BC = AC × ED</b>.' },
