@@ -42,9 +42,11 @@ export function mountExplorer(root, ex) {
     const px = (e.clientX - r.left) / r.width * vbw, p0 = +g.dataset.px0, p1 = +g.dataset.px1;
     range.value = snap(s.min + (px - p0) / (p1 - p0) * (s.max - s.min)); draw();
   };
-  pic.addEventListener('pointerdown', e => { if (!pic.querySelector('svg[data-px0]')) return; dragging = true; pic.setPointerCapture(e.pointerId); fromPointer(e); });
+  // Touch: the graph allows vertical page scrolling (touch-action:pan-y), so a finger only sets the value
+  // once it moves sideways or lifts after a tap; a vertical swipe scrolls the page and fires pointercancel.
+  pic.addEventListener('pointerdown', e => { if (!pic.querySelector('svg[data-px0]')) return; dragging = true; if (e.pointerType !== 'touch') { pic.setPointerCapture(e.pointerId); fromPointer(e); } });
   pic.addEventListener('pointermove', e => { if (dragging) fromPointer(e); });
-  pic.addEventListener('pointerup', () => { dragging = false; });
+  pic.addEventListener('pointerup', e => { if (dragging && e.pointerType === 'touch') fromPointer(e); dragging = false; });
   pic.addEventListener('pointercancel', () => { dragging = false; });
   draw();
   return { set: v => { range.value = v; draw(); } };
@@ -70,7 +72,7 @@ export function lineGraph({ x, xMax, yMax, xStep, yStep, xLabel, yLabel, lines, 
   if (ys.every(v => Math.abs(v - ys[0]) < 1e-9)) {
     const cy = sy(ys[0]), right = sx(x) < R - 120;
     g += `<circle cx="${sx(x)}" cy="${cy}" r="9" fill="#ffc94a" stroke="${INK}" stroke-width="2.5"/>` + txt(sx(x) + (right ? 14 : -14), cy + 26, 'Both ' + fmtY(ys[0]), { size: 18, anchor: right ? 'start' : 'end' });
-    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}" data-px0="${L}" data-px1="${R}" style="max-width:560px;width:100%;height:auto;display:block;touch-action:none;cursor:ew-resize">${g}</svg>`;
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}" data-px0="${L}" data-px1="${R}" style="max-width:560px;width:100%;height:auto;display:block;touch-action:pan-y;cursor:ew-resize">${g}</svg>`;
   }
   lines.forEach((ln, i) => {
     const y = ys[i], cy = sy(y);
@@ -79,7 +81,7 @@ export function lineGraph({ x, xMax, yMax, xStep, yStep, xLabel, yLabel, lines, 
     g += `<circle cx="${sx(x)}" cy="${cy}" r="7" fill="${ln.color}" stroke="#fff" stroke-width="2.5"/>`;
     g += txt(sx(x) + (right ? 12 : -12), cy + dy, fmtY(y), { size: 18, fill: ln.color, anchor: right ? 'start' : 'end' });
   });
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}" data-px0="${L}" data-px1="${R}" style="max-width:560px;width:100%;height:auto;display:block;touch-action:none;cursor:ew-resize">${g}</svg>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}" data-px0="${L}" data-px1="${R}" style="max-width:560px;width:100%;height:auto;display:block;touch-action:pan-y;cursor:ew-resize">${g}</svg>`;
 }
 
 // A straight path with a start point and movers: marks = [{ at, label, color }]; length in the path's units.
