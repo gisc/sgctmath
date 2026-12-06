@@ -1,10 +1,12 @@
 // S1 Chapter 3 · Linear Equations — topic 13 (equations in real life). Original content, Singapore context.
-import { frac } from '../../format.js';
+import { frac, parseNum } from '../../format.js';
 import { table } from './draw.js';
 import { lineGraph, track, fillBar, money } from '../../explorer.js';
 
 const F = (a, b) => frac(a, b);
 const X = '<i>x</i>';
+// Nudges read a guess the same way the answer checker does (so 3/2 means 1.5); NaN when it is not a number.
+const num = v => { const n = parseNum(v); return typeof n === 'number' ? n : NaN; };
 
 const s1t13 = {
   id: 's1t13',
@@ -29,7 +31,7 @@ const s1t13 = {
       ask: 'For how many shirts would the two shops charge <b>exactly the same</b>? There is no method yet: guess a number, work out both prices, and adjust.',
       template: '{0} shirts', blanks: [{ answer: 20 }],
       nudge: v => {
-        const n = parseFloat(v[0]);
+        const n = num(v[0]);
         if (!isFinite(n) || n < 0) return 'Try a whole number of shirts, such as 10.';
         const a = 60 + 8 * n, b = 11 * n;
         return `With ${n} shirts, PrintPal charges ${money(a)} and Uncle Ravi ${money(b)}. ` + (a > b ? 'PrintPal still costs more, so try <b>more</b> shirts.' : 'PrintPal is already cheaper, so try <b>fewer</b> shirts.');
@@ -69,7 +71,7 @@ const s1t13 = {
       master: {
         prompt: 'At the school carnival, the Entrepreneurship Club sells tote bags its members designed, and all the profit goes to a children\'s charity. The club marks each bag 40% above its cost. In the last hour it sells the remaining bags at 20% off the marked price and still makes $2.40 profit on each. Find the cost of one bag.',
         try: { template: '${0}', blanks: [{ answer: 20 }],
-          nudge: v => { const c = parseFloat(v[0]); if (!(c > 0)) return 'Try a cost such as $10.'; const p = c * 1.4 * 0.8 - c; return `If a bag cost ${money(c)}, it is marked at ${money(c * 1.4)}, sold at ${money(c * 1.12)}, and the profit is ${money(p)}, not $2.40. ` + (p < 2.4 ? 'Try a <b>higher</b> cost.' : 'Try a <b>lower</b> cost.'); } },
+          nudge: v => { const c = num(v[0]); if (!(c > 0)) return 'Try a cost such as $10.'; const p = c * 1.4 * 0.8 - c; return `If a bag cost ${money(c)}, it is marked at ${money(c * 1.4)}, sold at ${money(c * 1.12)}, and the profit is ${money(p)}, not $2.40. ` + (p < 2.4 ? 'Try a <b>higher</b> cost.' : 'Try a <b>lower</b> cost.'); } },
         steps: [
           { why: 'Let the cost be $' + X + '.', text: 'Marked price = 1.4' + X + '. Selling price = 80% of 1.4' + X + ' = 1.12' + X + '.' },
           { why: 'Profit = selling price − cost.', text: '1.12' + X + ' − ' + X + ' = 2.4, so 0.12' + X + ' = 2.4.' },
@@ -154,7 +156,7 @@ const s1t13 = {
       master: {
         prompt: 'Wei Ming and his friends will rent bicycles at East Coast Park and split the cost equally, so he compares two kiosks. Kiosk A charges $8 an hour. Kiosk B charges a $6 booking fee plus $5 an hour. For how many hours do they cost the same, and which kiosk is cheaper for a longer ride?',
         try: { template: '{0} hours', blanks: [{ answer: 2 }],
-          nudge: v => { const h = parseFloat(v[0]); if (!(h >= 0)) return 'Try a number of hours, such as 1.'; const a = 8 * h, b = 6 + 5 * h; return `For ${h} hours, A costs ${money(a)} and B costs ${money(b)}. ` + (a < b ? 'A is still cheaper, so try <b>more</b> hours.' : 'B is already cheaper, so try <b>fewer</b> hours.'); } },
+          nudge: v => { const h = num(v[0]); if (!(h >= 0)) return 'Try a number of hours, such as 1.'; const a = 8 * h, b = 6 + 5 * h; return `For ${h} hours, A costs ${money(a)} and B costs ${money(b)}. ` + (a < b ? 'A is still cheaper, so try <b>more</b> hours.' : 'B is already cheaper, so try <b>fewer</b> hours.'); } },
         steps: [
           { why: 'Let ' + X + ' be the hours of cycling.', text: 'A: 8' + X + '. &nbsp; B: 6 + 5' + X + '.' },
           { why: 'Same cost.', text: '8' + X + ' = 6 + 5' + X + ', so 3' + X + ' = 6 and ' + X + ' = <b>2</b> hours.' },
@@ -188,7 +190,7 @@ const s1t13 = {
       master: {
         prompt: 'A Chinese book from about 1600 years ago, the <i>Sunzi Suanjing</i>, asks: chickens and rabbits share a cage. There are 35 heads and 94 legs. How many of each?',
         try: { template: '{0} chickens, {1} rabbits', blanks: [{ answer: 23, label: 'chickens' }, { answer: 12, label: 'rabbits' }],
-          nudge: v => { const c = parseFloat(v[0]), r = parseFloat(v[1]); if (!(c >= 0 && r >= 0)) return 'Fill in both boxes, even as a guess.'; if (c + r !== 35) return `That is ${c + r} heads, not 35.`; const l = 2 * c + 4 * r; return `35 heads ✓, but ${l} legs, not 94. ` + (l > 94 ? 'Too many legs: swap some rabbits for chickens.' : 'Too few legs: swap some chickens for rabbits.'); } },
+          nudge: v => { const c = num(v[0]), r = num(v[1]); if (!(c >= 0 && r >= 0)) return 'Fill in both boxes, even as a guess.'; if (c + r !== 35) return `That is ${c + r} heads, not 35.`; const l = 2 * c + 4 * r; return `35 heads ✓, but ${l} legs, not 94. ` + (l > 94 ? 'Too many legs: swap some rabbits for chickens.' : 'Too few legs: swap some chickens for rabbits.'); } },
         steps: [
           { why: 'Let there be ' + X + ' chickens. Every animal has one head.', text: 'Rabbits: 35 − ' + X + '.' },
           { why: 'Count legs.', text: '2' + X + ' + 4(35 − ' + X + ') = 94, so 140 − 2' + X + ' = 94.' },
