@@ -71,7 +71,7 @@ export function checkQuestion(q, resp) {
 }
 
 // Template tokens: {0}  simple input;  {f:0,1} fraction input;  {m:0,1,2} mixed-number input
-function renderTemplate(tpl, blanks) {
+export function renderTemplate(tpl, blanks) {
   return fmt(tpl)
     .replace(/\{m:(\d+),(\d+),(\d+)\}/g, (_, a, b, c) => `<span class="mixin">${inp(a, blanks, 'sm')}<span class="fin">${inp(b, blanks, 'sm')}<span class="bar"></span>${inp(c, blanks, 'sm')}</span></span>`)
     .replace(/\{f:(\d+),(\d+)\}/g, (_, a, b) => `<span class="fin">${inp(a, blanks, 'sm')}<span class="bar"></span>${inp(b, blanks, 'sm')}</span>`)
