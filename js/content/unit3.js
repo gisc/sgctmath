@@ -214,7 +214,7 @@ const t07 = {
   img: { src: 'img/p4/t07-banner.webp', alt: 'Children cutting coloured card into pieces at a community centre craft table' },
   art: t07banner,
   explore: {
-    setup: 'At the community centre craft corner, Mdm Rahimah gives Wei Ming, Aisyah, Arjun and Chloe <b>one</b> piece of card made of small squares. They must cut it along the lines into <b>4 identical pieces</b>, one each.',
+    setup: 'At the community centre craft corner, Mdm Rahimah gives Wei Ming, Aisyah, Arjun and Chloe <b>one</b> piece of card made of small squares. They must cut it along the lines into <b>4 identical pieces</b>, one each, to decorate for the centre\'s Christmas party.',
     img: { src: 'img/p4/t07-explore.webp', alt: 'Wei Ming, Aisyah, Arjun and Chloe around a craft table with a sheet of grid paper, their teacher watching' },
     art: () => {
       const g = grid(STAIR, { u: 26, pad: 0, ox: 118, oy: 46 });
