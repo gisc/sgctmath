@@ -75,7 +75,7 @@ const s3M3 = {
   beyond: 'Beyond O-level',
   practiceTitle: 'Targeted Practice',
   lead: {
-    text: '<b>What is the Fermat point?</b> For a triangle whose angles are all less than 120°, the point P that makes PA + PB + PC smallest is the <b>Fermat point</b>: from it, each side is seen at an angle of 120°. <b>Why:</b> turn triangle APC about C through 60° to A′P′C. Then CPP′ is equilateral, so PC = PP′, and PA = P′A′. So PA + PB + PC = BP + PP′ + P′A′, a path from B to A′. The shortest path is the straight line BA′, so the smallest total is <b>BA′</b>. (If one angle of the triangle is 120° or more, the best P is that corner.)',
+    text: '<b>What is the Fermat point?</b> For a triangle whose angles are all less than 120°, the point P that makes PA + PB + PC smallest is the <b>Fermat point</b>: from it, each side is seen at an angle of 120°. <b>Why:</b> turn triangle APC about C through 60° to A′P′C. Then CPP′ is equilateral, so PC = PP′, and PA = P′A′. So PA + PB + PC = BP + PP′ + P′A′, a path from B to A′. The shortest path is the straight line BA′, so the smallest total is <b>BA′</b>, reached when B, P, P′ and A′ all lie on one line in that order. That happens exactly when P sees each side at 120°. (If one angle of the triangle is 120° or more, the best P is that corner.)',
   },
   types: [
     {
@@ -87,14 +87,14 @@ const s3M3 = {
         steps: [
           { why: 'The sides: BC = 1, AC = √3. Turn triangle APC about C through 60° (away from B) to A′P′C.', text: 'PC = PP′ and PA = P′A′, so PA + PB + PC = BP + PP′ + P′A′ ≥ BA′.' },
           { why: 'Find BA′ in triangle BCA′: CA′ = CA = √3 and ∠BCA′ = 90° + 60° = 150°.', text: 'BA′² = 1² + (√3)² − 2 × 1 × √3 × cos 150° = 4 + 3 = 7.' },
-          { why: 'The total equals BA′ when P lies on BA′ (the Fermat point).', text: 'Smallest value <b>√7</b>.' },
+          { why: 'Equality needs B, P, P′ and A′ all on one straight line, in that order. Then ∠CPP′ = 60° gives ∠BPC = 120°, and ∠CP′P = 60° gives ∠APC = ∠A′P′C = 120°: P is the point that sees every side at 120° (the Fermat point). Being on BA′ alone is not enough.', text: 'Smallest value <b>√7</b>.' },
         ],
         tip: 'The smallest total is the distance from one corner to the turned position of another corner. With two sides <i>a</i>, <i>b</i> around corner C, it is √(<i>a</i>² + <i>b</i>² − 2<i>ab</i> cos(C + 60°)).',
       },
       practice: [
         { id: '1a', level: 2, type: 'blanks', prompt: 'In triangle ABC, ∠ACB = 30°, BC = 6 and AC = 5. Find the smallest value of PA + PB + PC.', template: '{0}', blanks: [{ kind: 'exact', answer: '√61' }],
           hint: 'Turn A about C through 60°, away from B: ∠BCA′ = 90°.', solution: ['BA′² = 6² + 5² = 61 (a right angle at C).', 'Smallest value <b>√61</b>.'] },
-        { id: '1b', level: 2, type: 'blanks', prompt: 'Rhombus ABCD has B at the origin, C at (4, 0) and ∠ABC = 60°. P is a point inside triangle ABC. Find the smallest value of PA + PB + PC, and the <i>y</i>-coordinate of P then.', template: 'smallest {0}; <i>y</i> = {1}', blanks: [{ kind: 'exact', answer: '4√3', label: 'smallest' }, { kind: 'exact', answer: '2√3/3', label: 'y' }],
+        { id: '1b', level: 2, type: 'blanks', prompt: 'Rhombus ABCD has B at the origin, C at (4, 0), ∠ABC = 60°, and A above the <i>x</i>-axis. P is a point inside triangle ABC. Find the smallest value of PA + PB + PC, and the <i>y</i>-coordinate of P then.', template: 'smallest {0}; <i>y</i> = {1}', blanks: [{ kind: 'exact', answer: '4√3', label: 'smallest' }, { kind: 'exact', answer: '2√3/3', label: 'y' }],
           hint: 'Triangle ABC is equilateral with side 4. Its Fermat point is its centre.', solution: ['In an equilateral triangle the Fermat point is the centre, at distance [[f:4/√3]] from each corner.', 'Total 3 × [[f:4/√3]] = <b>4√3</b>; the centre is at (2, [[f:2√3/3]]), so <b><i>y</i> = [[f:2√3/3]]</b>.'] },
       ],
     },
