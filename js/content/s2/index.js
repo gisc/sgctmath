@@ -35,7 +35,7 @@ const SCENE = {
   s2E2: ['e2', 'Coloured wooden blocks stacked like a staircase on a sunny desk, with paper strips, a ruler and a notebook of rectangles'],
   s2E3: ['e3', 'Two classmates in the school library: one writes a factorised expression on a mini whiteboard, the other holds up a padlock card beside a laptop login screen'],
   s2E4: ['e4', 'A symmetrical paper cut-out pattern and a mirror on a classroom table, with number cards reading the same forwards and backwards'],
-  s2E5: ['e5', 'Four identical rectangular paper tiles arranged in a pinwheel inside a square frame on a desk, with a small square gap in the middle and a pencil beside it'],
+  s2E5: ['e5', 'Orange and blue rectangular tiles fitted around a small yellow square inside a wooden frame on a desk, with a pencil, a ruler and a notebook'],
 };
 for (const [ch, ids] of Object.entries(CHAPTER)) for (const id of ids) if (BANNER[ch] && RAW[id] && !RAW[id].img) RAW[id].img = { src: `img/s2/${ch}.webp`, alt: BANNER[ch] };
 for (const [id, [f, alt]] of Object.entries(SCENE)) if (RAW[id] && !RAW[id].img) RAW[id].img = { src: `img/s2/${f}.webp`, alt };
