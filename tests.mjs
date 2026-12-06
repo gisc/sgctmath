@@ -1,7 +1,7 @@
 // Verifies every practice question: answer keys parse, MCQ indexes valid, compare symbols valid,
 // and the stored answers pass the same checker the site uses.
 import { TOPICS } from './js/content/index.js';
-import { checkQuestion, checkBlank, answerText } from './js/engine.js';
+import { checkQuestion, checkBlank, answerText, THINK } from './js/engine.js';
 let n = 0, bad = 0;
 const fail = (t, q, m) => { bad++; console.log(`FAIL ${t}/${q.id}: ${m}`); };
 for (const [tid, t] of Object.entries(TOPICS)) {
@@ -11,6 +11,7 @@ for (const [tid, t] of Object.entries(TOPICS)) {
   for (const q of all) {
     n++;
     if (ids.has(q.id)) fail(tid, q, 'duplicate id'); ids.add(q.id);
+    if (q.think !== undefined && !THINK[q.think]) fail(tid, q, 'unknown think label ' + q.think);
     if (!q.hint) fail(tid, q, 'no hint'); if (!q.solution) fail(tid, q, 'no solution');
     if (q.type === 'mcq') {
       const ans = [].concat(q.answer);
