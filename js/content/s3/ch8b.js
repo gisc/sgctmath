@@ -13,9 +13,9 @@ const s3t22 = {
   hook: {
     kicker: 'Start here',
     title: 'The Maths Society\'s number machine',
-    story: 'For the Maths Society\'s puzzle board, Daniel invents a machine. Put in a whole number <i>n</i>. If <i>n</i> is less than 10, it gives out <i>n</i>². Otherwise it gives out the difference between the squares of the first and last digits, ignoring the sign. So 6 → 36, and 123 → |1² − 3²| = 8. Then the output goes back in, again and again.',
+    story: 'For the Maths Society\'s puzzle board, Wei Ming invents a machine. Put in a whole number <i>n</i>. If <i>n</i> is less than 10, it gives out <i>n</i>². Otherwise it gives out the difference between the squares of the first and last digits, ignoring the sign. So 6 → 36, and 123 → |1² − 3²| = 8. Then the output goes back in, again and again.',
     talk: [
-      { who: 'daniel', mood: 'happy', text: 'Start with 123: 8, then 64, then …' },
+      { who: 'weiming', mood: 'happy', text: 'Start with 123: 8, then 64, then …' },
       { who: 'chloe', mood: 'think', text: 'Copy the rule exactly: for 64 it is |6² − 4²|, not 6² + 4².' },
       { who: 'arjun', mood: 'think', text: 'If it ever repeats a number, it must go round the same loop for ever.' },
     ],
@@ -43,7 +43,7 @@ const s3t22 = {
     decide: { id: 'hook', level: 2, type: 'blanks', prompt: 'Start with 4. What is the 2026th output?', template: '{0}', blanks: [{ answer: 35 }],
       hint: 'Write out the first few outputs and look for a loop.', solution: ['4 → 16 → 35 → 16 → 35 → …', 'Odd-numbered outputs are 16 and even-numbered outputs are 35, so the 2026th is <b>35</b>.'] },
     wrap: [
-      { who: 'daniel', mood: 'happy', text: 'I checked my answers against Aisyah\'s before posting, and we found one mistake in mine. Fixed it before anyone saw!' },
+      { who: 'weiming', mood: 'happy', text: 'I checked my answers against Aisyah\'s before posting, and we found one mistake in mine. Fixed it before anyone saw!' },
       { who: 'leo', mood: 'teach', text: 'A new definition is just a set of instructions. Follow the example first, then look for a pattern or turn it into an equation.' },
     ],
   },

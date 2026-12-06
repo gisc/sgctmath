@@ -22,7 +22,7 @@ const s3t24 = {
     story: 'For Teachers\' Day, Chloe makes a card from a rectangle of card 20 cm long and 12 cm wide. She folds it along a diagonal BD so that corner C flips over to E. The flap crosses the bottom edge AB at F, making a triangle BDF where the card is two layers thick. The class wants to write the message inside that triangle.',
     talk: [
       { who: 'chloe', mood: 'think', text: 'Folding keeps angles: ∠FBD = ∠CDB = ∠FDB… so triangle FBD is isosceles!' },
-      { who: 'daniel', mood: 'think', text: 'Then FD = FB. Call it <i>x</i>. AF is 20 − <i>x</i> and AD is 12.' },
+      { who: 'weiming', mood: 'think', text: 'Then FD = FB. Call it <i>x</i>. AF is 20 − <i>x</i> and AD is 12.' },
       { who: 'aisyah', mood: 'happy', text: 'Right-angled triangle ADF. Pythagoras!' },
     ],
     try: { ask: 'How long is FD?', template: '{0} cm', blanks: [{ answer: 13.6 }],

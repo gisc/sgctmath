@@ -24,7 +24,7 @@ const s3t20 = {
     talk: [
       { who: 'arjun', mood: 'think', text: 'The 32° is measured from my eye level, not from the ground.' },
       { who: 'aisyah', mood: 'think', text: 'So tan 32° = (height above your eyes) ÷ 50.' },
-      { who: 'daniel', mood: 'happy', text: 'And then we add your 1.5 m back on.' },
+      { who: 'weiming', mood: 'happy', text: 'And then we add your 1.5 m back on.' },
     ],
     try: { ask: 'How tall is the block, to 1 decimal place?', template: '{0} m', blanks: [{ answer: 32.7 }],
       nudge: v => { const h = num(v[0]); if (!(h > 0)) return 'Type a height in metres.'; if (Math.abs(h - 31.2) < 0.2) return 'That is the height above Arjun\'s eyes. Add his eye height.'; return `The part above his eyes is 50 × tan 32° ≈ ${r1(50 * Math.tan(rad(32)))} m.`; } },
