@@ -193,4 +193,6 @@ chk('s1E4/a', [len([(X_, Y_) for X_ in range(1, 20) for Y_ in range(1, 20) if 2 
 chk('s1E4/b', [next(Y_ for Y_ in range(12) if 20 * (11 - Y_) + 50 * Y_ == 310)])
 chk('s1E4/c', [len([(X_, Y_) for X_ in range(1, 11) for Y_ in range(1, 6) if 50 * X_ + 100 * Y_ == 500])])
 chk('s1E4/d', [len([(X_, Y_) for X_ in range(1, 21) for Y_ in range(1, 21) if 20 - X_ - Y_ >= 1 and 4 * X_ + 2 * Y_ + (20 - X_ - Y_) == 40])])
+from think21 import think
+think(['s1t10', 's1t11', 's1t12', 's1t13', 's1t14', 's1t15', 's1t16', 's1M2', 's1M3', 's1M4', 's1E3', 's1E4'])
 done(['s1t10', 's1t11', 's1t12', 's1t13', 's1t14', 's1t15', 's1t16', 's1M2', 's1M3', 's1M4', 's1E3', 's1E4'])
