@@ -21,7 +21,8 @@ const t05 = {
   title: '…',               // may refine the catalog title, keep it short and child-friendly
   intro: '…',               // 1–2 sentences, inviting
   skills: ['…','…','…'],    // 3 chips
-  art: () => svg(...),      // banner illustration (unique, attractive, ~360×220 viewBox)
+  img: { src: 'img/p4/t05-banner.webp', alt: '…' },  // AI banner (all levels now, see §8 and §13)
+  art: () => svg(...),      // SVG banner: fallback only when there is no img (~360×220 viewBox)
   explore: {
     setup: '…',             // the situation
     art: () => svg(...),    // a DIFFERENT scene from the banner (~340×300 viewBox)
@@ -73,7 +74,7 @@ Markup in any text: `[[f:3/4]]` fraction · `[[m:2 1/3]]` mixed number · `[[r:0
 - [ ] The adult notes link to the Singapore MOE syllabus (P4 / P5–P6 / enrichment) and use SG terms (model drawing, units and parts, supposition).
 
 **Visual quality**
-- Every topic needs a **unique banner** and a **different explore scene**, plus question diagrams wherever a picture helps (geometry **must** have accurate diagrams drawn to match the numbers: angles look like their size, lengths in proportion).
+- Every topic needs a **unique banner** and a **different explore scene** (at every level these are now AI pictures, see §8 and §13; the SVG rules below apply to Leo and the diagrams), plus question diagrams wherever a picture helps (geometry **must** have accurate diagrams drawn to match the numbers: angles look like their size, lengths in proportion).
 - Use `js/art.js` exports: `svg, leo, leoFace, kid(key,{x,y,s,mood,pose:'stand'|'wave'|'cheer'|'think',flip}), kidFace, cloud, tree, hdb, mrt, heroScene, fractionCircle(s), prata, cup, bottle, matchSquares, matchPattern, bars (bar models), balance, kopi, kayaToast, eggs, mysteryBox, KUEH, kuehBox, table, puddle, ink, stroke`. Build new unit-specific helpers inside your unit file in the **same style**: flat colours, `stroke="#23304a" stroke-width="3"`, rounded joins, palette teal `#0f9d94`, coral `#ff6b5b`, sun `#ffc94a`, grape `#7b61ff`, leaf `#3dbb6b`, sky `#4aa8ff`. Text in SVG: `font-family="Baloo 2, sans-serif"` (headings) or `Nunito, sans-serif`, weight 800.
 - Kids are about 150 units tall at s=1 (head centre at y=0, feet at about y=115). Leo is similar.
 - SVG `viewBox` is required. For question diagrams add `style="max-width:NNNpx"` so small diagrams are not blown up (pass it as the 4th arg of `svg()`).
