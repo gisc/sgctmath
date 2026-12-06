@@ -374,3 +374,12 @@ input.blank.wide{width:12em}
   .crumbs a,.foot a,.tbl td a{padding:12px 2px;margin:0 -2px}
   .topnav a{min-height:40px;display:inline-flex;align-items:center}
 }
+
+/* Sec 3: pictures as answer choices */
+.opts-pics{display:flex;flex-wrap:wrap;gap:10px 16px;margin-top:10px}
+.opts-pics figure{margin:0;text-align:center}
+.opts-pics figcaption{font-weight:800}
+.opts-pics svg{width:150px;height:auto;display:block}
+.opt svg{width:100%;max-width:150px;height:auto;display:block}
+.opts > .opt{min-width:0}
+.opt:has(svg) > span{min-width:0;flex:1}

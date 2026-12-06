@@ -43,8 +43,10 @@ def chk_ineq(key, computed):
     got = D.get(key)
     try:
         s = got[0].replace('<=', '≤').replace('>=', '≥')
-        rel = P(got[0])
-        ok = rel.as_set() == computed
+        parts = re.split(r'(<=|>=|<|>)', got[0].replace(' ', ''))
+        rels = [sp.sympify({'<': 'Lt', '>': 'Gt', '<=': 'Le', '>=': 'Ge'}[parts[i]] + '(' + str(P(parts[i - 1])) + ',' + str(P(parts[i + 1])) + ')') for i in range(1, len(parts), 2)]
+        v = [s_ for s_ in sp.And(*rels).free_symbols][0]
+        ok = sp.Intersection(*[r.as_set() for r in rels]) == computed or sp.solve_univariate_inequality(sp.And(*rels), v, relational=False) == computed
     except Exception as e:
         ok = False
     print(('OK  ' if ok else 'BAD ') + f'{key}: stored {got}, computed {computed}')
