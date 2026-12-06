@@ -184,6 +184,7 @@ Sec 2 follows the order of a Sec 2 problem-solving workbook (8 chapters: triangl
 - **Engagement (§14).** Every topic page opens with a `hook` set in a 13–15-year-old's life (CCA, D&T, Eco Club, Scouts, class funds); `hook.build` is optional, and a page without it can use `hook.after` for the short explanation after the explorer. Every master has a `try`, and each page has at least one explorer. Method pages (`s2MN`) use `lead` and `label` like Sec 1 and do not need a hook.
 - **21CC (§15).** `w1` and `w2` sit inline in each page's Topic Practice. Chapter 1 uses error, explain, compare, team, world, create and check; `data` comes in with the statistics chapter.
 - **Proofs.** Proof questions are self-check reveals (`type: 'proof'` with a 3–4 point `checklist`). The verify script tests the claim numerically on many random figures, then marks the id as seen.
+- **Factorised answers.** An `expr` blank with `factored: true` accepts only a product (no + or − left outside brackets), so an expanded form is marked wrong. Verifiers compare it with sympy's complete factorisation.
 - **Checks.** `tools/verify/s2/ch1.py` (one script per chapter) rebuilds each figure from coordinates and measures the answer; run it with `node tests.mjs`.
 
 ## 17. Secondary 3 (added 2026-12-06)
