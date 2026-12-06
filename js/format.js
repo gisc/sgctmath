@@ -100,7 +100,10 @@ export function sameIneq(a, b) {
   return eq(a.lo, b.lo) && eq(a.hi, b.hi) && (a.lo === -Infinity || a.loIn === b.loIn) && (a.hi === Infinity || a.hiIn === b.hiIn);
 }
 export function showIneq(r) {
-  const n = x => String(x).replace('-', '−');
+  const n = x => {
+    if (String(x).length > 8) for (let d = 2; d <= 12; d++) if (Math.abs(x * d - Math.round(x * d)) < 1e-9) return `${Math.round(x * d)}/${d}`.replace('-', '−');
+    return String(x).replace('-', '−');
+  };
   if (r.lo > -Infinity && r.hi < Infinity) return `${n(r.lo)} ${r.loIn ? '≤' : '&lt;'} ${r.v} ${r.hiIn ? '≤' : '&lt;'} ${n(r.hi)}`;
   if (r.lo > -Infinity) return `${r.v} ${r.loIn ? '≥' : '&gt;'} ${n(r.lo)}`;
   return `${r.v} ${r.hiIn ? '≤' : '&lt;'} ${n(r.hi)}`;
