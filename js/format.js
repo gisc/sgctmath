@@ -45,12 +45,19 @@ export const norm = s => String(s ?? '').trim().toLowerCase().replace(/\s+/g, ''
 // ---------- Secondary answer kinds ----------
 const clean = s => String(s ?? '').trim().replace(/[−–]/g, '-').replace(/[×·]/g, '*').replace(/÷/g, '/').replace(/≤|＜=|=</g, '<=').replace(/≥|=>/g, '>=').replace(/＜/g, '<').replace(/＞/g, '>').replace(/，/g, ',');
 
+// A number, or an exact value typed with surds and π ("2√3", "2sqrt3", "(1+√5)/2", "3pi"); NaN otherwise.
+export function parseVal(raw) {
+  const n = parseNum(raw); if (isFinite(n)) return n;
+  const f = parseExpr(raw); if (!f || f.vars.size) return NaN;
+  const v = f({}); return isFinite(v) ? v : NaN;
+}
+
 // Several values: "3 or 5", "5, 3", "x = 3 or x = 5". Order does not matter.
 export function parseSet(raw) {
   const s = clean(raw).toLowerCase().replace(/\b[a-z]\s*=\s*/g, '');
   if (!s) return null;
   const parts = s.split(/\s*(?:,|;|\bor\b|\band\b)\s*/).filter(Boolean);
-  const v = parts.map(parseNum);
+  const v = parts.map(parseVal);
   return v.some(x => !isFinite(x)) ? null : v.sort((a, b) => a - b);
 }
 export function sameSet(a, b) {
@@ -64,7 +71,7 @@ export function parsePair(raw) {
   const s = clean(raw).toLowerCase().replace(/[()（）\[\]]/g, '').replace(/\b[a-z]\s*=\s*/g, '');
   const parts = s.split(/\s*[,;]\s*|\s+and\s+|\s+/).filter(Boolean);
   if (parts.length !== 2) return null;
-  const v = parts.map(parseNum);
+  const v = parts.map(parseVal);
   return v.every(isFinite) ? v : null;
 }
 
@@ -81,7 +88,7 @@ export function parseIneq(raw) {
     let [L, op, R] = [toks[i - 1], toks[i], toks[i + 1]];
     if (i + 1 === vi) { [L, R] = [R, L]; op = { '<': '>', '>': '<', '<=': '>=', '>=': '<=' }[op]; } // number op var -> var op' number
     else if (i - 1 !== vi) return null;
-    const n = parseNum(R); if (!isFinite(n)) return null;
+    const n = parseVal(R); if (!isFinite(n)) return null;
     if (op[0] === '<') { r.hi = n; r.hiIn = op === '<='; } else { r.lo = n; r.loIn = op === '>='; }
   }
   if (toks.length === 5 && vi !== 2) return null;
