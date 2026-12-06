@@ -117,7 +117,7 @@ const s2t21 = {
       explorer: {
         title: 'Raise the level line',
         intro: 'Slide the red line <i>y</i> = <i>a</i> up and down and count the meeting points.',
-        slider: { min: -3, max: 4, step: 0.5, value: 0, label: 'a' },
+        slider: { min: -2, max: 4, step: 0.5, value: 0, label: 'a' },
         view: veeLevel,
       },
       practice: [

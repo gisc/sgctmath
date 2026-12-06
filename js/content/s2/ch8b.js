@@ -247,7 +247,7 @@ const s2t25 = {
 const s2t26 = {
   id: 's2t26',
   title: 'Linear Functions in Real Life',
-  intro: 'Many plans can be described by one number <i>x</i>: how many boxes go one way, how many items of one kind to buy. Write the cost or profit as a linear function of <i>x</i>, find the range of <i>x</i> allowed, then use the gradient: if it is positive, take the smallest <i>x</i>; if negative, the largest.',
+  intro: 'Many plans can be described by one number <i>x</i>: how many boxes go one way, how many items of one kind to buy. Write the cost or profit as a linear function of <i>x</i>, find the range of <i>x</i> allowed, then use the gradient. To make a <b>cost</b> as small as possible, a positive gradient means taking the smallest <i>x</i> and a negative one the largest; to make a <b>profit</b> as large as possible, it is the other way round.',
   skills: ['Sending supplies', 'Best profit', 'Reading graphs'],
   hook: {
     kicker: 'Start here',
