@@ -275,7 +275,7 @@ const s1t16 = {
     },
   ],
   practice: [
-    { id: 'a', level: 1, type: 'blanks', prompt: 'Two numbers add up to 40 and differ by 8. Find them.', template: '{0} and {1}', blanks: [{ answer: 24, label: 'larger' }, { answer: 16, label: 'smaller' }],
+    { id: 'a', level: 1, type: 'blanks', prompt: 'Two numbers add up to 40 and differ by 8. Find them.', template: 'larger {0}, smaller {1}', blanks: [{ answer: 24, label: 'larger' }, { answer: 16, label: 'smaller' }],
       hint: 'Add and subtract.', solution: ['24 and 16.'] },
     { id: 'b', level: 1, type: 'blanks', prompt: 'A class of 40 has 4 more boys than girls. How many boys and girls?', template: '{0} boys, {1} girls', blanks: [{ answer: 22, label: 'boys' }, { answer: 18, label: 'girls' }],
       hint: '<i>b</i> + <i>g</i> = 40, <i>b</i> − <i>g</i> = 4.', solution: ['22 boys, 18 girls.'] },

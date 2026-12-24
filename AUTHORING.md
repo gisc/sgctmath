@@ -41,6 +41,9 @@ Every question has `id` ('a','b',… unique within the topic), `level` 1–3, `p
 - `mcq`: `options: [...]`, `answer: 2` (single) or `answer: [0,3]` (choose all). Options may contain HTML/markup. Make distractors **plausible**: each should be a typical mistake.
 - `compare`: `pairs: [[left, right, '<'|'='|'>'], …]`
 - `blanks`: `template` with `{0}` input, `{f:0,1}` fraction (numerator, denominator), `{m:0,1,2}` mixed number; `blanks: [{answer, size?:'sm', kind?:'text', label?}]`. Number answers accept equivalent typed forms (0.5 = 1/2), but a typed fraction must be in its **simplest form** (10/24 is rejected with a "simplify" nudge). Store fraction answers in simplest form. `answer` may be an array of acceptable values. Use `kind:'text'` only for short words/letters (case-insensitive, spaces ignored).
+  - A fraction with no short decimal is stored as text, `answer: '-4/3'` (not `-4 / 3`), because "Show me how" types the stored answer into the box.
+  - Pupils do not see `label` (it is for screen readers). If two boxes could be filled in either order, say in the template which is which: `'larger {0}, smaller {1}'`.
+  - Commas in a typed number count only as thousands separators (`1,200`), so `2,5` is not read as 25.
 - The checker needs **one unambiguous answer**. Avoid open-ended questions, or questions where several answers are correct but only one is accepted. If several are correct, list them all in `answer: [..]`, or rephrase (e.g. "the smallest possible…").
 
 Markup in any text: `[[f:3/4]]` fraction · `[[m:2 1/3]]` mixed number · `[[r:0.1(6)]]` recurring decimal · `**bold**` · plain HTML (`<b>`, `<i>`, tables with `class="tbl"`, `<span class="hl">` highlight). Inside `[[f:..]]` do not put HTML containing `/`. Use `frac(a,b)` from `../format.js` instead.

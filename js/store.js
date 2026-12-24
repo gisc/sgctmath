@@ -1,8 +1,17 @@
 // Progress kept on this device (localStorage, falls back to memory).
-const KEY = 'sgctmath:v1';
+// Every site under the same domain shares one localStorage, so the key carries this site's own folder, e.g. "sgctmath:v2:/sgctmath/".
+const KEY = 'sgctmath:v2:' + new URL('../', import.meta.url).pathname;
+const OLD_KEY = 'sgctmath:v1'; // used by every country site until Dec 2026
 let mem = {};
 function load() {
-  try { const s = localStorage.getItem(KEY); return s ? JSON.parse(s) : {}; } catch { return mem; }
+  try {
+    let s = localStorage.getItem(KEY);
+    if (s === null) { // first visit since the change: bring the old progress along, and leave the old copy as it is
+      s = localStorage.getItem(OLD_KEY);
+      if (s !== null) try { localStorage.setItem(KEY, s); } catch { /* storage full: read the old copy for now */ }
+    }
+    return s ? JSON.parse(s) : {};
+  } catch { return mem; }
 }
 function save(d) {
   mem = d;

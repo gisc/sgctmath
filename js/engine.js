@@ -1,4 +1,4 @@
-import { fmt, parseNum, parseVal, sameNum, norm, parseSet, sameSet, parsePair, parseIneq, sameIneq, showIneq, parseExpr, sameExpr } from './format.js';
+import { fmt, parseNum, tidyNum, dropThousands, parseVal, sameNum, norm, parseSet, sameSet, parsePair, parseIneq, sameIneq, showIneq, parseExpr, sameExpr } from './format.js';
 import { getQ, setQ } from './store.js';
 import { leoFace } from './art.js';
 
@@ -20,8 +20,12 @@ function h(tag, attrs = {}, html = '') {
 const gcd = (a, b) => (b ? gcd(b, a % b) : Math.abs(a));
 // A typed fraction ("10/24", "1 6/8") must be in its simplest form.
 export function notSimplest(val) {
-  const m = String(val ?? '').trim().match(/(\d+)\s*\/\s*(\d+)\s*$/);
+  const m = tidyNum(val).match(/(\d+)\s*\/\s*(\d+)\s*$/);
   return !!m && +m[2] > 0 && gcd(+m[1], +m[2]) > 1;
+}
+// A typed fraction with the right value that still needs simplifying: only this one earns the "Nearly there!" nudge.
+export function rightButUnreduced(b, val) {
+  return !b.kind && notSimplest(val) && [].concat(b.answer).some(a => sameNum(parseNum(val), typeof a === 'number' ? a : parseNum(a)));
 }
 // Separate numerator/denominator boxes: equal value but not reduced.
 export function unreducedPair(q, resp) {
@@ -57,7 +61,10 @@ function isProduct(v) {
   return /\(/.test(v) && !/[+-]/.test(t.replace(/^-/, '').replace(/\^-/g, '^'));
 }
 export function checkBlank(b, val) {
-  if (b.kind === 'set') return sameSet(parseSet(val), [].concat(b.answer).map(a => typeof a === 'number' ? a : parseVal(a)));
+  if (b.kind === 'set') { // "2,026 or 2,027": a comma may separate two answers or mark the thousands, so try both readings
+    const want = [].concat(b.answer).map(a => typeof a === 'number' ? a : parseVal(a));
+    return sameSet(parseSet(val), want) || sameSet(parseSet(dropThousands(val ?? '')), want);
+  }
   if (b.kind === 'pair') { const p = parsePair(val); return !!p && sameNum(p[0], parseVal(b.answer[0])) && sameNum(p[1], parseVal(b.answer[1])); }
   // exact: a number that may be typed with surds or π (2√3, 2sqrt3, 3pi, (1+√5)/2); no letters allowed
   if (b.kind === 'exact') { const v = parseVal(val); return isFinite(v) && [].concat(b.answer).some(a => sameNum(v, typeof a === 'number' ? a : parseVal(a))); }
@@ -70,8 +77,8 @@ export function checkBlank(b, val) {
   const answers = Array.isArray(b.answer) ? b.answer : [b.answer];
   if (b.kind === 'text') return answers.some(a => norm(a) === norm(val));
   if (notSimplest(val)) return false;
-  const v = parseNum(val);
-  return answers.some(a => sameNum(v, typeof a === 'number' ? a : parseNum(a)));
+  const v = parseNum(val), tol = /\//.test(tidyNum(val)) ? 1e-13 : 1e-9; // a typed fraction is exact, so a near miss such as 1 1/4104675 for 1 1/4102650 is wrong
+  return answers.some(a => sameNum(v, typeof a === 'number' ? a : parseNum(a), tol));
 }
 export function checkQuestion(q, resp) {
   if (q.type === 'mcq') {
@@ -198,7 +205,7 @@ export function renderQuestion(q, n, topicId, onChange) {
     const r = readResp();
     if (incomplete(r)) { say('try', 'Finish first!', q.type === 'mcq' ? 'Pick an answer, then press <b>Check</b>.' : 'Fill in every answer first.'); return; }
     if (checkQuestion(q, r)) { finish(tries === 0 && !nudged ? 'first' : 'later'); return; }
-    if (q.type === 'blanks' && (r.some(notSimplest) || unreducedPair(q, r))) {
+    if (q.type === 'blanks' && (q.blanks.some((b, i) => rightButUnreduced(b, r[i])) || unreducedPair(q, r))) {
       nudged = true;
       markWrong(r);
       say('try', 'Nearly there!', 'Your fraction has the right value, but it is not in its <b>simplest form</b>. Divide the numerator and the denominator by a common factor, then check again.');

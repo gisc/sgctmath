@@ -22,12 +22,18 @@ export function fmt(str) {
     .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
 }
 
-// Parse what a child types: "0.625", ".5", "7/4", "1 3/4", "1,200", "$12", "12 cm"
+// Commas count only as proper thousands separators: "1,200" → "1200", but "2,5" and "12,00" keep their comma, so they are not read as a number.
+export const dropThousands = s => String(s).replace(/[\d.,]+/g, r => (/^[1-9]\d{0,2}(,\d{3})+(\.\d+)?$/.test(r) ? r.replace(/,/g, '') : r));
+// What a child types, without $ signs, units, thousands separators or a leading +.
+export function tidyNum(raw) {
+  return dropThousands(String(raw ?? '').trim().toLowerCase().replace(/s?\$/g, ''))
+    .replace(/(\d) (?=\d{3}\b)/g, '$1').replace(/\s*(km\/h|m\/s|[kcdm]?m[²³23]|hours?|hrs?|seconds?|secs?|pages?|cents?|¢|[kcm]?m|kg|g|l|ml|years?|min|mins|minutes|s|h|°|degrees?|%)$/, '')
+    .replace(/[−–]/g, '-').replace(/÷/g, '/').trim().replace(/^([-+])\s+/, '$1').replace(/^\+/, '');
+}
+// Parse what a child types: "0.625", ".5", "7/4", "1 3/4", "1,200", "$12", "12 cm", "+5"
 export function parseNum(raw) {
   if (raw == null) return NaN;
-  let s = String(raw).trim().toLowerCase()
-    .replace(/[$,]/g, '').replace(/(\d) (?=\d{3}\b)/g, '$1').replace(/\s*(km\/h|m\/s|cm²|m²|cm2|m2|hours?|hrs?|seconds?|secs?|pages?|cents?|¢|cm|m|km|kg|g|l|ml|years?|min|mins|minutes|s|h|°|degrees?)$/, '')
-    .replace(/[−–]/g, '-').replace(/÷/g, '/').trim();
+  const s = tidyNum(raw);
   if (s === '') return NaN;
   let m = s.match(/^(-?\d+)\s+(\d+)\s*\/\s*(\d+)$/);
   if (m) { const w = +m[1], n = +m[2], d = +m[3]; if (!d) return NaN; return w < 0 ? w - n / d : w + n / d; }
@@ -36,9 +42,9 @@ export function parseNum(raw) {
   if (/^-?(\d+\.?\d*|\.\d+)$/.test(s)) return parseFloat(s);
   return NaN;
 }
-export function sameNum(a, b) {
+export function sameNum(a, b, tol = 1e-9) {
   if (!isFinite(a) || !isFinite(b)) return false;
-  return Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(a), Math.abs(b));
+  return Math.abs(a - b) <= tol * Math.max(1, Math.abs(a), Math.abs(b));
 }
 export const norm = s => String(s ?? '').trim().toLowerCase().replace(/\s+/g, '').replace(/[×x*]/g, '×');
 
@@ -66,10 +72,11 @@ export function sameSet(a, b) {
   return x.every((v, i) => sameNum(v, y[i]));
 }
 
-// Ordered pair / coordinates: "(2, -1)", "2,-1", "x=2, y=-1".
+// Ordered pair / coordinates: "(2, -1)", "2,-1", "x=2, y=-1", "(2 3/4, 1 1/2)".
 export function parsePair(raw) {
   const s = clean(raw).toLowerCase().replace(/[()（）\[\]]/g, '').replace(/\b[a-z]\s*=\s*/g, '');
-  const parts = s.split(/\s*[,;]\s*|\s+and\s+|\s+/).filter(Boolean);
+  // Split at spaces only when there is no comma, so the space inside a mixed number is safe.
+  const parts = s.split(/[,;]/.test(s) ? /\s*[,;]\s*/ : /\s+and\s+|\s+/).filter(Boolean);
   if (parts.length !== 2) return null;
   const v = parts.map(parseVal);
   return v.every(isFinite) ? v : null;
@@ -78,8 +85,9 @@ export function parsePair(raw) {
 // Inequality or range in one letter: "m<2", "2>m", "-1<=x<3", "x >= -3/2".
 // Returns { v, lo, loIn, hi, hiIn } with ±Infinity for open ends.
 export function parseIneq(raw) {
-  const s = clean(raw).replace(/\s+/g, '');
-  const toks = s.split(/(<=|>=|<|>)/).filter(x => x !== '');
+  // Keep the space inside a mixed number: "x < 1 1/2" must not turn into x < 11/2.
+  const s = clean(raw).replace(/([<>])\s+=/g, '$1=');
+  const toks = s.split(/(<=|>=|<|>)/).map(x => x.trim()).filter(x => x !== '');
   if (toks.length !== 3 && toks.length !== 5) return null;
   const vi = toks.findIndex((t, i) => i % 2 === 0 && /^[a-zA-Z]$/.test(t));
   if (vi < 0) return null;
@@ -112,9 +120,11 @@ export function showIneq(r) {
 // Algebraic expression → function of its letters, or null. Supports + − × ÷ ^ ( ), implicit
 // multiplication (3x, 2(x+1), ab), decimals and fractions like 1/2.
 export function parseExpr(raw) {
-  const s = clean(raw).replace(/²/g, '^2').replace(/³/g, '^3').replace(/sqrt/gi, '√').replace(/cbrt/gi, '∛').replace(/π|pi/gi, 'π');
+  const s = clean(raw).replace(/²/g, '^2').replace(/³/g, '^3').replace(/sqrt/gi, '√').replace(/cbrt/gi, '∛').replace(/π|pi/gi, 'π')
+    .replace(/(^|[^\d.a-zA-Zπ√∛^/])(\d+)\s+(\d+)\s*\/\s*(\d+)/g, '$1($2+$3/$4)'); // mixed number: "1 3/4" is 1 + 3/4, not 1 × 3/4
   const toks = s.match(/\d*\.?\d+|[a-zA-Zπ√∛]|[-+*/^()]|\S/g) || [];
   if (!toks.length || toks.some(t => !/^(\d*\.?\d+|[a-zA-Zπ√∛]|[-+*/^()])$/.test(t))) return null;
+  if (toks.some((t, k) => k && /\d$/.test(t) && /\d$/.test(toks[k - 1]))) return null; // "2 5" is not 2 × 5
   let i = 0;
   const peek = () => toks[i], take = () => toks[i++];
   const vars = new Set();

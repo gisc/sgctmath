@@ -109,7 +109,7 @@ const s1t07 = {
         tip: 'Test a pattern on one more case before using it. Here <i>n</i> = 3: ' + RR('1 + ' + F(1, 9) + ' + ' + F(1, 16)) + ' = ' + RR(F(169, 144)) + ' = ' + F(13, 12) + ' = 1 + ' + F(1, 3) + ' − ' + F(1, 4) + ' ✓',
       },
       practice: [
-        { id: '5a', level: 2, type: 'blanks', prompt: 'Using the pattern, work out ' + RR('1 + ' + F(1, '2025²') + ' + ' + F(1, '2026²')) + '. Give your answer as a mixed number or fraction.', template: '{0}', blanks: [{ answer: 1 + 1 / 2025 - 1 / 2026 }],
+        { id: '5a', level: 2, type: 'blanks', prompt: 'Using the pattern, work out ' + RR('1 + ' + F(1, '2025²') + ' + ' + F(1, '2026²')) + '. Give your answer as a mixed number or fraction.', template: '{0}', blanks: [{ answer: '1 1/4102650' }],
           hint: '1 + ' + F(1, 2025) + ' − ' + F(1, 2026) + '.', solution: ['= 1 + ' + F(1, 2025) + ' − ' + F(1, 2026) + ' = 1 + ' + F(1, '2025 × 2026') + ' = 1' + F(1, 4102650) + '.'] },
         { id: '5b', level: 2, type: 'mcq', prompt: 'Look at: ' + R(1) + ' = 1, ' + RR('1 + 3') + ' = 2, ' + RR('1 + 3 + 5') + ' = 3. What is ' + RR('1 + 3 + 5 + … + 99') + '?', options: ['50', '49', '99', '100'], answer: 0,
           hint: 'How many odd numbers from 1 to 99?', solution: ['1 + 3 + … + (2<i>n</i> − 1) = <i>n</i>².', 'From 1 to 99 there are 50 odd numbers, so the sum is 50² and the root is <b>50</b>.'] },

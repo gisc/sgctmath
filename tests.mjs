@@ -1,7 +1,7 @@
 // Verifies every practice question: answer keys parse, MCQ indexes valid, compare symbols valid,
 // and the stored answers pass the same checker the site uses.
 import { TOPICS } from './js/content/index.js';
-import { checkQuestion, checkBlank, answerText, THINK } from './js/engine.js';
+import { checkQuestion, checkBlank, answerText, rightButUnreduced, THINK } from './js/engine.js';
 let n = 0, bad = 0;
 const fail = (t, q, m) => { bad++; console.log(`FAIL ${t}/${q.id}: ${m}`); };
 for (const [tid, t] of Object.entries(TOPICS)) {
@@ -25,6 +25,9 @@ for (const [tid, t] of Object.entries(TOPICS)) {
       const slots = new Set([...q.template.matchAll(/\{(?:[mf]:)?([\d,]+)\}/g)].flatMap(m => m[1].split(',').map(Number)));
       if (slots.size !== q.blanks.length) fail(tid, q, `template has ${slots.size} slots, ${q.blanks.length} blanks`);
       if (!checkQuestion(q, q.blanks.map(b => answerText(b)))) fail(tid, q, 'own answer fails');
+      // "Show me how" types the answer into the box, so it must not be a raw decimal like -1.3333333333333333
+      for (const b of q.blanks) if (/\d\.\d{6}/.test(answerText(b))) fail(tid, q, `shows ${answerText(b)}: store the fraction as text, e.g. '-4/3'`);
+      if (/^\{0\} (and|or) \{1\}$/.test(q.template) && /two numbers/i.test(q.prompt)) fail(tid, q, 'say which number goes in which box');
     } else if (q.type === 'proof') {
       if (!q.checklist || q.checklist.length < 2) fail(tid, q, 'proof needs a checklist');
     } else fail(tid, q, 'unknown type ' + q.type);
@@ -56,6 +59,19 @@ pc.push([{ kind: 'set', answer: [3, 5] }, '5 or 3', true], [{ kind: 'set', answe
   [{ kind: 'exact', answer: '2√6' }, '2sqrt6', true], [{ kind: 'exact', answer: '2√6' }, '√24', true], [{ kind: 'exact', answer: '2√6' }, '4.9', false], [{ kind: 'exact', answer: '2√6' }, '2x', false],
   [{ kind: 'exact', answer: '2-√3' }, '2 − √3', true], [{ kind: 'exact', answer: '3π' }, '3pi', true], [{ kind: 'set', answer: ['1+√2', '1-√2'] }, '1-sqrt2 or 1+sqrt2', true],
   [{ kind: 'pair', answer: ['√3', 1] }, '(sqrt3, 1)', true], [{ kind: 'ineq', answer: 'k>-9/4' }, 'k > -2.25', true]);
+// commas only as thousands separators
+pc.push([{ answer: 25 }, '2,5', false], [{ answer: 25 }, '25', true], [{ answer: 1200 }, '1,200', true], [{ answer: 1200 }, '1 200', true], [{ answer: 1200 }, '12,00', false], [{ answer: 1200 }, '1,2,00', false],
+  [{ answer: 1234567.5 }, '$1,234,567.5', true], [{ answer: 2.5 }, '2,5', false], [{ answer: 500 }, '0,500', false], [{ kind: 'exact', answer: '10' }, '2,5', false],
+  [{ kind: 'set', answer: [2, 5] }, '2,5', true], [{ kind: 'set', answer: [2026, 2027] }, '2,026 or 2,027', true], [{ kind: 'pair', answer: [2, 5] }, '(2,5)', true]);
+// two numbers side by side are not multiplied; mixed numbers work in every kind of box
+pc.push([{ kind: 'exact', answer: '10' }, '2 5', false], [{ kind: 'exact', answer: '7/4+√3' }, '1 3/4 + √3', true], [{ kind: 'expr', answer: '3x/2' }, '1 1/2x', true], [{ kind: 'expr', answer: 'x/2' }, '1 1/2x', false],
+  [{ kind: 'pair', answer: ['11/4', '11/4'] }, '(2 3/4, 2 3/4)', true], [{ kind: 'pair', answer: [2, -1] }, '2 -1', true],
+  [{ kind: 'ineq', answer: 'x<3/2' }, 'x < 1 1/2', true], [{ kind: 'ineq', answer: 'x<11/2' }, 'x < 1 1/2', false], [{ kind: 'ineq', answer: 'x>=3' }, 'x > = 3', true]);
+// signs, units, near misses
+pc.push([{ answer: 5 }, '+5', true], [{ answer: -5 }, '- 5', true], [{ answer: 785 }, '785 cm³', true], [{ answer: 20 }, '20%', true], [{ answer: 12.5 }, 'S$12.50', true],
+  [{ answer: '5/12' }, '10/24 m', false], [{ answer: '1 1/4102650' }, '1 1/4102650', true], [{ answer: '1 1/4102650' }, '1 1/4104675', false], [{ answer: '2/3' }, '0.6666666667', true]);
+// "Nearly there! Your fraction has the right value" is only for a fraction that does
+for (const [b, v, exp] of [[{ answer: 0.75 }, '6/8', true], [{ answer: 0.75 }, '4/8', false], [{ answer: 0.75 }, '3/4', false], [{ answer: '-4/3' }, '-8/6', true]]) if (rightButUnreduced(b, v) !== exp) { bad++; console.log('NUDGE FAIL', b, v); }
 for (const [b, v, exp] of pc) if (checkBlank(b, v) !== exp) { bad++; console.log('PARSER FAIL', b, v); }
 console.log(`${n} questions checked, ${bad} problems`);
 process.exit(bad ? 1 : 0);

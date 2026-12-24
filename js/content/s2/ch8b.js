@@ -126,7 +126,7 @@ const s2t24 = {
       title: 'Equal angles', icon: '📐', idea: 'Parallel line or isosceles triangle',
       master: {
         prompt: 'A(0, 8) and B(4, 0). E moves along the line <i>y</i> = <i>x</i> + 4. Find every position of E with ∠EAB = ∠ABO.',
-        try: { template: 'E = {0} or {1}', blanks: [{ kind: 'pair', answer: [4, 8] }, { kind: 'pair', answer: [-12, -8] }], hint: 'Case 1: AE ∥ OB (alternate angles). Case 2: AE meets the <i>x</i>-axis at F with FA = FB. Give the higher point first.' },
+        try: { template: 'Higher point E = {0}, lower point E = {1}', blanks: [{ kind: 'pair', answer: [4, 8] }, { kind: 'pair', answer: [-12, -8] }], hint: 'Case 1: AE ∥ OB (alternate angles). Case 2: AE meets the <i>x</i>-axis at F with FA = FB. Give the higher point first.' },
         steps: [
           { why: 'Case 1: AE parallel to the <i>x</i>-axis.', text: '<i>y</i> = 8 on <i>y</i> = <i>x</i> + 4: <b>E(4, 8)</b>.' },
           { why: 'Case 2: line AE meets the <i>x</i>-axis at F(<i>f</i>, 0) with FA = FB.', text: '<i>f</i><sup>2</sup> + 64 = (4 − <i>f</i>)<sup>2</sup> gives <i>f</i> = −6. Line AF: <i>y</i> = ' + F(4, 3) + '<i>x</i> + 8.' },

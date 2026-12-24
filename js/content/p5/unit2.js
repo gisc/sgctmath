@@ -377,7 +377,7 @@ const t05 = {
       hint: '72 = 2 × 2 × 2 × 3 × 3. How many choices are there for the number of 2s, and for the number of 3s?',
       solution: ['72 = 2<sup>3</sup> × 3<sup>2</sup>.', 'A factor can use 0, 1, 2 or 3 twos (4 choices) and 0, 1 or 2 threes (3 choices).', '4 × 3 = <b>12</b> factors: 1, 2, 3, 4, 6, 8, 9, 12, 18, 24, 36, 72 ✓'] },
     { id: 'e', level: 2, type: 'blanks', prompt: 'Jun Jie\'s HDB unit number and the next unit number are two <b>consecutive</b> whole numbers whose product is <b>702</b>. What are the two numbers?',
-      template: '{0} and {1}', blanks: [{ answer: 26, label: 'smaller number' }, { answer: 27, label: 'larger number' }],
+      template: 'smaller {0}, larger {1}', blanks: [{ answer: 26, label: 'smaller number' }, { answer: 27, label: 'larger number' }],
       hint: 'Factorise 702, then regroup the primes into two numbers that are 1 apart. They must be close to each other. What is 25 × 25?',
       solution: ['702 = 2 × 3 × 3 × 3 × 13.', 'The two numbers are close together, near 26 (since 26 × 26 = 676).', 'Group as 2 × 13 = 26 and 3 × 3 × 3 = 27.', 'The numbers are <b>26</b> and <b>27</b>.'] },
     { id: 'f', level: 2, type: 'blanks', prompt: 'Mrs Ong\'s three children are all different ages, each <b>older than 1</b>. The product of their ages is <b>105</b>. What is the sum of their ages?',
