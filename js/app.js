@@ -41,6 +41,18 @@ const levelSwitch = () => `<nav class="level-switch" aria-label="Choose a level"
   `<a href="${L.home}" class="${L === current ? 'on' : ''}" ${L === current ? 'aria-current="page"' : ''}>${L.label}</a>`).join('')}<a href="#/">All levels</a></nav>`;
 const starStr = n => `${'★'.repeat(n)}<span class="off">${'★'.repeat(3 - n)}</span>`;
 
+// Syllabus-fit tags (t.fit in a level's catalog): visible to children, mirroring the adult notes.
+const FIT = {
+  in: { short: c => `In ${c}`, long: c => `In ${c}`, tip: c => `Part of the MOE ${c} syllabus` },
+  mix: { short: c => `${c} + Stretch`, long: c => `${c} + Stretch`, tip: c => `Starts with ${c} work, then goes further than the ${c} syllabus` },
+  stretch: { short: () => 'Stretch', long: c => `Stretch: beyond ${c}`, tip: c => `Goes further than the MOE ${c} syllabus. It is fine to find it hard!` },
+};
+const fitTag = (t, levelKey, long) => {
+  const f = FIT[t.fit]; if (!f) return '';
+  const c = levelKey.toUpperCase();
+  return `<span class="fit fit-${t.fit}" title="${f.tip(c)}">${long ? f.long(c) : f.short(c)}</span>`;
+};
+
 function route() {
   const hash = location.hash || '#/';
   const [, page, arg] = hash.split('/');
@@ -66,12 +78,12 @@ window.addEventListener('hashchange', route);
 
 const FEAT = { Life: '🌏', Story: '📜', Method: '🔧', Explore: '🔭', Challenge: '★' };
 const FEAT_LABEL = { Life: 'Maths in Life', Story: 'Maths Story', Method: 'Method', Explore: 'Investigation', Challenge: 'Challenge' };
-function topicLink(t) {
+function topicLink(t, levelKey) {
   const ready = !!TOPICS[t.id];
   const num = `<span class="num ${t.feature ? 'feat' : ''}" style="${t.feature ? `background:${t.unit.color}22;color:${t.unit.color}` : ''}">${t.feature ? (FEAT[t.n] || '★') : t.n}</span>`;
   if (!ready) return `<li><span class="soon">${num}<span>${t.title}</span><em>Coming soon</em></span></li>`;
   const sc = topicScore(TOPICS[t.id]);
-  return `<li><a href="#/t/${t.id}">${num}<span>${t.title}</span><span class="stars" aria-label="${sc.stars} of 3 stars">${starStr(sc.stars)}</span></a></li>`;
+  return `<li><a href="#/t/${t.id}">${num}<span>${t.title}${fitTag(t, levelKey)}</span><span class="stars" aria-label="${sc.stars} of 3 stars">${starStr(sc.stars)}</span></a></li>`;
 }
 
 // The all-levels index: pick any level and any topic to start from.
@@ -102,7 +114,7 @@ function renderIndex() {
       <summary><span class="lc-name">${L.label}</span><span class="lc-meta">${topics.length} pages · ${stars}/${topics.length * 3} ★</span><a class="btn small" href="${L.home}">Open</a></summary>
       ${L.units.map(u => `<section class="unit">
         <div class="unit-top" style="background:${u.color}">${A.UNIT_ICONS[u.icon] ? A.UNIT_ICONS[u.icon]() : ''}<div><small>${u.kicker || 'Unit ' + u.id}</small><h3>${u.title}</h3></div></div>
-        <ol>${u.topics.map(t => topicLink({ ...t, unit: u })).join('')}</ol></section>`).join('')}
+        <ol>${u.topics.map(t => topicLink({ ...t, unit: u }, L.key)).join('')}</ol></section>`).join('')}
     </details>`; }).join('')}</div>`;
   const lv = main.querySelector('#pkLevel'), tp = main.querySelector('#pkTopic');
   lv.addEventListener('change', () => { tp.innerHTML = opts(LEVELS[lv.value]); });
@@ -195,13 +207,16 @@ function renderHome() {
     </div>
     <div class="hero-art hero-photo"><img src="img/p4/hero.webp" width="1200" height="675" alt="${HERO4_ALT}"><div class="hero-leo float">${A.svg('-80 -70 160 200', A.leo({ pose: 'wave', mood: 'happy' }), 'Leo the lion cub')}</div></div>
   </section>`;
-  main.innerHTML = `${levelSwitch()}${hero}
+  const c = L.key.toUpperCase();
+  const fitKey = L.units.some(u => u.topics.some(t => t.fit)) ? `
+  <p class="fit-key">Each topic has a tag: <span class="fit fit-in">In ${c}</span> is ${c} school work, <span class="fit fit-mix">${c} + Stretch</span> starts with ${c} work and then goes further, and <span class="fit fit-stretch">Stretch</span> goes beyond ${c}. Stretch topics are meant to be hard, so take your time.</p>` : '';
+  main.innerHTML = `${levelSwitch()}${hero}${fitKey}
   ${L.parts.map(p => `
     <div class="part-head"><span class="tag" style="background:${p.color}">${p.tag || 'Part ' + p.id}</span><div><h2>${p.title}</h2><p>${p.blurb}</p></div></div>
     <div class="units">${L.units.filter(u => u.part === p.id).map(u => `
       <section class="unit">
         <div class="unit-top" style="background:${u.color}">${A.UNIT_ICONS[u.icon]()}<div><small>${u.kicker || 'Unit ' + u.id}</small><h3>${u.title}</h3></div></div>
-        <ol>${u.topics.map(t => topicLink({ ...t, unit: u })).join('')}</ol>
+        <ol>${u.topics.map(t => topicLink({ ...t, unit: u }, L.key)).join('')}</ol>
       </section>`).join('')}</div>`).join('')}`;
 }
 
@@ -227,7 +242,7 @@ function renderTopic(id) {
   <div class="crumbs"><a href="${LEVELS[meta.level].home}">${LEVELS[meta.level].label}</a> › Unit ${u.id}: ${u.title}</div>
   <section class="topic-hero" style="background:linear-gradient(135deg, ${u.color}, ${shade(u.color)})">
     <div>
-      <div class="kicker">${label}</div>
+      <div class="kicker">${label} ${fitTag(meta, meta.level, true)}</div>
       <h1>${bareTitle(t.title || meta.title)}</h1>
       <p>${fmt(t.intro)}</p>
       <div class="chips">${(t.skills || []).map(s => `<span class="chip">${s}</span>`).join('')}</div>
@@ -475,7 +490,7 @@ function renderProgress() {
     if (!ts.length) return '';
     return `<tr class="lvl-row"><th colspan="3" style="text-align:left">${L.label}</th></tr>` + ts.map(t => {
       const sc = topicScore(TOPICS[t.id]);
-      return `<tr><td style="text-align:left"><a href="#/t/${t.id}">${t.feature ? t.title : `Topic ${t.n}: ${t.title}`}</a></td><td>${sc.done}/${sc.total}</td><td style="color:var(--sun);font-size:22px">${starStr(sc.stars)}</td></tr>`;
+      return `<tr><td style="text-align:left"><a href="#/t/${t.id}">${t.feature ? t.title : `Topic ${t.n}: ${t.title}`}</a></td><td>${sc.done}/${sc.total}</td><td class="stars" aria-label="${sc.stars} of 3 stars">${starStr(sc.stars)}</td></tr>`;
     }).join('');
   }).join('');
   const total = allTopics.filter(t => TOPICS[t.id]).reduce((a, t) => a + topicScore(TOPICS[t.id]).stars, 0);
